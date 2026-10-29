@@ -4,6 +4,9 @@ User-agent: *
 Allow: /
 Allow: /services
 Allow: /faq
+Allow: /privacy
+Allow: /terms
+Allow: /data-requests
 Allow: /llms.txt
 Allow: /manifest.json
 Allow: /.well-known/

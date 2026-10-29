@@ -15,6 +15,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { CLINIC_ROUTING_ROLES, getClinicRoleDetails } from "./roles";
+import { Footer } from "@/components/layout/Footer";
 
 export default function ClinicGatewayPage() {
   const [selectedRole, setSelectedRole] = useState<string>("doctor");
@@ -197,9 +198,7 @@ export default function ClinicGatewayPage() {
       </main>
 
       {/* Footer */}
-      <footer className="text-center py-4 text-xs text-slate-400 dark:text-slate-600 border-t border-slate-200 dark:border-slate-800">
-        منظومة MySeha الطبية · بوابة المؤسسات والعيادات الصحية · الدخول بالدعوات المعتمدة فقط
-      </footer>
+      <Footer />
 
       {/* Contact Modal */}
       {isContactModalOpen && (

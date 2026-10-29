@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { canonicalUrl, SITE_URL } from "@/lib/config/site";
+import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
   title: "خدمات المنصة وحلول العيادات — MySeha | باقات الأسر والكوادر الطبية",
@@ -200,9 +201,9 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        <footer className="mt-12 text-center text-xs text-slate-400 space-y-1">
-          <div>MySeha Platform · دليل الخدمات الرسمية</div>
-        </footer>
+        <div className="mt-12">
+          <Footer />
+        </div>
       </div>
     </div>
   );

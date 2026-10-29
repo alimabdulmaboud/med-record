@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, HelpCircle, Calendar } from "lucide-react";
 
 import { canonicalUrl } from "@/lib/config/site";
+import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
   title: "الأسئلة الشائعة — MySeha | كل ما تحتاج معرفته عن المنصة",
@@ -93,9 +94,9 @@ export default function FAQPage() {
           ))}
         </div>
 
-        <footer className="mt-12 text-center text-xs text-slate-400 space-y-1">
-          <div>MySeha Platform · أسئلة وأجوبة شائعة</div>
-        </footer>
+        <div className="mt-12">
+          <Footer />
+        </div>
       </div>
     </div>
   );

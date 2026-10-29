@@ -44,8 +44,19 @@ export function PersonForm({ initialData, onSubmit, isEditing = false }: PersonF
   const [emergencyPhone, setEmergencyPhone] = useState("");
   const [emergencyRel, setEmergencyRel] = useState("الأب");
 
+  const [guardianConsent, setGuardianConsent] = useState(Boolean(initialData));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const isMinor = Boolean(
+    birthDate &&
+      (() => {
+        const birth = new Date(birthDate);
+        const now = new Date();
+        const diffYears = (now.getTime() - birth.getTime()) / (1000 * 60 * 60 * 24 * 365.25);
+        return diffYears >= 0 && diffYears < 18;
+      })()
+  );
 
   const toggleAllergy = (item: string) => {
     if (allergies.includes(item)) {
@@ -89,6 +100,10 @@ export function PersonForm({ initialData, onSubmit, isEditing = false }: PersonF
     }
     if (!birthDate) {
       setError("يرجى تحديد تاريخ الميلاد");
+      return;
+    }
+    if (isMinor && !guardianConsent) {
+      setError("بموجب قانون حماية البيانات الشخصية رقم 151 لسنة 2020، يلزم تأكيد موافقة الولي أو الوصي الشرعي لمعالجة بيانات القاصر الصحية");
       return;
     }
 
@@ -222,6 +237,31 @@ export function PersonForm({ initialData, onSubmit, isEditing = false }: PersonF
             ))}
           </div>
         </div>
+
+        {/* Child Guardian Consent Notice (Law 151/2020) */}
+        {isMinor && (
+          <div className="p-4 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-950 dark:text-amber-200 space-y-2">
+            <div className="flex items-center gap-2 font-bold text-xs text-amber-900 dark:text-amber-300">
+              <Shield className="w-4 h-4 text-amber-600 shrink-0" />
+              <span>إقرار الولي الشرعي على الطفل (المادة 13 من قانون 151 لسنة 2020)</span>
+            </div>
+            <p className="text-[11px] text-amber-900/80 dark:text-amber-200/80 leading-relaxed">
+              بما أن تاريخ الميلاد يشير إلى قاصر (أقل من 18 عاماً)، يوجب القانون المصري موافقة الولي الطبيعي أو الوصي الشرعي لمعالجة بياناته الصحية.
+            </p>
+            <label className="flex items-start gap-2.5 cursor-pointer pt-1">
+              <input
+                type="checkbox"
+                required
+                checked={guardianConsent}
+                onChange={(e) => setGuardianConsent(e.target.checked)}
+                className="w-4 h-4 mt-0.5 rounded border-amber-300 text-teal-600 focus:ring-teal-500 shrink-0 cursor-pointer"
+              />
+              <span className="text-xs font-semibold select-none text-amber-950 dark:text-amber-100">
+                أقر بصفتي الولي الطبيعي أو الوصي الشرعي بموافقتي الصريحة على إنشاء ومتابعة الملف الصحي والتطعيمات والقياسات على منصة MySeha.
+              </span>
+            </label>
+          </div>
+        )}
       </div>
 
       {/* 2. Medical Alerts (Allergies & Conditions) */}

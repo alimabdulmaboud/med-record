@@ -12,6 +12,7 @@ import {
   Globe,
   Calendar,
 } from "lucide-react";
+import { Footer } from "@/components/layout/Footer";
 
 export default function EntryScreen() {
   const [lang, setLang] = useState<"ar" | "en">("ar");
@@ -240,11 +241,7 @@ export default function EntryScreen() {
       </main>
 
       {/* Footer */}
-      <footer className="py-6 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/60 dark:border-slate-800/60 space-y-1">
-        <div>
-          MySeha Platform · سجلي الطبي · Cairo, Egypt
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

@@ -90,7 +90,7 @@ export default function FamilySettingsPage() {
 
     return {
       schema_version: "1.0",
-      platform: "Med Health Records (فضاء العائلة)",
+      platform: "MySeha Health Platform (سجلي الطبي - فضاء العائلة)",
       exported_at: new Date().toISOString(),
       family: {
         id: "fam-export",

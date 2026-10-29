@@ -10,6 +10,8 @@ export default function FamilySignupPage() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [agreedToHealthConsent, setAgreedToHealthConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -31,12 +33,26 @@ export default function FamilySignupPage() {
         return;
       }
 
-      // Store new account state
+      if (!agreedToTerms) {
+        setErrorMessage("يجب الموافقة على شروط الاستخدام وسياسة الخصوصية للمتابعة");
+        setLoading(false);
+        return;
+      }
+
+      if (!agreedToHealthConsent) {
+        setErrorMessage("يجب منح الموافقة الصريحة لمعالجة البيانات الصحية الحساسة وفق قانون حماية البيانات الشخصية رقم 151 لسنة 2020");
+        setLoading(false);
+        return;
+      }
+
+      // Store new account state and consent timestamps
       localStorage.setItem("med_user_name", fullName);
       localStorage.setItem("med_user_email", email);
+      localStorage.setItem("med_terms_agreed_at", new Date().toISOString());
+      localStorage.setItem("med_health_consent_agreed_at", new Date().toISOString());
       document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
 
-      // On first login, always redirect to consent screen!
+      // Redirect to onboarding consent & disclaimer check
       router.push("/consent");
     } catch {
       setErrorMessage("حدث خطأ أثناء إنشاء الحساب. يرجى المحاولة مرة أخرى.");
@@ -46,8 +62,14 @@ export default function FamilySignupPage() {
   };
 
   const handleGoogleSignup = () => {
+    if (!agreedToTerms || !agreedToHealthConsent) {
+      setErrorMessage("يرجى التأشير بالموافقة على الشروط والسياسة ومعالجة البيانات الصحية قبل المتابعة بحساب Google");
+      return;
+    }
     localStorage.setItem("med_user_name", "مستخدم جوجل");
     localStorage.setItem("med_user_email", "google.user@example.com");
+    localStorage.setItem("med_terms_agreed_at", new Date().toISOString());
+    localStorage.setItem("med_health_consent_agreed_at", new Date().toISOString());
     document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
     router.push("/consent");
   };
@@ -148,6 +170,47 @@ export default function FamilySignupPage() {
                   className="w-full pr-10 pl-3 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
+            </div>
+
+            {/* Statutory Explicit Consents (Unchecked by default under Law 151/2020) */}
+            <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <label className="flex items-start gap-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  required
+                  checked={agreedToTerms}
+                  onChange={(e) => setAgreedToTerms(e.target.checked)}
+                  className="w-4 h-4 mt-0.5 rounded border-slate-300 text-teal-600 focus:ring-teal-500 shrink-0 cursor-pointer"
+                />
+                <span className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed select-none">
+                  أوافق على{" "}
+                  <Link href="/terms" target="_blank" className="text-teal-600 font-bold hover:underline">
+                    شروط الاستخدام
+                  </Link>{" "}
+                  و
+                  <Link href="/privacy" target="_blank" className="text-teal-600 font-bold hover:underline">
+                    سياسة الخصوصية
+                  </Link>
+                  .
+                </span>
+              </label>
+
+              <label className="flex items-start gap-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  required
+                  checked={agreedToHealthConsent}
+                  onChange={(e) => setAgreedToHealthConsent(e.target.checked)}
+                  className="w-4 h-4 mt-0.5 rounded border-slate-300 text-teal-600 focus:ring-teal-500 shrink-0 cursor-pointer"
+                />
+                <span className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed select-none">
+                  أوافق صراحة على معالجة بياناتي وبيانات أفراد أسرتي الصحية الحساسة لأغراض السجل الطبي والمتابعة وفق{" "}
+                  <span className="font-semibold text-slate-700 dark:text-slate-300">
+                    قانون حماية البيانات الشخصية رقم 151 لسنة 2020
+                  </span>
+                  .
+                </span>
+              </label>
             </div>
 
             <button
