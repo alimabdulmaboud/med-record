@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { SITE_URL } from "@/lib/config/site";
 
+export const runtime = "edge";
+
 export async function GET() {
   const linkset = {
     linkset: [
