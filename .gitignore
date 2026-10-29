@@ -16,3 +16,4 @@ Thumbs.db
 data/*.json
 
 .vercel
+.env*

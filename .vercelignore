@@ -1,0 +1,7 @@
+.next
+.vercel/output
+.vercel/cache
+node_modules
+playwright-report
+test-results
+.git
