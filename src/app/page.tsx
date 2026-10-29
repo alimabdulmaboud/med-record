@@ -39,7 +39,7 @@ export default function EntryScreen() {
                 {isAr ? "سجلي الطبي — MySeha" : "MySeha"}
               </span>
               <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300">
-                Phase 1 · 2026
+                MySeha
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -104,19 +104,19 @@ export default function EntryScreen() {
               </div>
               <div className="flex items-center gap-2 mb-2">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                  {isAr ? "كيف تسجل في فضاء العائلة المجاني؟" : "How do you join the free Family Space?"}
+                  {isAr ? "فضاء العائلة الصحي" : "Family Health Space"}
                 </h2>
               </div>
               <p className="text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
                 {isAr
-                  ? "يمكنك إنشاء حساب عائلي مجاناً بنسبة 100% (0 جنيه) للبدء فوراً في تسجيل المؤشرات الحيوية ونمو الأطفال وحفظ الوثائق الطبية. تضمن المنصة عزلاً كاملاً لبياناتك بقواعد RLS بحيث لا يطّلع عليها أي طرف إلا بمشاركتك الصريحة."
-                  : "You can create a 100% free family account (0 EGP) to immediately log vitals, track child growth, and store encrypted medical records. Database-level RLS ensures your family health data is completely private and accessible only by you."}
+                  ? "حساب مجاني يتيح لك تسجيل ومتابعة القياسات الحيوية لأسرتك، ومراقبة نمو الأطفال بمعايير منظمة الصحة العالمية (WHO)، وحفظ الفحوصات والروشتات بأمان عبر قواعد عزل مستقلة في قاعدة البيانات."
+                  : "Free account to log vitals, track child growth using official WHO standards, and securely store medical records with isolated database access rules."}
               </p>
 
               <div className="space-y-2 mb-8 text-xs text-slate-600 dark:text-slate-300">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-teal-600" />
-                  <span>{isAr ? "عزل مشدد لبيانات العائلة بقواعد RLS" : "Strict family tenant isolation via RLS"}</span>
+                  <span>{isAr ? "عزل بيانات كل عائلة بقواعد وصول مستقلة" : "Isolated database access rules per family"}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-teal-600" />
@@ -130,7 +130,7 @@ export default function EntryScreen() {
                 href="/signup"
                 className="w-full py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md shadow-teal-600/20 flex items-center justify-center gap-2 transition-all"
               >
-                <span>{isAr ? "إنشاء حساب عائلي جديد (مجاناً)" : "Create Family Account (Free)"}</span>
+                <span>{isAr ? "إنشاء حساب عائلي (مجاناً)" : "Create Family Account (Free)"}</span>
                 <ArrowLeft className={`w-4 h-4 ${isAr ? "" : "rotate-180"}`} />
               </Link>
               <Link
@@ -150,19 +150,19 @@ export default function EntryScreen() {
               </div>
               <div className="flex items-center gap-2 mb-2">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                  {isAr ? "كيف تعمل بوابة العيادات والمراكز الصحية؟" : "How does the Clinic Gateway work?"}
+                  {isAr ? "بوابة الكوادر الطبية والعيادات" : "Clinic & Medical Gateway"}
                 </h2>
               </div>
               <p className="text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
                 {isAr
-                  ? "تعمل بوابة العيادات بنظام الدعوات المعتمدة فقط لإدارة المواعيد وطابور الانتظار المباشر وكشوفات الأطباء المكتوبة والروشتات. تتيح البوابة لفرق العمل الطبية تنظيم الكشوفات مع فصل كامل ومستقل عن سجلات العائلات غير المرتبطة بالعيادة."
-                  : "The Clinic Gateway operates strictly via authorized invitations to manage appointments, live waiting queues, and structured doctor visits. It gives healthcare teams dedicated tools while maintaining strict segregation from unassociated family files."}
+                  ? "بوابة مخصصة للمراكز والعيادات الطبية بتسجيل دخول عبر الدعوات المعتمدة فقط، لتنظيم المواعيد ومتابعة زيارات المرضى مع فصل كامل ومستقل عن سجلات العائلات."
+                  : "Dedicated gateway for medical practices via verified invitations, managing appointments and patient visits with complete segregation from family records."}
               </p>
 
               <div className="space-y-2 mb-8 text-xs text-slate-600 dark:text-slate-300">
                 <div className="flex items-center gap-2">
                   <Lock className="w-4 h-4 text-indigo-600" />
-                  <span>{isAr ? "الدخول حصري بالدعوات المعتمدة فقط" : "Access strictly via authorized invites"}</span>
+                  <span>{isAr ? "الدخول بالدعوات المعتمدة فقط" : "Access strictly via verified invitations"}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Lock className="w-4 h-4 text-indigo-600" />
@@ -176,11 +176,11 @@ export default function EntryScreen() {
                 href="/clinic"
                 className="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-all"
               >
-                <span>{isAr ? "الدخول كفريق عيادة أو مركز" : "Enter Clinic Gateway"}</span>
+                <span>{isAr ? "دخول العيادات (بالدعوة)" : "Enter Clinic (Invite Only)"}</span>
                 <ArrowLeft className={`w-4 h-4 ${isAr ? "" : "rotate-180"}`} />
               </Link>
               <div className="text-center text-[11px] text-slate-400 dark:text-slate-500 mt-3">
-                {isAr ? "لا يوجد تسجيل ذاتي لموظفي العيادات" : "No self-signup for clinic staff"}
+                {isAr ? "نظام العيادات مخصص للكوادر الطبية والمراكز الصحية" : "Dedicated to healthcare professionals"}
               </div>
             </div>
           </section>
@@ -191,13 +191,13 @@ export default function EntryScreen() {
         <section className="mb-8 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
           <h2 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-2">
             {isAr
-              ? "ما هي منصة سجلي الطبي (Med Record) وما المشكلة التي تحلها؟"
-              : "What is Med Record and what problem does it solve?"}
+              ? "عن منصة MySeha (سجلي الطبي)"
+              : "About MySeha (Family Health Records)"}
           </h2>
           <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             {isAr
-              ? "سجلي الطبي (Med Record) هي منصة صحية ثنائية اللغة انطلقت عام 2026 في القاهرة بمصر، تدمج بين فضاء مجاني لحفظ ومتابعة السجلات الصحية ونمو الأطفال للعائلات، ونظام سحابي متكامل لإدارة العيادات وكشوفات الأطباء. تحل المنصة مشكلة فقدان التاريخ الصحي وتشتت الفحوصات بين عدة عيادات ومستشفيات بتوفير سجل إلكتروني موحد يملكه المريض دائماً."
-              : "Med Record is a bilingual healthcare SaaS platform launched in 2026 in Cairo, Egypt. It combines a free personal health space for families with a multi-clinic management system for healthcare providers. It solves medical data fragmentation by giving patients permanent, unified ownership of their clinical records and child development milestones."}
+              ? "منصة MySeha (سجلي الطبي) صُممت لمساعدة الأسر في توحيد وحفظ تاريخهم الصحي، وتتبع نمو الأطفال وتطعيماتهم، مع توفير أدوات مساندة للعيادات لتسهيل المتابعة الطبية."
+              : "MySeha is designed to help families unify and preserve their health history, track pediatric growth and vaccinations, while providing specialized clinical tools for healthcare practices."}
           </p>
         </section>
 
@@ -205,13 +205,13 @@ export default function EntryScreen() {
         <section className="mb-8 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
           <h2 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-2">
             {isAr
-              ? "كيف تحمي منصة Med Record خصوصية وسرية السجلات الطبية؟"
-              : "How does Med Record protect patient privacy and clinical records?"}
+              ? "كيف تحمي منصة MySeha خصوصية وسرية السجلات الطبية؟"
+              : "How does MySeha protect health data privacy?"}
           </h2>
           <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             {isAr
-              ? "تعتمد المنصة عزلاً أمنياً صارماً على مستوى قاعدة بيانات PostgreSQL باستخدام سياسات Row Level Security (RLS) المشفرة. تمنع المنصة موظفي الاستقبال ومديري النظام العامين من قراءة الفحوصات أو الملاحظات الطبية، وتبقى كل عائلة معزولة تماماً في بيئة سحابية خاصة."
-              : "The platform enforces tenant isolation through Row Level Security (RLS) in PostgreSQL. Receptionists and system administrators are technically restricted from accessing diagnostic or medical notes, ensuring full confidentiality for every household."}
+              ? "تعتمد المنصة قواعد وصول صارمة على مستوى قاعدة البيانات (Row Level Security). بيانات كل أسرة معزولة تماماً، وفي جانب العيادات يتم حجب السجلات السريرية برمجياً عن موظفي الاستقبال لضمان الخصوصية."
+              : "The platform enforces strict database-level access rules (Row Level Security). Each family's data is completely isolated, and within clinics, clinical records are restricted strictly to doctors to safeguard medical confidentiality."}
           </p>
         </section>
 
@@ -219,13 +219,13 @@ export default function EntryScreen() {
         <section className="mb-8 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
           <h2 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-2">
             {isAr
-              ? "كم تبلغ تكلفة استخدام منصة Med Record للأسر والعيادات؟"
-              : "How much does Med Record cost for families and clinics?"}
+              ? "ما هي خطط التسعير في منصة MySeha؟"
+              : "What are MySeha pricing plans?"}
           </h2>
           <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             {isAr
-              ? "استخدام فضاء العائلة للأفراد والآباء مجاني بنسبة 100% (0 جنيه مصري) لجميع الميزات الأساسية لمتابعة المؤشرات ونمو الأطفال وحفظ الوثائق مدى الحياة. في المقابل، تعتمد بوابة العيادات والمراكز الطبية نموذج اشتراك سنوي مخصص يتيح إدارة الكشوفات والطوابير والروشتات وفق حجم العيادة."
-              : "The Family Health Space is 100% free (0 EGP) for parents and individuals to log vitals, child growth, and documents with no hidden fees. Clinic management is provided via transparent annual B2B subscriptions tailored to healthcare facility size and queue volume."}
+              ? "فضاء العائلة متاح مجاناً للأسر لحفظ السجلات ومتابعة المؤشرات الحيوية ونمو الأطفال. أما بوابة العيادات والمراكز الطبية فتتوفر باشتراكات مخصصة (تواصل معنا للتفاصيل)."
+              : "The Family Space is free for families to track vitals, growth curves, and health records. The Clinic Practice gateway is available via tailored subscriptions (contact us for details)."}
           </p>
         </section>
 
@@ -233,8 +233,8 @@ export default function EntryScreen() {
         <div className="mt-8 text-center max-w-xl mx-auto p-4 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-sm">
           <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
             {isAr
-              ? "ملاحظة هامة: تطبيق Med أداة لتوثيق وحفظ السجلات الصحية والمتابعة الشخصية وليست أداة تشخيص طبي أو بديلاً عن الاستشارة الطبية المتخصصة."
-              : "Important: Med is a personal health tracking and record-keeping tool, not a diagnostic tool or substitute for professional medical care."}
+              ? "تنبيه: تطبيق MySeha أداة لحفظ ومتابعة السجلات الصحية الشخصية، وليس بديلاً عن الاستشارة أو التشخيص الطبي المتخصص."
+              : "Important: MySeha is a personal health tracking and record-keeping tool, not a diagnostic instrument or substitute for professional medical care."}
           </p>
         </div>
       </main>

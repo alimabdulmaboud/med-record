@@ -198,7 +198,7 @@ export default function ClinicGatewayPage() {
 
       {/* Footer */}
       <footer className="text-center py-4 text-xs text-slate-400 dark:text-slate-600 border-t border-slate-200 dark:border-slate-800">
-        منظومة Med الطبية · بوابة المؤسسات والعيادات الصحية · الدخول بالدعوات المعتمدة فقط
+        منظومة MySeha الطبية · بوابة المؤسسات والعيادات الصحية · الدخول بالدعوات المعتمدة فقط
       </footer>
 
       {/* Contact Modal */}
