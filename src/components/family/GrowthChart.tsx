@@ -40,13 +40,18 @@ export function GrowthChart({ sex, childName, records }: GrowthChartProps) {
   const { title, unit, icon: Icon } = getMetricInfo();
 
   return (
-    <div className="w-full bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4" dir="rtl">
+    <div
+      className="w-full bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4"
+      dir="rtl"
+      role="region"
+      aria-label={`رسم بياني لمتابعة ${title} للطفل ${childName}`}
+    >
       {/* Header & Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
         <div>
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-              <Icon className="w-4 h-4" />
+              <Icon className="w-4 h-4" aria-hidden="true" />
             </div>
             <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
               {title}
@@ -58,7 +63,7 @@ export function GrowthChart({ sex, childName, records }: GrowthChartProps) {
         </div>
 
         {/* Metric Selector Buttons */}
-        <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl self-start sm:self-auto">
+        <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl self-start sm:self-auto" role="tablist" aria-label="اختيار مقياس النمو">
           {[
             { id: "weight", label: "الوزن" },
             { id: "height", label: "الطول" },
@@ -66,9 +71,11 @@ export function GrowthChart({ sex, childName, records }: GrowthChartProps) {
           ].map((m) => (
             <button
               key={m.id}
+              role="tab"
+              aria-selected={metric === m.id}
               type="button"
               onClick={() => setMetric(m.id as any)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all min-h-[36px] ${
                 metric === m.id
                   ? "bg-white dark:bg-slate-700 text-purple-700 dark:text-purple-300 shadow-sm"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900"

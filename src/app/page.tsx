@@ -54,22 +54,23 @@ export default function EntryScreen() {
         <div className="flex items-center gap-3">
           <Link
             href="/services"
-            className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 transition-colors"
+            className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 transition-colors py-2 px-1 focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:outline-none rounded-lg"
           >
             {isAr ? "الخدمات" : "Services"}
           </Link>
           <Link
             href="/faq"
-            className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 transition-colors"
+            className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 transition-colors py-2 px-1 focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:outline-none rounded-lg"
           >
             {isAr ? "الأسئلة الشائعة" : "FAQ"}
           </Link>
           <button
             type="button"
             onClick={toggleLanguage}
-            className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm"
+            aria-label={isAr ? "التبديل إلى اللغة الإنجليزية" : "Switch to English"}
+            className="flex items-center gap-2 px-3 py-2 min-h-[44px] text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors shadow-sm focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:outline-none"
           >
-            <Globe className="w-3.5 h-3.5 text-teal-600" />
+            <Globe className="w-3.5 h-3.5 text-teal-600" aria-hidden="true" />
             <span>{isAr ? "English" : "العربية"}</span>
           </button>
         </div>

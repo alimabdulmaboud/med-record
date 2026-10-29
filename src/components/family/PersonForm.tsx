@@ -158,10 +158,11 @@ export function PersonForm({ initialData, onSubmit, isEditing = false }: PersonF
         </h2>
 
         <div>
-          <label className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
+          <label htmlFor="person-name" className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
             الاسم الكامل *
           </label>
           <input
+            id="person-name"
             type="text"
             required
             value={name}
@@ -173,10 +174,11 @@ export function PersonForm({ initialData, onSubmit, isEditing = false }: PersonF
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
+            <label htmlFor="person-birth-date" className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
               تاريخ الميلاد *
             </label>
             <input
+              id="person-birth-date"
               type="date"
               required
               value={birthDate}

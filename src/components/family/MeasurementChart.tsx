@@ -74,7 +74,12 @@ export function MeasurementChart({
   };
 
   return (
-    <div className="w-full" dir="ltr">
+    <div
+      className="w-full"
+      dir="ltr"
+      role="region"
+      aria-label={`رسم بياني تفاعلي لمتابعة القياسات: ${type}`}
+    >
       <ResponsiveContainer width="100%" height={height}>
         <LineChart data={points} margin={{ top: 10, right: 15, left: -10, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.6} />

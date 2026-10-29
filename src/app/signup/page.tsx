@@ -122,12 +122,13 @@ export default function FamilySignupPage() {
 
           <form onSubmit={handleSignupSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label htmlFor="signup-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 الاسم الكامل (ولي الأمر)
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-slate-400 absolute right-3 top-3" />
+                <User className="w-4 h-4 text-slate-400 absolute right-3 top-3" aria-hidden="true" />
                 <input
+                  id="signup-name"
                   type="text"
                   required
                   value={fullName}
@@ -139,12 +140,13 @@ export default function FamilySignupPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label htmlFor="signup-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 البريد الإلكتروني
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute right-3 top-3" />
+                <Mail className="w-4 h-4 text-slate-400 absolute right-3 top-3" aria-hidden="true" />
                 <input
+                  id="signup-email"
                   type="email"
                   required
                   value={email}
@@ -156,12 +158,13 @@ export default function FamilySignupPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label htmlFor="signup-password" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 كلمة المرور
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute right-3 top-3" />
+                <Lock className="w-4 h-4 text-slate-400 absolute right-3 top-3" aria-hidden="true" />
                 <input
+                  id="signup-password"
                   type="password"
                   required
                   value={password}

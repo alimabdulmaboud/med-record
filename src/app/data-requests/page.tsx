@@ -298,10 +298,11 @@ export default function DataRequestsPage() {
             {/* Requester Info */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
+                <label htmlFor="req-name" className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
                   الاسم الكامل لصاحب البيانات *
                 </label>
                 <input
+                  id="req-name"
                   type="text"
                   required
                   value={fullName}
@@ -312,10 +313,11 @@ export default function DataRequestsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
+                <label htmlFor="req-email" className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
                   البريد الإلكتروني المسجل به الحساب *
                 </label>
                 <input
+                  id="req-email"
                   type="email"
                   required
                   value={email}
@@ -327,10 +329,11 @@ export default function DataRequestsPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
+              <label htmlFor="req-phone" className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
                 رقم الهاتف المحمول (اختياري للتحقق عبر الرسائل)
               </label>
               <input
+                id="req-phone"
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
@@ -341,10 +344,11 @@ export default function DataRequestsPage() {
 
             {/* Details / Notes */}
             <div>
-              <label className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
+              <label htmlFor="req-details" className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
                 تفاصيل الطلب أو التوضيحات الإضافية
               </label>
               <textarea
+                id="req-details"
                 rows={3}
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
