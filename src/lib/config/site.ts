@@ -3,9 +3,12 @@
  * Single source of truth for domain, canonical URLs, and branding.
  */
 
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_APP_URL || "https://myseha.cc"
-).replace(/\/$/, "");
+const rawSiteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://myseha.cc";
+
+export const SITE_URL = rawSiteUrl
+  .replace(/^\uFEFF/, "")
+  .trim()
+  .replace(/\/$/, "");
 
 export const BRAND_NAME_AR = "سجلي الطبي — MySeha";
 export const BRAND_NAME_EN = "MySeha";
