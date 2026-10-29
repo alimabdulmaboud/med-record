@@ -1,12 +1,36 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getSecurityHeaders } from "@/lib/security/headers";
+import { getCanonicalRedirect } from "@/lib/config/site";
 
 export function middleware(request: NextRequest) {
+  const securityHeaders = getSecurityHeaders();
+
+  // 1. Permanent 301 Canonical Redirect (legacy vercel domains & www -> https://myseha.cc)
+  const host =
+    request.headers.get("x-forwarded-host") ||
+    request.headers.get("host") ||
+    request.nextUrl.host ||
+    "";
+  const redirectTarget = getCanonicalRedirect(
+    host,
+    request.nextUrl.pathname,
+    request.nextUrl.search
+  );
+
+  if (redirectTarget) {
+    const redirectResponse = NextResponse.redirect(new URL(redirectTarget), {
+      status: 301,
+    });
+    for (const [key, value] of Object.entries(securityHeaders)) {
+      redirectResponse.headers.set(key, value);
+    }
+    return redirectResponse;
+  }
+
   const response = NextResponse.next();
 
   // Apply non-negotiable security headers
-  const securityHeaders = getSecurityHeaders();
   for (const [key, value] of Object.entries(securityHeaders)) {
     response.headers.set(key, value);
   }

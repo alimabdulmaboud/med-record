@@ -1,23 +1,24 @@
 import { NextResponse } from "next/server";
+import { SITE_URL } from "@/lib/config/site";
 
 export async function GET() {
   const linkset = {
     linkset: [
       {
-        anchor: "https://med-record-delta.vercel.app/api",
+        anchor: `${SITE_URL}/api`,
         "service-desc": [
           {
-            href: "https://med-record-delta.vercel.app/openapi.yaml",
+            href: `${SITE_URL}/openapi.yaml`,
             type: "application/yaml",
           },
           {
-            href: "https://med-record-delta.vercel.app/openapi.json",
+            href: `${SITE_URL}/openapi.json`,
             type: "application/vnd.oai.openapi+json",
           },
         ],
         "service-doc": [
           {
-            href: "https://med-record-delta.vercel.app/services",
+            href: `${SITE_URL}/services`,
             type: "text/html",
           },
         ],

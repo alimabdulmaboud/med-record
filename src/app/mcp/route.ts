@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
+import { SITE_URL } from "@/lib/config/site";
 
 const SERVER_INFO = {
-  name: "med-record",
+  name: "myseha",
   version: "1.0.0",
 };
 
@@ -28,8 +29,8 @@ export async function GET() {
       status: "ready",
       protocolVersion: PROTOCOL_VERSION,
       endpoints: {
-        mcp: "https://med-record-delta.vercel.app/mcp",
-        card: "https://med-record-delta.vercel.app/.well-known/mcp.json",
+        mcp: `${SITE_URL}/mcp`,
+        card: `${SITE_URL}/.well-known/mcp.json`,
       },
     },
     { headers: CORS_HEADERS }

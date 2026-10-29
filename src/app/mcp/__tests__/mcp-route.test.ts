@@ -1,18 +1,20 @@
 import { describe, it, expect } from "vitest";
 import { POST, GET } from "../route";
 import { NextRequest } from "next/server";
+import { SITE_URL } from "@/lib/config/site";
 
 describe("MCP Endpoint (/mcp)", () => {
   it("responds to GET with server status and endpoint info", async () => {
     const res = await GET();
     const data = await res.json();
     expect(res.status).toBe(200);
-    expect(data.name).toBe("med-record");
+    expect(data.name).toBe("myseha");
     expect(data.status).toBe("ready");
+    expect(data.endpoints.mcp).toBe(`${SITE_URL}/mcp`);
   });
 
   it("handles initialize handshake correctly", async () => {
-    const req = new NextRequest("https://med-record-delta.vercel.app/mcp", {
+    const req = new NextRequest(`${SITE_URL}/mcp`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -33,13 +35,13 @@ describe("MCP Endpoint (/mcp)", () => {
     expect(res.status).toBe(200);
     expect(data.jsonrpc).toBe("2.0");
     expect(data.id).toBe(1);
-    expect(data.result.serverInfo.name).toBe("med-record");
+    expect(data.result.serverInfo.name).toBe("myseha");
     expect(data.result.protocolVersion).toBe("2024-11-05");
     expect(data.result.capabilities.tools).toBeDefined();
   });
 
   it("handles ping request", async () => {
-    const req = new NextRequest("https://med-record-delta.vercel.app/mcp", {
+    const req = new NextRequest(`${SITE_URL}/mcp`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -58,7 +60,7 @@ describe("MCP Endpoint (/mcp)", () => {
   });
 
   it("handles tools/list request", async () => {
-    const req = new NextRequest("https://med-record-delta.vercel.app/mcp", {
+    const req = new NextRequest(`${SITE_URL}/mcp`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

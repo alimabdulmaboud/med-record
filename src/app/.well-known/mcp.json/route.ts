@@ -1,16 +1,17 @@
 import { NextResponse } from "next/server";
+import { SITE_URL } from "@/lib/config/site";
 
 export async function GET() {
   const card = {
     $schema: "https://modelcontextprotocol.io/schema/server-card.json",
-    name: "med-record",
-    title: "Med Record MCP Server",
-    description: "Model Context Protocol server for Med Record: search clinical documentation, access public health tracking features, and retrieve clinic services.",
+    name: "myseha",
+    title: "MySeha MCP Server",
+    description: "Model Context Protocol server for MySeha: search clinical documentation, access public health tracking features, and retrieve clinic services.",
     version: "1.0.0",
-    homepage: "https://med-record-delta.vercel.app",
+    homepage: SITE_URL,
     transport: {
       type: "http",
-      url: "https://med-record-delta.vercel.app/mcp",
+      url: `${SITE_URL}/mcp`,
     },
     capabilities: {
       tools: {

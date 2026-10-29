@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { GET } from "../api-catalog/route";
+import { SITE_URL } from "@/lib/config/site";
 
 describe("API Catalog Endpoint (/.well-known/api-catalog)", () => {
   it("returns HTTP 200 and valid RFC 9727 linkset pointing to OpenAPI file", async () => {
@@ -12,13 +13,13 @@ describe("API Catalog Endpoint (/.well-known/api-catalog)", () => {
     expect(Array.isArray(data.linkset)).toBe(true);
 
     const entry = data.linkset[0];
-    expect(entry.anchor).toBe("https://med-record-delta.vercel.app/api");
+    expect(entry.anchor).toBe(`${SITE_URL}/api`);
 
     const openApiLink = entry["service-desc"].find(
       (desc: { href: string; type: string }) =>
         desc.href.includes("openapi.yaml") || desc.href.includes("openapi.json")
     );
     expect(openApiLink).toBeDefined();
-    expect(openApiLink.href).toBe("https://med-record-delta.vercel.app/openapi.yaml");
+    expect(openApiLink.href).toBe(`${SITE_URL}/openapi.yaml`);
   });
 });

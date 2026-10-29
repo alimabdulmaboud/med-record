@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
+import { SITE_URL } from "@/lib/config/site";
 
 export async function GET() {
   const oidcConfig = {
-    issuer: "https://med-record-delta.vercel.app",
-    authorization_endpoint: "https://med-record-delta.vercel.app/login",
-    token_endpoint: "https://med-record-delta.vercel.app/api/auth/token",
-    userinfo_endpoint: "https://med-record-delta.vercel.app/api/auth/userinfo",
-    jwks_uri: "https://med-record-delta.vercel.app/.well-known/jwks.json",
+    issuer: SITE_URL,
+    authorization_endpoint: `${SITE_URL}/login`,
+    token_endpoint: `${SITE_URL}/api/auth/token`,
+    userinfo_endpoint: `${SITE_URL}/api/auth/userinfo`,
+    jwks_uri: `${SITE_URL}/.well-known/jwks.json`,
     scopes_supported: ["openid", "profile", "email", "health_records:read"],
     response_types_supported: ["code"],
     response_modes_supported: ["query"],
@@ -15,7 +16,7 @@ export async function GET() {
     code_challenge_methods_supported: ["S256"],
     subject_types_supported: ["public"],
     id_token_signing_alg_values_supported: ["RS256"],
-    service_documentation: "https://med-record-delta.vercel.app/services",
+    service_documentation: `${SITE_URL}/services`,
   };
 
   return NextResponse.json(oidcConfig, {

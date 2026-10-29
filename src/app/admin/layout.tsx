@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import { t } from "@/lib/i18n";
 import { ShieldCheck, LogOut, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "لوحة إدارة المنصة — MySeha",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function AdminLayout({
   children,

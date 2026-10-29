@@ -1,6 +1,6 @@
 {
-  "name": "سجلي الطبي — Med Record",
-  "short_name": "سجلي الطبي",
+  "name": "سجلي الطبي — MySeha",
+  "short_name": "MySeha",
   "description": "السجل الطبي الموحد للأسرة ومتابعة المؤشرات الحيوية ونمو الأطفال والوثائق وتقارير الأطباء",
   "start_url": "/",
   "display": "standalone",

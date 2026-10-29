@@ -36,7 +36,7 @@ export default function EntryScreen() {
           <div>
             <div className="flex items-center gap-2">
               <span className="font-extrabold text-lg md:text-xl tracking-tight text-teal-950 dark:text-teal-100">
-                {isAr ? "ميد" : "Med"}
+                {isAr ? "سجلي الطبي — MySeha" : "MySeha"}
               </span>
               <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300">
                 Phase 1 · 2026
@@ -79,15 +79,7 @@ export default function EntryScreen() {
         <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
           <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-100/80 dark:bg-teal-950/80 text-teal-800 dark:text-teal-200 text-xs font-bold mb-3 border border-teal-200 dark:border-teal-800">
             <Sparkles className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-            <span>{isAr ? "مرحباً بك في منصة Med" : "Welcome to Med Platform"}</span>
-            <span className="text-teal-400">·</span>
-            <div className="flex items-center gap-1 text-[11px] font-medium text-teal-700 dark:text-teal-300">
-              <Calendar className="w-3 h-3 text-teal-600" />
-              <span>{isAr ? "تاريخ آخر تحديث:" : "Last updated:"}</span>
-              <time dateTime="2026-10-28" className="font-semibold underline decoration-teal-400">
-                {isAr ? "28 أكتوبر 2026" : "October 28, 2026"}
-              </time>
-            </div>
+            <span>{isAr ? "مرحباً بك في منصة MySeha" : "Welcome to MySeha"}</span>
           </div>
           <h1 className="text-2xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">
             {isAr
@@ -247,16 +239,10 @@ export default function EntryScreen() {
         </div>
       </main>
 
-      {/* Footer with Visible Updated Date */}
+      {/* Footer */}
       <footer className="py-6 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/60 dark:border-slate-800/60 space-y-1">
         <div>
-          Med Health Platform · Phase 1: Family Space & Clinic Stub · 2026 · Cairo, Egypt
-        </div>
-        <div className="text-[11px] text-slate-400 dark:text-slate-500 flex items-center justify-center gap-1.5">
-          <span>{isAr ? "تاريخ آخر تحديث:" : "Last updated:"}</span>
-          <time dateTime="2026-10-28" className="font-medium text-slate-600 dark:text-slate-300">
-            {isAr ? "28 أكتوبر 2026" : "October 28, 2026"}
-          </time>
+          MySeha Platform · سجلي الطبي · Cairo, Egypt
         </div>
       </footer>
     </div>

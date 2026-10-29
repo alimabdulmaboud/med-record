@@ -3,11 +3,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, HelpCircle, Calendar } from "lucide-react";
 
+import { canonicalUrl } from "@/lib/config/site";
+
 export const metadata: Metadata = {
-  title: "الأسئلة الشائعة — Med Record | كل ما تحتاج معرفته عن المنصة",
-  description: "إجابات مباشرة ومفصلة حول منصة Med Record: تكلفة فضاء العائلة (0 جنيه)، آلية عمل بوابة العيادات، وأمان وتشفير السجلات الطبية وفق معايير RLS. تاريخ آخر تحديث: 28 أكتوبر 2026.",
+  title: "الأسئلة الشائعة — MySeha | كل ما تحتاج معرفته عن المنصة",
+  description: "إجابات مباشرة ومفصلة حول منصة MySeha: فضاء العائلة، وآلية عمل بوابة العيادات، وحماية وسرية السجلات الطبية وفق معايير الأمان.",
   alternates: {
-    canonical: "https://med-record-delta.vercel.app/faq",
+    canonical: canonicalUrl("/faq"),
   },
 };
 
@@ -42,8 +44,6 @@ export default function FAQPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "datePublished": "2026-01-15T08:00:00+02:00",
-    "dateModified": "2026-10-28T14:00:00+02:00",
     "mainEntity": faqData.map((item) => ({
       "@type": "Question",
       "name": item.q,

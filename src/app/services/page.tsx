@@ -12,11 +12,13 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
+import { canonicalUrl, SITE_URL } from "@/lib/config/site";
+
 export const metadata: Metadata = {
-  title: "خدمات المنصة وحلول العيادات — Med Record | باقات الأسر والكوادر الطبية",
-  description: "استعرض خدمات منصة Med Record: فضاء السجل الطبي المجاني للأسرة (0 جنيه)، برنامج عيادات الأطفال (WHO)، برنامج عيادات التغذية العلاجية، ومحرك طابور الانتظار الذكي.",
+  title: "خدمات المنصة وحلول العيادات — MySeha | باقات الأسر والكوادر الطبية",
+  description: "استعرض خدمات منصة MySeha: فضاء السجل الطبي للأسرة، ونظام عيادات الأطفال (WHO)، ونظام عيادات التغذية العلاجية، ومحرك تنظيم المواعيد.",
   alternates: {
-    canonical: "https://med-record-delta.vercel.app/services",
+    canonical: canonicalUrl("/services"),
   },
 };
 
@@ -99,22 +101,20 @@ export default function ServicesPage() {
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": "https://med-record-delta.vercel.app/services/#webpage",
-        "url": "https://med-record-delta.vercel.app/services",
-        "name": "خدمات وحلول منصة Med Record للعيادات والأسرة",
-        "description": "استعراض كامل لخدمات منصة Med Record: فضاء السجل الطبي الموحد للأسرة، برمجيات عيادات طب الأطفال والتغذية العلاجية، ومحرك الطابور الذكي.",
-        "datePublished": "2026-01-15T08:00:00+02:00",
-        "dateModified": "2026-10-28T14:00:00+02:00"
+        "@id": `${SITE_URL}/services/#webpage`,
+        "url": `${SITE_URL}/services`,
+        "name": "خدمات وحلول منصة MySeha للعيادات والأسرة",
+        "description": "استعراض كامل لخدمات منصة MySeha: فضاء السجل الطبي الموحد للأسرة، برمجيات عيادات طب الأطفال والتغذية العلاجية، ومحرك تنظيم المواعيد."
       },
       ...services.map((svc) => ({
         "@type": "Service",
-        "@id": `https://med-record-delta.vercel.app/services/#${svc.id}`,
+        "@id": `${SITE_URL}/services/#${svc.id}`,
         "name": svc.title,
         "description": svc.description,
         "provider": {
           "@type": "Organization",
-          "name": "سجلي الطبي — Med Record",
-          "url": "https://med-record-delta.vercel.app"
+          "name": "سجلي الطبي — MySeha",
+          "url": SITE_URL
         },
         "audience": {
           "@type": "Audience",
@@ -201,8 +201,7 @@ export default function ServicesPage() {
         </div>
 
         <footer className="mt-12 text-center text-xs text-slate-400 space-y-1">
-          <div>Med Health Platform · دليل الخدمات الرسمية · 2026</div>
-          <p>تاريخ آخر مراجعة وتحديث: 28 أكتوبر 2026</p>
+          <div>MySeha Platform · دليل الخدمات الرسمية</div>
         </footer>
       </div>
     </div>

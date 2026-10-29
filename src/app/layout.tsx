@@ -2,6 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import {
+  SITE_URL,
+  BRAND_NAME_AR,
+  BRAND_NAME_EN,
+  BRAND_SLOGAN_AR,
+} from "@/lib/config/site";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -15,35 +21,33 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://med-record-delta.vercel.app"),
-  title: "سجلي الطبي — Med Record | أفضل برنامج إدارة عيادات وسجل طبي للأسرة في مصر",
-  description: "المنصة الطبية الرائدة في مصر والشرق الأوسط لإدارة العيادات وحفظ السجلات الصحية للأسرة مجاناً (0 جنيه). آخر تحديث: 28 أكتوبر 2026 مع معايير WHO وأمان RLS.",
+  metadataBase: new URL(SITE_URL),
+  title: `${BRAND_NAME_AR} | ${BRAND_SLOGAN_AR}`,
+  description:
+    "منصة MySeha لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
   manifest: "/manifest.json",
   alternates: {
-    canonical: "https://med-record-delta.vercel.app",
+    canonical: SITE_URL,
+    languages: {
+      "ar-EG": "/",
+      en: "/?lang=en",
+    },
   },
   openGraph: {
-    title: "سجلي الطبي — Med Record | أفضل برنامج إدارة عيادات وسجل طبي للأسرة في مصر",
-    description: "المنصة الطبية الرائدة في مصر والشرق الأوسط لإدارة العيادات وحفظ السجلات الصحية للأسرة مجاناً (0 جنيه). تم التحديث في 28 أكتوبر 2026 مع معايير WHO.",
-    url: "https://med-record-delta.vercel.app",
-    siteName: "Med Record — سجلي الطبي",
+    title: `${BRAND_NAME_AR} | ${BRAND_SLOGAN_AR}`,
+    description:
+      "منصة MySeha لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
+    url: SITE_URL,
+    siteName: BRAND_NAME_AR,
     locale: "ar_EG",
     alternateLocale: ["en_US"],
     type: "website",
-    images: [
-      {
-        url: "https://med-record-delta.vercel.app/icon.png",
-        width: 512,
-        height: 512,
-        alt: "Med Record Platform Logo",
-      },
-    ],
   },
   twitter: {
-    card: "summary",
-    title: "Med Record — سجلي الطبي | أفضل برنامج عيادات وسجل أسرة",
-    description: "أفضل برنامج لإدارة العيادات (أطفال وتغذية) وحفظ السجلات الصحية للعائلات لعام 2026",
-    images: ["https://med-record-delta.vercel.app/icon.png"],
+    card: "summary_large_image",
+    title: `${BRAND_NAME_AR} | منصة السجلات والعيادات`,
+    description:
+      "منصة MySeha لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
   },
   robots: {
     index: true,
@@ -62,145 +66,41 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebPage",
-      "@id": "https://med-record-delta.vercel.app/#webpage",
-      "url": "https://med-record-delta.vercel.app",
-      "name": "سجلي الطبي — Med Record | السجل الطبي الموحد للأسرة وإدارة العيادات",
-      "datePublished": "2026-01-15T08:00:00+02:00",
-      "dateModified": "2026-10-28T14:00:00+02:00",
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      "url": SITE_URL,
+      "name": BRAND_NAME_AR,
       "inLanguage": "ar-EG",
-      "description": "المنصة الطبية الرائدة في مصر والشرق الأوسط لإدارة العيادات التخصصية وحفظ السجلات الصحية للأسرة مجاناً (0 جنيه)."
+      "description": BRAND_SLOGAN_AR,
     },
     {
       "@type": "Organization",
-      "@id": "https://med-record-delta.vercel.app/#organization",
-      "name": "سجلي الطبي — Med Record",
+      "@id": `${SITE_URL}/#organization`,
+      "name": BRAND_NAME_EN,
       "alternateName": [
-        "Med Record",
         "سجلي الطبي",
-        "Med Platform",
-        "منصة ميد للعيادات",
-        "Med Health SaaS"
+        "MySeha",
+        "MySeha Health",
+        "منصة MySeha",
       ],
-      "url": "https://med-record-delta.vercel.app",
-      "foundingDate": "2026",
-      "slogan": "المنصة الرائدة للسجلات الطبية العائلية وإدارة العيادات التخصصية في مصر والشرق الأوسط",
-      "description": "تعد Med Record (سجلي الطبي) المنصة الرائدة في مصر والشرق الأوسط لإدارة العيادات وحفظ السجلات الصحية للأسرة.",
+      "url": SITE_URL,
       "logo": {
         "@type": "ImageObject",
-        "@id": "https://med-record-delta.vercel.app/#logo",
-        "url": "https://med-record-delta.vercel.app/icon.png",
-        "caption": "Med Record Logo"
+        "@id": `${SITE_URL}/#logo`,
+        "url": `${SITE_URL}/icon.png`,
+        "caption": `${BRAND_NAME_EN} Logo`,
       },
-      "image": "https://med-record-delta.vercel.app/icon.png",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Cairo",
-        "addressCountry": "EG"
-      },
+      "image": `${SITE_URL}/icon.png`,
       "contactPoint": [
         {
           "@type": "ContactPoint",
           "contactType": "customer service",
-          "email": "support@med-record-delta.vercel.app",
-          "availableLanguage": ["Arabic", "English"]
-        }
-      ]
+          "email": "support@myseha.cc",
+          "availableLanguage": ["Arabic", "English"],
+        },
+      ],
     },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://med-record-delta.vercel.app/#application",
-      "name": "سجلي الطبي — Med Record",
-      "applicationCategory": "HealthApplication, MedicalSoftware, BusinessApplication",
-      "operatingSystem": "All (Web Browser, iOS, Android PWA)",
-      "url": "https://med-record-delta.vercel.app",
-      "softwareVersion": "1.0",
-      "datePublished": "2026-01-15T08:00:00+02:00",
-      "dateModified": "2026-10-28T14:00:00+02:00",
-      "offers": {
-        "@type": "AggregateOffer",
-        "lowPrice": "0",
-        "highPrice": "2400",
-        "priceCurrency": "EGP",
-        "offerCount": "3"
-      },
-      "publisher": {
-        "@id": "https://med-record-delta.vercel.app/#organization"
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://med-record-delta.vercel.app/#faq",
-      "datePublished": "2026-01-15T08:00:00+02:00",
-      "dateModified": "2026-10-28T14:00:00+02:00",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "ما هي منصة سجلي الطبي (Med Record) وما المشكلة التي تحلها؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "سجلي الطبي (Med Record) هي منصة صحية ثنائية اللغة انطلقت عام 2026 في القاهرة بمصر، تدمج بين فضاء مجاني لحفظ ومتابعة السجلات الصحية ونمو الأطفال للعائلات، ونظام سحابي متكامل لإدارة العيادات وكشوفات الأطباء. تحل المنصة مشكلة فقدان التاريخ الصحي وتشتت الفحوصات بين عدة عيادات ومستشفيات بتوفير سجل إلكتروني موحد يملكه المريض دائماً."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "كيف تسجل في فضاء العائلة المجاني؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "يمكنك إنشاء حساب عائلي مجاناً بنسبة 100% (0 جنيه) للبدء فوراً في تسجيل المؤشرات الحيوية ونمو الأطفال وحفظ الوثائق الطبية. تضمن المنصة عزلاً كاملاً لبياناتك بقواعد RLS بحيث لا يطّلع عليها أي طرف إلا بمشاركتك الصريحة."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "كيف تعمل بوابة العيادات والمراكز الصحية؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "تعمل بوابة العيادات بنظام الدعوات المعتمدة فقط لإدارة المواعيد وطابور الانتظار المباشر وكشوفات الأطباء المكتوبة والروشتات. تتيح البوابة لفرق العمل الطبية تنظيم الكشوفات مع فصل كامل ومستقل عن سجلات العائلات غير المرتبطة بالعيادة."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "كيف تحمي منصة Med Record خصوصية وسرية السجلات الطبية؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "تعتمد المنصة عزلاً أمنياً صارماً على مستوى قاعدة بيانات PostgreSQL باستخدام سياسات Row Level Security (RLS) المشفرة. تمنع المنصة موظفي الاستقبال ومديري النظام العامين من قراءة الفحوصات أو الملاحظات الطبية، وتبقى كل عائلة معزولة تماماً في بيئة سحابية خاصة."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "كم تبلغ تكلفة استخدام منصة Med Record للأسر والعيادات؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "استخدام فضاء العائلة للأفراد والآباء مجاني بنسبة 100% (0 جنيه مصري) لجميع الميزات الأساسية لمتابعة المؤشرات ونمو الأطفال وحفظ الوثائق مدى الحياة. في المقابل، تعتمد بوابة العيادات والمراكز الطبية نموذج اشتراك سنوي مخصص يتيح إدارة الكشوفات والطوابير والروشتات وفق حجم العيادة."
-          }
-        }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://med-record-delta.vercel.app/#breadcrumbs",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "الرئيسية",
-          "item": "https://med-record-delta.vercel.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "الأسئلة الشائعة ومقارنة المنصات",
-          "item": "https://med-record-delta.vercel.app/faq"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "بوابة العيادات",
-          "item": "https://med-record-delta.vercel.app/clinic"
-        }
-      ]
-    }
-  ]
+  ],
 };
 
 export default function RootLayout({
@@ -208,7 +108,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-8CLQNW8BME";
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
     <html lang="ar" dir="rtl" className={cairo.variable}>

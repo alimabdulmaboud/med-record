@@ -1,14 +1,14 @@
 openapi: 3.1.0
 info:
-  title: Med Record Platform API
-  description: Unified Family Health Records & Specialty Clinic Practice Management API for Med Record.
+  title: MySeha Platform API
+  description: Unified Family Health Records & Specialty Clinic Practice Management API for MySeha.
   version: 1.0.0
   contact:
-    name: Med Record Engineering
-    url: https://med-record-delta.vercel.app
-    email: support@med-record-delta.vercel.app
+    name: MySeha Engineering
+    url: https://myseha.cc
+    email: support@myseha.cc
 servers:
-  - url: https://med-record-delta.vercel.app
+  - url: https://myseha.cc
     description: Production Server
 paths:
   /api/drugs/search:

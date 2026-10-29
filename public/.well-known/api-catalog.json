@@ -1,20 +1,20 @@
 {
   "linkset": [
     {
-      "anchor": "https://med-record-delta.vercel.app/api",
+      "anchor": "https://myseha.cc/api",
       "service-desc": [
         {
-          "href": "https://med-record-delta.vercel.app/openapi.yaml",
+          "href": "https://myseha.cc/openapi.yaml",
           "type": "application/yaml"
         },
         {
-          "href": "https://med-record-delta.vercel.app/openapi.json",
+          "href": "https://myseha.cc/openapi.json",
           "type": "application/vnd.oai.openapi+json"
         }
       ],
       "service-doc": [
         {
-          "href": "https://med-record-delta.vercel.app/services",
+          "href": "https://myseha.cc/services",
           "type": "text/html"
         }
       ]
