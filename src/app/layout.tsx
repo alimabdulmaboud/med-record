@@ -8,6 +8,7 @@ import {
   BRAND_NAME_EN,
   BRAND_SLOGAN_AR,
 } from "@/lib/config/site";
+import { SuperAdminBar } from "@/components/layout/SuperAdminBar";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -123,6 +124,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen font-sans antialiased bg-slate-50 text-slate-900">
         {children}
+        <SuperAdminBar />
         {gaId && (
           <>
             <Script

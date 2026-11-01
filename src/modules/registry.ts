@@ -1,8 +1,23 @@
 import { coreModule } from "./core";
 import { pediatricsModule } from "./pediatrics";
 import { nutritionModule } from "./nutrition";
+import { cardiologyModule } from "./cardiology";
+import { obstetricsGynecologyModule } from "./obstetrics-gynecology";
+import { dermatologyModule } from "./dermatology";
+import { dentalModule } from "./dental";
+import { psychiatryModule } from "./psychiatry";
+import { opticalModule } from "./optical";
 
-export type ModuleId = "core" | "pediatrics" | "nutrition";
+export type ModuleId =
+  | "core"
+  | "pediatrics"
+  | "nutrition"
+  | "cardiology"
+  | "obstetrics_gynecology"
+  | "dermatology"
+  | "dental"
+  | "psychiatry"
+  | "optical";
 
 export interface SpecialtyModule {
   id: ModuleId;
@@ -26,6 +41,12 @@ export const MODULE_REGISTRY: Record<ModuleId, SpecialtyModule> = {
   core: coreModule,
   pediatrics: pediatricsModule,
   nutrition: nutritionModule,
+  cardiology: cardiologyModule,
+  obstetrics_gynecology: obstetricsGynecologyModule,
+  dermatology: dermatologyModule,
+  dental: dentalModule,
+  psychiatry: psychiatryModule,
+  optical: opticalModule,
 };
 
 /**

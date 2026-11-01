@@ -40,7 +40,16 @@ export default function FamilyLoginPage() {
       localStorage.setItem("med_user_email", email);
       document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
 
-      if (consented) {
+      const cleanEmail = email.trim().toLowerCase();
+      if (cleanEmail === "admin@med.local" || (cleanEmail.includes("admin") && !cleanEmail.includes("doctor"))) {
+        router.push("/admin");
+      } else if (cleanEmail.includes("doctor")) {
+        router.push("/doctor");
+      } else if (cleanEmail.includes("owner")) {
+        router.push("/owner/reports");
+      } else if (cleanEmail.includes("reception")) {
+        router.push("/reception");
+      } else if (consented) {
         router.push("/family");
       } else {
         router.push("/consent");

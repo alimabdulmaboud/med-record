@@ -35,6 +35,7 @@ import { getFullPediatricRecord } from "@/modules/pediatrics/service";
 import { PediatricsWorkspace } from "@/components/pediatrics/PediatricsWorkspace";
 import { getFullNutritionRecord } from "@/modules/nutrition/service";
 import { NutritionWorkspace } from "@/components/nutrition/NutritionWorkspace";
+import { SpecialtiesHub } from "@/components/specialties/SpecialtiesHub";
 import {
   Stethoscope,
   Users,
@@ -95,8 +96,17 @@ export default function DoctorDashboardPage() {
     end_of_day_time: "22:00",
   });
 
-  // Enabled modules for current clinic (pediatrics and nutrition enabled)
-  const [clinicEnabledModules] = useState<string[]>(["pediatrics", "nutrition"]);
+  // Enabled modules for current clinic (all active specialties enabled for clinical review)
+  const [clinicEnabledModules] = useState<string[]>([
+    "pediatrics",
+    "nutrition",
+    "cardiology",
+    "obstetrics_gynecology",
+    "dermatology",
+    "dental",
+    "psychiatry",
+    "optical",
+  ]);
 
   // Seed / Live Queue Entries
   const [queueEntries, setQueueEntries] = useState<QueueEntry[]>([
@@ -1019,6 +1029,11 @@ export default function DoctorDashboardPage() {
                 />
               </div>
             )}
+
+            {/* ============================================================== */}
+            {/* MULTI-SPECIALTY CLINICAL HUB (Cardiology, OB/GYN, Derm, etc.) */}
+            {/* ============================================================== */}
+            <SpecialtiesHub />
 
             {/* ============================================================== */}
             {/* CURRENT VISIT FORM */}

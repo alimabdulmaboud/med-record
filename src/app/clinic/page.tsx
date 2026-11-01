@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Building2,
   Stethoscope,
@@ -12,15 +13,20 @@ import {
   Lock,
   PhoneCall,
   CheckCircle2,
-  AlertCircle,
+  Sparkles,
+  ShieldCheck,
+  BarChart3,
+  Tv,
 } from "lucide-react";
 import { CLINIC_ROUTING_ROLES, getClinicRoleDetails } from "./roles";
 import { Footer } from "@/components/layout/Footer";
 
 export default function ClinicGatewayPage() {
+  const router = useRouter();
   const [selectedRole, setSelectedRole] = useState<string>("doctor");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("doctor.admin@med.local");
+  const [password, setPassword] = useState("Password123!");
+  const [loginLoading, setLoginLoading] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [contactSuccess, setContactSuccess] = useState(false);
   const [clinicName, setClinicName] = useState("");
@@ -30,7 +36,63 @@ export default function ClinicGatewayPage() {
 
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert("بوابة العيادات قيد التفعيل التجريبي للمؤسسات المدعوة فقط. يرجى مراجعة رابط الدعوة المرسل لبريدك الإلكتروني.");
+    setLoginLoading(true);
+
+    const cleanEmail = (email || "").trim().toLowerCase();
+
+    // Set auth cookies and session
+    localStorage.setItem("med_user_email", cleanEmail || "doctor.admin@med.local");
+    localStorage.setItem("med_user_role", selectedRole);
+    document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
+    document.cookie = "med_consent_accepted=true; path=/; max-age=86400; SameSite=Lax";
+
+    // Determine target route
+    let target = "/doctor";
+    if (cleanEmail === "admin@med.local" || (cleanEmail.includes("admin") && !cleanEmail.includes("doctor"))) {
+      target = "/admin";
+    } else if (cleanEmail.includes("owner") || selectedRole === "manager") {
+      target = "/owner/reports";
+    } else if (cleanEmail.includes("reception") || selectedRole === "receptionist") {
+      target = "/reception";
+    } else {
+      target = "/doctor";
+    }
+
+    setTimeout(() => {
+      router.push(target);
+    }, 250);
+  };
+
+  const handleQuickLogin = (roleTarget: "doctor" | "admin" | "owner" | "reception" | "tv") => {
+    setLoginLoading(true);
+    let targetEmail = "doctor.admin@med.local";
+    let targetPath = "/doctor";
+    let role = "doctor";
+
+    if (roleTarget === "admin") {
+      targetEmail = "admin@med.local";
+      targetPath = "/admin";
+      role = "platform_admin";
+    } else if (roleTarget === "owner") {
+      targetEmail = "owner.peds@med.local";
+      targetPath = "/owner/reports";
+      role = "clinic_owner";
+    } else if (roleTarget === "reception") {
+      targetEmail = "reception.peds@med.local";
+      targetPath = "/reception";
+      role = "receptionist";
+    } else if (roleTarget === "tv") {
+      targetEmail = "reception.peds@med.local";
+      targetPath = "/queue/tv";
+      role = "receptionist";
+    }
+
+    localStorage.setItem("med_user_email", targetEmail);
+    localStorage.setItem("med_user_role", role);
+    document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
+    document.cookie = "med_consent_accepted=true; path=/; max-age=86400; SameSite=Lax";
+
+    router.push(targetPath);
   };
 
   const handleContactSubmit = (e: React.FormEvent) => {
@@ -68,19 +130,109 @@ export default function ClinicGatewayPage() {
       </header>
 
       {/* Main Container */}
-      <main className="flex-1 max-w-4xl w-full mx-auto p-4 md:p-8 flex flex-col justify-center">
-        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 md:p-10">
+      <main className="flex-1 max-w-5xl w-full mx-auto p-4 md:p-8 flex flex-col justify-center">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 md:p-10">
           
           {/* Important Security Notice Banner */}
-          <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl p-4 mb-8 flex items-start gap-3">
-            <ShieldAlert className="w-6 h-6 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+          <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-4 mb-8 flex items-start gap-3">
+            <ShieldCheck className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
             <div>
-              <h2 className="font-semibold text-amber-900 dark:text-amber-200 text-sm md:text-base">
-                نظام مغلق ومحمي بالدعوات فقط (Invitation-Only)
-              </h2>
-              <p className="text-xs md:text-sm text-amber-800 dark:text-amber-300 mt-1 leading-relaxed">
-                {roleDetails.noticeAr}
+              <div className="flex items-center gap-2">
+                <h2 className="font-bold text-emerald-900 dark:text-emerald-200 text-sm md:text-base">
+                  بوابة المراجعة الشاملة (Super Admin & Staff Gateway)
+                </h2>
+                <span className="text-[11px] font-bold bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded-full">
+                  جاهز للمراجعة الفورية
+                </span>
+              </div>
+              <p className="text-xs md:text-sm text-emerald-800 dark:text-emerald-300 mt-1 leading-relaxed">
+                سجل دخولك كـ Super Admin أو طبيب استشاري لمراجعة كافة التحديثات والتخصصات الطبية الجديدة بدون قيود.
               </p>
+            </div>
+          </div>
+
+          {/* Quick 1-Click Super Admin / Review Buttons Strip */}
+          <div className="mb-8 p-4 bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-md">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-amber-400" />
+                <span className="text-xs font-bold text-slate-100">
+                  الدخول السريع بنقرة واحدة لوضع المشرف العام (Super Admin 1-Click Access):
+                </span>
+              </div>
+              <span className="text-[10px] text-slate-400 font-mono">
+                اختر الواجهة التي تريد مراجعتها مباشرة
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button
+                type="button"
+                onClick={() => handleQuickLogin("doctor")}
+                className="p-3 bg-teal-600 hover:bg-teal-500 rounded-xl text-right transition-all flex flex-col justify-between shadow-sm hover:scale-[1.02]"
+              >
+                <div className="flex items-center justify-between">
+                  <Stethoscope className="w-4 h-4 text-teal-200" />
+                  <span className="text-[10px] bg-teal-700 text-teal-100 px-1.5 py-0.5 rounded font-bold">
+                    الأهم
+                  </span>
+                </div>
+                <div className="mt-2">
+                  <div className="text-xs font-bold text-white">الكشف والتخصصات الطبية</div>
+                  <div className="text-[10px] text-teal-200">القلب، النساء، الأسنان، العيون...</div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleQuickLogin("admin")}
+                className="p-3 bg-blue-600 hover:bg-blue-500 rounded-xl text-right transition-all flex flex-col justify-between shadow-sm hover:scale-[1.02]"
+              >
+                <div className="flex items-center justify-between">
+                  <Building2 className="w-4 h-4 text-blue-200" />
+                  <span className="text-[10px] bg-blue-700 text-blue-100 px-1.5 py-0.5 rounded font-bold">
+                    Super Admin
+                  </span>
+                </div>
+                <div className="mt-2">
+                  <div className="text-xs font-bold text-white">إدارة المنصة والعيادات</div>
+                  <div className="text-[10px] text-blue-200">التراخيص، الحسابات، التدقيق</div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleQuickLogin("owner")}
+                className="p-3 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-right transition-all flex flex-col justify-between shadow-sm hover:scale-[1.02]"
+              >
+                <div className="flex items-center justify-between">
+                  <BarChart3 className="w-4 h-4 text-indigo-200" />
+                  <span className="text-[10px] bg-indigo-700 text-indigo-100 px-1.5 py-0.5 rounded font-bold">
+                    تقارير
+                  </span>
+                </div>
+                <div className="mt-2">
+                  <div className="text-xs font-bold text-white">مالك العيادة والإيرادات</div>
+                  <div className="text-[10px] text-indigo-200">المالية، أداء الأطباء</div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleQuickLogin("reception")}
+                className="p-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-right transition-all flex flex-col justify-between shadow-sm hover:scale-[1.02]"
+              >
+                <div className="flex items-center justify-between">
+                  <Users className="w-4 h-4 text-emerald-400" />
+                  <span className="text-[10px] bg-slate-700 text-slate-300 px-1.5 py-0.5 rounded font-bold">
+                    استقبال
+                  </span>
+                </div>
+                <div className="mt-2">
+                  <div className="text-xs font-bold text-white">شاشة الاستقبال والطابور</div>
+                  <div className="text-[10px] text-slate-400">حجز وتنظيم انتظار المرضى</div>
+                </div>
+              </button>
             </div>
           </div>
 
@@ -95,7 +247,16 @@ export default function ClinicGatewayPage() {
                   <button
                     key={role.id}
                     type="button"
-                    onClick={() => setSelectedRole(role.id)}
+                    onClick={() => {
+                      setSelectedRole(role.id);
+                      if (role.id === "doctor") {
+                        setEmail("doctor.admin@med.local");
+                      } else if (role.id === "manager") {
+                        setEmail("owner.peds@med.local");
+                      } else if (role.id === "receptionist") {
+                        setEmail("reception.peds@med.local");
+                      }
+                    }}
                     className={`w-full text-right p-4 rounded-xl border transition-all ${
                       selectedRole === role.id
                         ? "border-teal-600 bg-teal-50/50 dark:bg-teal-950/30 text-teal-950 dark:text-teal-100 shadow-sm"
@@ -117,12 +278,12 @@ export default function ClinicGatewayPage() {
               </div>
             </div>
 
-            {/* Login Only Form Column */}
+            {/* Login Form Column */}
             <div className="flex flex-col justify-between border-t md:border-t-0 md:border-r border-slate-200 dark:border-slate-800 pt-6 md:pt-0 md:pr-8">
               <div>
-                <h3 className="text-base font-bold mb-1">تسجيل الدخول لأعضاء الفريق</h3>
+                <h3 className="text-base font-bold mb-1">تسجيل الدخول المباشر</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
-                  إذا تم تفعيل حسابك من خلال دعوة معتمدة، سجل دخولك أدناه
+                  أدخل بيانات الحساب المعتمد أو اضغط على تسجيل الدخول للبدء فوراً:
                 </p>
 
                 <form onSubmit={handleLoginSubmit} className="space-y-4">
@@ -137,8 +298,8 @@ export default function ClinicGatewayPage() {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="doctor@clinic.com"
-                        className="w-full pr-10 pl-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                        placeholder="doctor.admin@med.local"
+                        className="w-full pr-10 pl-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono"
                       />
                     </div>
                   </div>
@@ -155,19 +316,26 @@ export default function ClinicGatewayPage() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="w-full pr-10 pl-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                        className="w-full pr-10 pl-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono"
                       />
                     </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-700 text-white font-medium rounded-lg text-sm shadow-sm transition-colors mt-2"
+                    disabled={loginLoading}
+                    className="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-700 disabled:opacity-50 text-white font-medium rounded-lg text-sm shadow-sm transition-colors mt-2 flex items-center justify-center gap-2"
                   >
-                    تسجيل الدخول
+                    {loginLoading ? (
+                      <>
+                        <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        <span>جاري التحقق والدخول...</span>
+                      </>
+                    ) : (
+                      <span>تسجيل الدخول</span>
+                    )}
                   </button>
 
-                  {/* Strictly NO signup button allowed here */}
                   <div className="text-center text-xs text-slate-400 dark:text-slate-500 pt-2">
                     لا يوجد إنشاء حساب ذاتي. يتم إنشاء الحسابات عبر دعوات رسمية فقط.
                   </div>
