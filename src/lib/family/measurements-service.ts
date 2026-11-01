@@ -255,13 +255,25 @@ export async function getLatestVitalsSummary(personId: string): Promise<PersonVi
     if (!summary.latest_temperature && m.measurement_type === 'temperature') {
       summary.latest_temperature = m;
     }
-    if (!summary.latest_weight && m.measurement_type === 'weight') {
+    if (
+      !summary.latest_weight &&
+      (m.measurement_type === 'weight' ||
+        (m.measurement_type === 'growth_entry' && m.values.weight_kg !== undefined))
+    ) {
       summary.latest_weight = m;
     }
-    if (!summary.latest_height && m.measurement_type === 'height') {
+    if (
+      !summary.latest_height &&
+      (m.measurement_type === 'height' ||
+        (m.measurement_type === 'growth_entry' && m.values.height_cm !== undefined))
+    ) {
       summary.latest_height = m;
     }
-    if (!summary.latest_head_circumference && m.measurement_type === 'head_circumference') {
+    if (
+      !summary.latest_head_circumference &&
+      (m.measurement_type === 'head_circumference' ||
+        (m.measurement_type === 'growth_entry' && m.values.head_circumference_cm !== undefined))
+    ) {
       summary.latest_head_circumference = m;
     }
     if (!summary.latest_growth && m.measurement_type === 'growth_entry') {

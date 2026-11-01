@@ -19,6 +19,7 @@ export default function NewPersonPage() {
       birth_date: data.birth_date,
       sex: data.sex,
       blood_type: data.blood_type || "unknown",
+      relationship: data.relationship || null,
       allergies: data.allergies || [],
       chronic_conditions: data.chronic_conditions || [],
       phone_number: data.phone_number || null,

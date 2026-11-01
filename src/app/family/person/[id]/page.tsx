@@ -110,6 +110,7 @@ const INITIAL_DEMO_PEOPLE: Person[] = [
     birth_date: "1988-06-15",
     sex: "male",
     blood_type: "A+",
+    relationship: "صاحب الحساب (رب الأسرة)",
     allergies: ["بنسلين (Penicillin)"],
     chronic_conditions: ["ارتفاع ضغط الدم (Hypertension)"],
     phone_number: "+201012345678",
@@ -126,6 +127,7 @@ const INITIAL_DEMO_PEOPLE: Person[] = [
     birth_date: "2021-04-10",
     sex: "female",
     blood_type: "A+",
+    relationship: "الابنة",
     allergies: ["الفول السوداني (Peanuts)"],
     chronic_conditions: [],
     phone_number: null,
@@ -142,6 +144,7 @@ const INITIAL_DEMO_PEOPLE: Person[] = [
     birth_date: "2025-08-20",
     sex: "male",
     blood_type: "O+",
+    relationship: "الابن",
     allergies: [],
     chronic_conditions: [],
     phone_number: null,
@@ -557,10 +560,15 @@ export default function PersonHealthDashboard({
             </div>
 
             <div className="space-y-1">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
                   {person.name}
                 </h2>
+                {person.relationship && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 font-extrabold text-xs">
+                    {person.relationship}
+                  </span>
+                )}
                 {person.blood_type && person.blood_type !== "unknown" && (
                   <span className="px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900 font-extrabold text-xs">
                     {person.blood_type}
@@ -653,7 +661,7 @@ export default function PersonHealthDashboard({
         )}
 
         {/* Latest Vitals Snapshot Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
           {/* BP */}
           <div
             onClick={() => handleOpenQuickLog("blood_pressure")}
@@ -769,6 +777,29 @@ export default function PersonHealthDashboard({
             {summary?.latest_growth?.percentiles?.weight_for_age_percentile !== undefined && (
               <span className="block mt-1 text-[9px] font-bold text-purple-600">
                 P{summary.latest_growth.percentiles.weight_for_age_percentile}
+              </span>
+            )}
+          </div>
+
+          {/* Height (Universal for all members) */}
+          <div
+            onClick={() => handleOpenQuickLog("height")}
+            className="cursor-pointer bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-teal-500 transition-all shadow-xs"
+          >
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-[11px] font-bold text-slate-500">الطول</span>
+              <Ruler className="w-4 h-4 text-emerald-500" />
+            </div>
+            <div className="text-lg font-black text-slate-900 dark:text-white">
+              {summary?.latest_height?.values.height_cm ??
+                summary?.latest_growth?.values.height_cm ?? (
+                  <span className="text-slate-300 text-sm">--</span>
+                )}
+            </div>
+            <span className="text-[10px] text-slate-400">سم</span>
+            {summary?.latest_growth?.percentiles?.height_for_age_percentile !== undefined && (
+              <span className="block mt-1 text-[9px] font-bold text-emerald-600">
+                P{summary.latest_growth.percentiles.height_for_age_percentile}
               </span>
             )}
           </div>
@@ -922,6 +953,8 @@ export default function PersonHealthDashboard({
                   { id: "heart_rate", label: "النبض" },
                   { id: "spo2", label: "الأكسجين" },
                   { id: "temperature", label: "الحرارة" },
+                  { id: "weight", label: "الوزن" },
+                  { id: "height", label: "الطول" },
                 ].map((item) => (
                   <button
                     key={item.id}

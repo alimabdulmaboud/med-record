@@ -38,6 +38,7 @@ export interface Person {
   blood_type: BloodType;
   allergies: string[];
   chronic_conditions: string[];
+  relationship?: string | null;
   notes?: string | null;
   phone_number?: string | null;
   linked_user_id?: string | null;
@@ -103,6 +104,7 @@ export interface CreatePersonInput {
   birth_date: string;
   sex: Sex;
   blood_type?: BloodType;
+  relationship?: string;
   allergies?: string[];
   chronic_conditions?: string[];
   notes?: string;

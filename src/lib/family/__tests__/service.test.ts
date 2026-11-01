@@ -79,12 +79,19 @@ describe("Phase 1: Family Service & Age Calculation Tests", () => {
         birth_date: "2021-04-10",
         sex: "female",
         blood_type: "A+",
+        relationship: "الابنة",
         allergies: ["فول سوداني"],
       };
 
       const result = await service.createPerson("fam-1", input, "usr-mgr");
       expect(result.id).toBe("p-new");
       expect(result.name).toBe("سارة أحمد");
+
+      expect(mockInsert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          relationship: "الابنة",
+        })
+      );
 
       // Verify audit log has no health data
       expect(mockAuditInsert).toHaveBeenCalledWith(

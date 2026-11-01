@@ -20,11 +20,13 @@ export function getQuickLogDefaults(person: Person): QuickLogDefaults {
       defaultType: 'growth_entry',
       availableTypes: [
         'growth_entry',
+        'height',
+        'weight',
         'temperature',
         'heart_rate',
         'spo2',
-        'weight',
-        'height',
+        'blood_pressure',
+        'blood_glucose',
         'head_circumference',
       ],
     };
@@ -35,11 +37,11 @@ export function getQuickLogDefaults(person: Person): QuickLogDefaults {
     availableTypes: [
       'blood_pressure',
       'blood_glucose',
+      'weight',
+      'height',
       'heart_rate',
       'spo2',
       'temperature',
-      'weight',
-      'height',
     ],
   };
 }

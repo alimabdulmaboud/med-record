@@ -134,6 +134,7 @@ export function createFamilyService(supabaseClient: any) {
           birth_date: personFields.birth_date,
           sex: personFields.sex,
           blood_type: personFields.blood_type || "unknown",
+          relationship: personFields.relationship || null,
           allergies: personFields.allergies || [],
           chronic_conditions: personFields.chronic_conditions || [],
           notes: personFields.notes || null,

@@ -53,11 +53,15 @@ export function PersonCard({ person, onArchive }: PersonCardProps) {
                 <h3 className="font-extrabold text-base md:text-lg text-slate-900 dark:text-white group-hover/avatar:text-teal-600 dark:group-hover/avatar:text-teal-400 transition-colors">
                   {person.name}
                 </h3>
-                {person.linked_user_id && (
+                {person.relationship ? (
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                    {person.relationship}
+                  </span>
+                ) : person.linked_user_id ? (
                   <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300">
                     أنا (الحساب)
                   </span>
-                )}
+                ) : null}
               </div>
               <div className="flex items-center gap-2 text-xs text-slate-500 mt-0.5">
                 <span className="font-medium text-teal-700 dark:text-teal-400">

@@ -25,6 +25,16 @@ interface PersonFormProps {
 const COMMON_ALLERGIES = ["بنسلين", "فول سوداني", "ألبان", "أسبرين", "بيض", "سمسم", "سلفا"];
 const COMMON_CONDITIONS = ["ارتفاع ضغط الدم", "السكري", "حساسية الصدر (ربو)", "الغدة الدرقية", "أنيميا"];
 const BLOOD_TYPES: BloodType[] = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-", "unknown"];
+const COMMON_RELATIONSHIPS = [
+  "صاحب الحساب (رب الأسرة)",
+  "الزوج / الزوجة",
+  "الابن",
+  "الابنة",
+  "الأب",
+  "الأم",
+  "الأخ / الأخت",
+  "الجد / الجدة",
+];
 
 export function PersonForm({ initialData, onSubmit, isEditing = false }: PersonFormProps) {
   const router = useRouter();
@@ -32,6 +42,7 @@ export function PersonForm({ initialData, onSubmit, isEditing = false }: PersonF
   const [birthDate, setBirthDate] = useState(initialData?.birth_date || "");
   const [sex, setSex] = useState<Sex>(initialData?.sex || "male");
   const [bloodType, setBloodType] = useState<BloodType>(initialData?.blood_type || "unknown");
+  const [relationship, setRelationship] = useState(initialData?.relationship || "");
   const [allergies, setAllergies] = useState<string[]>(initialData?.allergies || []);
   const [newAllergy, setNewAllergy] = useState("");
   const [chronicConditions, setChronicConditions] = useState<string[]>(initialData?.chronic_conditions || []);
@@ -115,6 +126,7 @@ export function PersonForm({ initialData, onSubmit, isEditing = false }: PersonF
         birth_date: birthDate,
         sex,
         blood_type: bloodType,
+        relationship: relationship.trim() || undefined,
         allergies,
         chronic_conditions: chronicConditions,
         phone_number: phoneNumber.trim() || undefined,
@@ -169,6 +181,37 @@ export function PersonForm({ initialData, onSubmit, isEditing = false }: PersonF
             onChange={(e) => setName(e.target.value)}
             placeholder="مثال: سارة أحمد مصطفى"
             className="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
+        </div>
+
+        {/* Relationship to Account Owner */}
+        <div>
+          <label htmlFor="person-relationship" className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
+            صلة القرابة بصاحب حساب العائلة
+          </label>
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {COMMON_RELATIONSHIPS.map((rel) => (
+              <button
+                key={rel}
+                type="button"
+                onClick={() => setRelationship(rel)}
+                className={`px-2.5 py-1 text-xs font-bold rounded-xl border transition-all ${
+                  relationship === rel
+                    ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
+                    : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                }`}
+              >
+                {rel}
+              </button>
+            ))}
+          </div>
+          <input
+            id="person-relationship"
+            type="text"
+            value={relationship}
+            onChange={(e) => setRelationship(e.target.value)}
+            placeholder="أو اكتب صلة القرابة (مثال: الابن، الزوجة، الخال، العمة...)"
+            className="w-full px-4 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
           />
         </div>
 
