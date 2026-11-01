@@ -72,19 +72,131 @@ import {
   Legend,
 } from "recharts";
 
+interface SpecialtyDoctorProfile {
+  id: string;
+  doctorId: string;
+  doctorName: string;
+  specialtyTitle: string;
+  clinicId: string;
+  clinicName: string;
+  badge: string;
+  defaultComplaint: string;
+}
+
+const SPECIALTY_DOCTOR_PROFILES: SpecialtyDoctorProfile[] = [
+  {
+    id: "all",
+    doctorId: "doc-1",
+    doctorName: "د. علي عبد المعبود",
+    specialtyTitle: "استشاري مجمع العيادات التخصصية الشامل (جميع التخصصات مفعّلة)",
+    clinicId: "clinic-1",
+    clinicName: "مجمع العيادات التخصصية الشامل",
+    badge: "🏥 جميع التخصصات",
+    defaultComplaint: "كشف استشاري متعدد التخصصات ومراجعة الحالة السريرية",
+  },
+  {
+    id: "cardiology",
+    doctorId: "doc-1",
+    doctorName: "د. مجدي حاتم",
+    specialtyTitle: "استشاري أمراض القلب وقسطرة الأوعية الدموية",
+    clinicId: "clinic-1",
+    clinicName: "مركز القاهرة التخصصي للقلب والأوعية",
+    badge: "❤️ أمراض القلب",
+    defaultComplaint: "خفقان متقطع وتسارع في ضربات القلب مع ألم خفيف بالصدر عند المجهود",
+  },
+  {
+    id: "obstetrics_gynecology",
+    doctorId: "doc-1",
+    doctorName: "د. رانيا فهمي",
+    specialtyTitle: "استشاري النساء والتوليد ورعاية الأجنة والحمل الحرج",
+    clinicId: "clinic-1",
+    clinicName: "عيادة الأمومة التخصصية لرعاية الحوامل",
+    badge: "🤰 النساء والتوليد",
+    defaultComplaint: "متابعة دورية لنمو الجنين في الثلث الثاني وفحص السونار التشريحي",
+  },
+  {
+    id: "dermatology",
+    doctorId: "doc-1",
+    doctorName: "د. شريف الجمل",
+    specialtyTitle: "استشاري الأمراض الجلدية والتناسلية والليزر",
+    clinicId: "clinic-1",
+    clinicName: "عيادة ديرما كير للأمراض الجلدية",
+    badge: "🧴 الجلدية والتجميل",
+    defaultComplaint: "ظهور لويحات حمراء متقشرة على المرفقين والركبتين مصحوبة بحكة",
+  },
+  {
+    id: "dental",
+    doctorId: "doc-1",
+    doctorName: "د. أحمد منصور",
+    specialtyTitle: "استشاري طب وجراحة الفم والأسنان",
+    clinicId: "clinic-1",
+    clinicName: "مركز النخبة لطب وجراحة الأسنان",
+    badge: "🦷 طب الأسنان",
+    defaultComplaint: "ألم نابض في الضرس الخلفي العلوي مع حساسية شديدة للبرودة والحرارة",
+  },
+  {
+    id: "psychiatry",
+    doctorId: "doc-1",
+    doctorName: "د. هبة القاضي",
+    specialtyTitle: "استشاري الطب النفسي والصحة النفسية",
+    clinicId: "clinic-1",
+    clinicName: "عيادة الأمل للاستشارات النفسية والسلوكية",
+    badge: "🧠 الطب النفسي",
+    defaultComplaint: "صعوبة في النوم وأرق مستمر مع قلق وتوتر وتشتت في التركيز",
+  },
+  {
+    id: "optical",
+    doctorId: "doc-1",
+    doctorName: "د. باسم رضوان",
+    specialtyTitle: "استشاري طب وجراحة العيون والبصريات",
+    clinicId: "clinic-1",
+    clinicName: "مركز الرؤية لطب العيون وتصحيح الإبصار",
+    badge: "👁️ العيون والبصريات",
+    defaultComplaint: "تشوش في الرؤية البعيدة وإجهاد بالعين وصداع عند استخدام الشاشات",
+  },
+  {
+    id: "pediatrics",
+    doctorId: "doc-1",
+    doctorName: "د. تامر الشناوي",
+    specialtyTitle: "استشاري طب الأطفال وحديثي الولادة",
+    clinicId: "clinic-1",
+    clinicName: "عيادة النور لطب الأطفال",
+    badge: "👶 طب الأطفال",
+    defaultComplaint: "متابعة النمو والتغذية وتطعيمات العام الأول مع كحة خفيفة",
+  },
+  {
+    id: "nutrition",
+    doctorId: "doc-1",
+    doctorName: "د. نورهان عبد السلام",
+    specialtyTitle: "استشاري التغذية العلاجية وعلاج السمنة",
+    clinicId: "clinic-1",
+    clinicName: "مركز الحياة للتغذية العلاجية",
+    badge: "🥗 التغذية العلاجية",
+    defaultComplaint: "استشارة حمية غذائية لإنقاص الوزن وتحسين مستويات السكر والطاقة",
+  },
+];
+
 export default function DoctorDashboardPage() {
   const [mounted, setMounted] = useState(false);
+  const [activeSpecialtyId, setActiveSpecialtyId] = useState<string>("all");
 
-  // Doctor session state
+  const activeProfile = useMemo(
+    () =>
+      SPECIALTY_DOCTOR_PROFILES.find((p) => p.id === activeSpecialtyId) ||
+      SPECIALTY_DOCTOR_PROFILES[0],
+    [activeSpecialtyId]
+  );
+
+  // Doctor session state derived from active specialty
   const currentDoctor = useMemo(
     () => ({
-      id: "doc-1",
-      name: "د. تامر الشناوي",
-      specialty: "استشاري طب الأطفال وحديثي الولادة",
-      clinicId: "clinic-1",
+      id: activeProfile.doctorId,
+      name: activeProfile.doctorName,
+      specialty: activeProfile.specialtyTitle,
+      clinicId: activeProfile.clinicId,
       role: "doctor",
     }),
-    []
+    [activeProfile]
   );
 
   // Queue settings
@@ -621,7 +733,7 @@ export default function DoctorDashboardPage() {
                     {currentDoctor.name}
                   </span>
                 </h1>
-                <p className="text-xs text-slate-500">{currentDoctor.specialty}</p>
+                <p className="text-xs text-blue-600 font-semibold">{currentDoctor.specialty}</p>
               </div>
             </div>
 
@@ -644,6 +756,44 @@ export default function DoctorDashboardPage() {
               >
                 الرئيسية
               </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Specialty Switcher Sub-Header Bar */}
+        <div className="bg-slate-900 text-white px-4 py-2 border-t border-slate-800 shadow-inner">
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse shrink-0" />
+              <span className="text-xs font-bold text-slate-200 shrink-0">
+                اختيار وتغيير التخصص الطبي:
+              </span>
+              <span className="text-[11px] text-teal-300 bg-teal-950 px-2.5 py-0.5 rounded-full border border-teal-800 font-medium hidden sm:inline">
+                {activeProfile.clinicName}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 overflow-x-auto py-0.5">
+              {SPECIALTY_DOCTOR_PROFILES.map((prof) => {
+                const isSelected = activeSpecialtyId === prof.id;
+                return (
+                  <button
+                    key={prof.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveSpecialtyId(prof.id);
+                      setChiefComplaint(prof.defaultComplaint);
+                    }}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 whitespace-nowrap cursor-pointer ${
+                      isSelected
+                        ? "bg-teal-500 text-slate-950 shadow-md font-black scale-105"
+                        : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+                    }`}
+                  >
+                    <span>{prof.badge}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -976,64 +1126,70 @@ export default function DoctorDashboardPage() {
             {/* ============================================================== */}
             {/* PEDIATRICS SPECIALTY MODULE (Growth, Vaccines, Milestones) */}
             {/* ============================================================== */}
-            {isModuleEnabled("pediatrics", clinicEnabledModules) && patientSummary && (
-              <div className="mb-6">
-                <PediatricsWorkspace
-                  doctor={currentDoctor}
-                  clinicEnabledModules={clinicEnabledModules}
-                  patient={{
-                    id: selectedPatientId,
-                    name: patientSummary.patientName,
-                    dateOfBirth: patientSummary.dateOfBirth || "2022-04-15",
-                    gender: patientSummary.gender || "ذكر",
-                  }}
-                  initialRecord={getFullPediatricRecord(
-                    currentDoctor,
-                    selectedPatientId,
-                    patientSummary.dateOfBirth || "2022-04-15",
-                    clinicEnabledModules
-                  )}
-                  currentMeasurements={{
-                    weightKg: weightKg ? Number(weightKg) : undefined,
-                    heightCm: heightCm ? Number(heightCm) : undefined,
-                  }}
-                  historicalMeasurements={patientSummary.measurementsTimeline.map((m) => ({
-                    date: m.recordedAt,
-                    weightKg: m.weightKg,
-                    heightCm: m.heightCm,
-                  }))}
-                />
-              </div>
-            )}
+            {(activeSpecialtyId === "all" || activeSpecialtyId === "pediatrics") &&
+              isModuleEnabled("pediatrics", clinicEnabledModules) &&
+              patientSummary && (
+                <div className="mb-6">
+                  <PediatricsWorkspace
+                    doctor={currentDoctor}
+                    clinicEnabledModules={clinicEnabledModules}
+                    patient={{
+                      id: selectedPatientId,
+                      name: patientSummary.patientName,
+                      dateOfBirth: patientSummary.dateOfBirth || "2022-04-15",
+                      gender: patientSummary.gender || "ذكر",
+                    }}
+                    initialRecord={getFullPediatricRecord(
+                      currentDoctor,
+                      selectedPatientId,
+                      patientSummary.dateOfBirth || "2022-04-15",
+                      clinicEnabledModules
+                    )}
+                    currentMeasurements={{
+                      weightKg: weightKg ? Number(weightKg) : undefined,
+                      heightCm: heightCm ? Number(heightCm) : undefined,
+                    }}
+                    historicalMeasurements={patientSummary.measurementsTimeline.map((m) => ({
+                      date: m.recordedAt,
+                      weightKg: m.weightKg,
+                      heightCm: m.heightCm,
+                    }))}
+                  />
+                </div>
+              )}
 
             {/* ============================================================== */}
             {/* NUTRITION SPECIALTY MODULE (Energy, Anthropometry, Meal Plans) */}
             {/* ============================================================== */}
-            {isModuleEnabled("nutrition", clinicEnabledModules) && patientSummary && (
-              <div className="mb-6">
-                <NutritionWorkspace
-                  doctor={currentDoctor}
-                  clinicEnabledModules={clinicEnabledModules}
-                  patient={{
-                    id: selectedPatientId,
-                    name: patientSummary.patientName,
-                    age: 32,
-                    gender: patientSummary.gender || "أنثى",
-                  }}
-                  initialRecord={getFullNutritionRecord(
-                    currentDoctor,
-                    selectedPatientId,
-                    clinicEnabledModules
-                  )}
-                  letterhead={clinicLetterhead}
-                />
-              </div>
-            )}
+            {(activeSpecialtyId === "all" || activeSpecialtyId === "nutrition") &&
+              isModuleEnabled("nutrition", clinicEnabledModules) &&
+              patientSummary && (
+                <div className="mb-6">
+                  <NutritionWorkspace
+                    doctor={currentDoctor}
+                    clinicEnabledModules={clinicEnabledModules}
+                    patient={{
+                      id: selectedPatientId,
+                      name: patientSummary.patientName,
+                      age: 32,
+                      gender: patientSummary.gender || "أنثى",
+                    }}
+                    initialRecord={getFullNutritionRecord(
+                      currentDoctor,
+                      selectedPatientId,
+                      clinicEnabledModules
+                    )}
+                    letterhead={clinicLetterhead}
+                  />
+                </div>
+              )}
 
             {/* ============================================================== */}
             {/* MULTI-SPECIALTY CLINICAL HUB (Cardiology, OB/GYN, Derm, etc.) */}
             {/* ============================================================== */}
-            <SpecialtiesHub />
+            {activeSpecialtyId !== "pediatrics" && activeSpecialtyId !== "nutrition" && (
+              <SpecialtiesHub controlledSpecialty={activeSpecialtyId as any} />
+            )}
 
             {/* ============================================================== */}
             {/* CURRENT VISIT FORM */}

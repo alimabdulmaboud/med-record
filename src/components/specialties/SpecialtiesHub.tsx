@@ -48,8 +48,24 @@ import {
 } from "@/modules/optical/service";
 import { ModuleId } from "@/modules/registry";
 
-export function SpecialtiesHub() {
+interface SpecialtiesHubProps {
+  controlledSpecialty?: ModuleId | "all";
+}
+
+export function SpecialtiesHub({ controlledSpecialty }: SpecialtiesHubProps = {}) {
   const [activeSpecialty, setActiveSpecialty] = useState<ModuleId>("cardiology");
+
+  React.useEffect(() => {
+    if (
+      controlledSpecialty &&
+      controlledSpecialty !== "all" &&
+      controlledSpecialty !== "core" &&
+      controlledSpecialty !== "pediatrics" &&
+      controlledSpecialty !== "nutrition"
+    ) {
+      setActiveSpecialty(controlledSpecialty as ModuleId);
+    }
+  }, [controlledSpecialty]);
 
   // ============================================================================
   // CARDIOLOGY STATE
