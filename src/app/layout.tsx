@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: `${BRAND_NAME_AR} | ${BRAND_SLOGAN_AR}`,
   description:
-    "منصة BSeha لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
+    "منصة بصحة (Bseha) لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
   manifest: "/manifest.json",
   alternates: {
     canonical: SITE_URL,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${BRAND_NAME_AR} | ${BRAND_SLOGAN_AR}`,
     description:
-      "منصة BSeha لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
+      "منصة بصحة (Bseha) لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
     url: SITE_URL,
     siteName: BRAND_NAME_AR,
     locale: "ar_EG",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${BRAND_NAME_AR} | منصة السجلات والعيادات`,
     description:
-      "منصة BSeha لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
+      "منصة بصحة (Bseha) لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
   },
   robots: {
     index: true,
@@ -78,10 +78,11 @@ const jsonLd = {
       "@id": `${SITE_URL}/#organization`,
       "name": BRAND_NAME_EN,
       "alternateName": [
-        "سجلي الطبي",
-        "BSeha",
-        "BSeha Health",
-        "منصة BSeha",
+        "بصحة",
+        "Bseha",
+        "منصة بصحة",
+        "بصحة - Bseha",
+        "Bseha Health",
       ],
       "url": SITE_URL,
       "logo": {

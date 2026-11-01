@@ -16,8 +16,8 @@ import { canonicalUrl, SITE_URL } from "@/lib/config/site";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "خدمات المنصة وحلول العيادات — MySeha | باقات الأسر والكوادر الطبية",
-  description: "استعرض خدمات منصة MySeha: فضاء السجل الطبي للأسرة، ونظام عيادات الأطفال (WHO)، ونظام عيادات التغذية العلاجية، ومحرك تنظيم المواعيد.",
+  title: "خدمات المنصة وحلول العيادات — بصحة | باقات الأسر والكوادر الطبية",
+  description: "استعرض خدمات منصة بصحة (Bseha): فضاء السجل الطبي للأسرة، ونظام عيادات الأطفال (WHO)، ونظام عيادات التغذية العلاجية، ومحرك تنظيم المواعيد.",
   alternates: {
     canonical: canonicalUrl("/services"),
   },
@@ -104,8 +104,8 @@ export default function ServicesPage() {
         "@type": "WebPage",
         "@id": `${SITE_URL}/services/#webpage`,
         "url": `${SITE_URL}/services`,
-        "name": "خدمات وحلول منصة MySeha للعيادات والأسرة",
-        "description": "استعراض كامل لخدمات منصة MySeha: فضاء السجل الطبي الموحد للأسرة، برمجيات عيادات طب الأطفال والتغذية العلاجية، ومحرك تنظيم المواعيد."
+        "name": "خدمات وحلول منصة بصحة (Bseha) للعيادات والأسرة",
+        "description": "استعراض كامل لخدمات منصة بصحة (Bseha): فضاء السجل الطبي الموحد للأسرة، برمجيات عيادات طب الأطفال والتغذية العلاجية، ومحرك تنظيم المواعيد."
       },
       ...services.map((svc) => ({
         "@type": "Service",
@@ -114,7 +114,7 @@ export default function ServicesPage() {
         "description": svc.description,
         "provider": {
           "@type": "Organization",
-          "name": "سجلي الطبي — MySeha",
+          "name": "بصحة — Bseha",
           "url": SITE_URL
         },
         "audience": {
@@ -147,7 +147,7 @@ export default function ServicesPage() {
             <span>العودة للرئيسية</span>
           </Link>
           <h1 className="text-2xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">
-            خدمات وحلول منصة Med Record
+            خدمات وحلول منصة بصحة (Bseha)
           </h1>
           <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
             نوفر منظومة متكاملة تلبي احتياجات الأسر الباحثة عن متابعة صحية دائمة، والكوادر الطبية الراغبة في أتمتة العيادات التخصصية.

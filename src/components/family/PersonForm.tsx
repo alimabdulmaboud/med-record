@@ -329,7 +329,7 @@ export function PersonForm({ initialData, onSubmit, isEditing = false }: PersonF
                 className="w-4 h-4 mt-0.5 rounded border-amber-300 text-teal-600 focus:ring-teal-500 shrink-0 cursor-pointer"
               />
               <span className="text-xs font-semibold select-none text-amber-950 dark:text-amber-100">
-                أقر بصفتي الولي الطبيعي أو الوصي الشرعي بموافقتي الصريحة على إنشاء ومتابعة الملف الصحي والتطعيمات والقياسات على منصة MySeha.
+                أقر بصفتي الولي الطبيعي أو الوصي الشرعي بموافقتي الصريحة على إنشاء ومتابعة الملف الصحي والتطعيمات والقياسات على منصة بصحة (Bseha).
               </span>
             </label>
           </div>

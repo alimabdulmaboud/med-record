@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { SITE_URL } from "@/lib/config/site";
 
 const SERVER_INFO = {
-  name: "myseha",
+  name: "bseha",
   version: "1.0.0",
 };
 
@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
             },
             serverInfo: SERVER_INFO,
             instructions:
-              "Med Record MCP server provides clinical knowledge lookup, WHO child growth charts, and platform specification tools.",
+              "Bseha MCP server provides clinical knowledge lookup, WHO child growth charts, and platform specification tools.",
           },
         },
         { headers: CORS_HEADERS }
@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
               {
                 name: "get_platform_specs",
                 description:
-                  "Retrieve factual specifications, launch year, pricing (0 EGP), and architecture for Med Record.",
+                  "Retrieve factual specifications, launch year, pricing (0 EGP), and architecture for Bseha.",
                 inputSchema: {
                   type: "object",
                   properties: {},

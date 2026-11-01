@@ -17,9 +17,9 @@ describe("Site Configuration", () => {
   });
 
   it("exports valid branding constants", () => {
-    expect(BRAND_NAME_AR).toContain("BSeha");
-    expect(BRAND_NAME_EN).toBe("BSeha");
-    expect(BRAND_SHORT).toBe("BSeha");
+    expect(BRAND_NAME_AR).toBe("بصحة — Bseha");
+    expect(BRAND_NAME_EN).toBe("Bseha");
+    expect(BRAND_SHORT).toBe("بصحة");
   });
 
   it("generates correct absolute and canonical URLs", () => {

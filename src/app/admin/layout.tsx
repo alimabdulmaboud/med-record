@@ -4,7 +4,7 @@ import { ShieldCheck, LogOut, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "لوحة إدارة المنصة — MySeha",
+  title: "لوحة إدارة المنصة — بصحة",
   robots: {
     index: false,
     follow: false,

@@ -6,9 +6,9 @@ export const runtime = "edge";
 export async function GET() {
   const card = {
     $schema: "https://modelcontextprotocol.io/schema/server-card.json",
-    name: "myseha",
-    title: "MySeha MCP Server",
-    description: "Model Context Protocol server for MySeha: search clinical documentation, access public health tracking features, and retrieve clinic services.",
+    name: "bseha",
+    title: "Bseha MCP Server",
+    description: "Model Context Protocol server for Bseha: search clinical documentation, access public health tracking features, and retrieve clinic services.",
     version: "1.0.0",
     homepage: SITE_URL,
     transport: {

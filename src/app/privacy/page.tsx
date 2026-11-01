@@ -20,7 +20,7 @@ import { Footer } from "@/components/layout/Footer";
 export const metadata: Metadata = {
   title: `سياسة الخصوصية وحماية البيانات الشخصية — ${BRAND_NAME_AR} (${BRAND_NAME_EN})`,
   description:
-    "سياسة الخصوصية لمنصة MySeha وفق أحكام قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020 ولائحته التنفيذية رقم 816 لسنة 2025.",
+    "سياسة الخصوصية لمنصة بصحة (Bseha) وفق أحكام قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020 ولائحته التنفيذية رقم 816 لسنة 2025.",
   alternates: {
     canonical: canonicalUrl("/privacy"),
   },
@@ -78,7 +78,7 @@ export default function PrivacyPage() {
             سياسة الخصوصية وحماية البيانات الشخصية
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            تلتزم منصة <strong>MySeha (سجلي الطبي)</strong> بحماية خصوصيتك ومعاملة بياناتك الصحية والشخصية بأعلى معايير الأمان والشفافية القانونية وفقاً للقوانين المصرية واللوائح المنظمة.
+            تلتزم منصة <strong>بصحة — Bseha</strong> بحماية خصوصيتك ومعاملة بياناتك الصحية والشخصية بأعلى معايير الأمان والشفافية القانونية وفقاً للقوانين المصرية واللوائح المنظمة.
           </p>
           <p className="text-[11px] text-slate-400">
             تاريخ التحديث: {lastUpdated} · الإصدار القانوني 1.2
@@ -105,7 +105,7 @@ export default function PrivacyPage() {
             <span>الجهة المتحكمة بالبيانات (Data Controller)</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            الجهة المتحكمة في معالجة بياناتك هي إدارة <strong>منصة BSeha (سجلي الطبي)</strong>، الكائن مقرها التشغيلي في القاهرة، جمهورية مصر العربية.
+            الجهة المتحكمة في معالجة بياناتك هي إدارة <strong>منصة بصحة (Bseha)</strong>، الكائن مقرها التشغيلي في القاهرة، جمهورية مصر العربية.
           </p>
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 text-xs space-y-1.5">
             <p><strong>البريد الإلكتروني لمسؤول حماية البيانات (DPO):</strong> privacy@bseha.cc</p>
@@ -164,7 +164,7 @@ export default function PrivacyPage() {
           </h2>
           <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-3">
             <p>
-              تنص المادة (12) من القانون 151 لسنة 2020 على حظر معالجة البيانات الحساسة إلا بموافقة كتابية أو إلكترونية صريحة من صاحب البيانات. عند إنشائك حساباً على MySeha، فإنك تمنح هذه الموافقة الصريحة لغرض حفظ ومتابعة سجلاتك الصحية فقط.
+              تنص المادة (12) من القانون 151 لسنة 2020 على حظر معالجة البيانات الحساسة إلا بموافقة كتابية أو إلكترونية صريحة من صاحب البيانات. عند إنشائك حساباً على منصة بصحة (Bseha)، فإنك تمنح هذه الموافقة الصريحة لغرض حفظ ومتابعة سجلاتك الصحية فقط.
             </p>
             <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-2">
               <h4 className="font-bold text-amber-900 dark:text-amber-200 text-xs flex items-center gap-2">

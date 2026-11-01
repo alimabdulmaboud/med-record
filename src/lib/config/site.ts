@@ -10,10 +10,10 @@ export const SITE_URL = rawSiteUrl
   .trim()
   .replace(/\/$/, "");
 
-export const BRAND_NAME_AR = "سجلي الطبي — BSeha";
-export const BRAND_NAME_EN = "BSeha";
-export const BRAND_SHORT = "BSeha";
-export const BRAND_SLOGAN_AR = "السجل الطبي الموحد للأسرة وإدارة العيادات";
+export const BRAND_NAME_AR = "بصحة — Bseha";
+export const BRAND_NAME_EN = "Bseha";
+export const BRAND_SHORT = "بصحة";
+export const BRAND_SLOGAN_AR = "منصة بصحة للسجل الطبي الموحد وإدارة العيادات";
 
 /**
  * Returns an absolute URL for a given pathname.

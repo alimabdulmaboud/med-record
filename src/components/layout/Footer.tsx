@@ -20,7 +20,7 @@ export function Footer({ className = "" }: FooterProps) {
           <div className="space-y-3 md:col-span-1">
             <Link href="/" className="inline-flex items-center gap-2">
               <span className="w-8 h-8 rounded-xl bg-teal-600 text-white font-bold text-base flex items-center justify-center shadow-sm">
-                M
+                B
               </span>
               <span className="font-bold text-slate-900 dark:text-white text-base">
                 {BRAND_NAME_AR}
@@ -105,7 +105,7 @@ export function Footer({ className = "" }: FooterProps) {
               <span>طوارئ الإسعاف المصرية</span>
             </div>
             <p className="text-[11px] text-amber-800 dark:text-amber-200/90 leading-relaxed">
-              تطبيق MySeha أداة توثيق شخصية وليس بديلاً عن الطبيب. في الحالات الحرجة اتصل فوراً بالإسعاف على الرقم <strong className="font-bold text-amber-900 dark:text-amber-100">123</strong> أو توجه لأقرب طوارئ.
+              تطبيق بصحة (Bseha) أداة توثيق شخصية وليس بديلاً عن الطبيب. في الحالات الحرجة اتصل فوراً بالإسعاف على الرقم <strong className="font-bold text-amber-900 dark:text-amber-100">123</strong> أو توجه لأقرب طوارئ.
             </p>
           </div>
         </div>

@@ -206,7 +206,7 @@ export function SymptomTriageModal({
           encounter_date: new Date().toISOString().split('T')[0],
           doctor_name: 'مساعد الفحص الذكي (AI Triage)',
           specialty: assessment.recommendedSpecialtyAr,
-          facility_name: 'سجلي الطبي المنزلي',
+          facility_name: 'منصة بصحة المنزلية',
           diagnosis: `شكوى الأعراض: ${assessment.primaryComplaint}`,
           notes: `${assessment.summaryNoteForRecord} | الاحتمالات: ${assessment.possibleCauses.join('، ')} | نصائح الراحة: ${assessment.comfortAdvice.join('، ')}`,
           follow_up_date: null,

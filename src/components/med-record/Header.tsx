@@ -57,10 +57,10 @@ export function Header({
               </div>
               <div className="text-right">
                 <div className="text-base font-black text-slate-900 tracking-tight leading-none group-hover:text-emerald-700 transition-colors">
-                  سجلي الطبي
+                  بصحة
                 </div>
                 <div className="text-[10px] text-slate-500 font-medium mt-0.5">
-                  Med Record • صحة عائلتك
+                  Bseha • صحة عائلتك
                 </div>
               </div>
             </Link>

@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
-  title: BSeha Platform API
-  description: Unified Family Health Records & Specialty Clinic Practice Management API for BSeha.
+  title: Bseha Platform API
+  description: Unified Family Health Records & Specialty Clinic Practice Management API for Bseha (منصة بصحة).
   version: 1.0.0
   contact:
-    name: BSeha Engineering
+    name: Bseha Engineering
     url: https://bseha.cc
     email: support@bseha.cc
 servers:

@@ -18,7 +18,7 @@ import { Footer } from "@/components/layout/Footer";
 export const metadata: Metadata = {
   title: `شروط الاستخدام وإخلاء المسؤولية الطبية — ${BRAND_NAME_AR} (${BRAND_NAME_EN})`,
   description:
-    "شروط استخدام منصة BSeha وإخلاء المسؤولية الطبية القانوني وفقاً للأنظمة والقوانين السارية في جمهورية مصر العربية.",
+    "شروط استخدام منصة بصحة (Bseha) وإخلاء المسؤولية الطبية القانوني وفقاً للأنظمة والقوانين السارية في جمهورية مصر العربية.",
   alternates: {
     canonical: canonicalUrl("/terms"),
   },
@@ -76,7 +76,7 @@ export default function TermsPage() {
             شروط الاستخدام وإخلاء المسؤولية الطبية
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            يُرجى قراءة هذه الشروط بعناية قبل استخدام منصة <strong>BSeha (سجلي الطبي)</strong>. يُعد استخدامك للمنصة أو التسجيل فيها موافقة صريحة وغير مشروطة على الالتزام بكافة بنود هذه الاتفاقية.
+            يُرجى قراءة هذه الشروط بعناية قبل استخدام منصة <strong>بصحة — Bseha</strong>. يُعد استخدامك للمنصة أو التسجيل فيها موافقة صريحة وغير مشروطة على الالتزام بكافة بنود هذه الاتفاقية.
           </p>
           <p className="text-[11px] text-slate-400">
             تاريخ التحديث: {lastUpdated} · الإصدار 1.2
@@ -91,7 +91,7 @@ export default function TermsPage() {
           </div>
           <div className="text-xs sm:text-sm leading-relaxed space-y-2.5 text-rose-950/90 dark:text-rose-100/90">
             <p>
-              <strong>منصة BSeha هي أداة تقنية وبرمجية لحفظ السجلات الصحية وتوثيق قياسات النمو وجداول التطعيمات وإدارة طوابير العيادات، وليست بديلاً بأي شكل من الأشكال عن الاستشارة الطبية أو الفحص السريري أو التشخيص من قِبل طبيب مرخص.</strong>
+              <strong>منصة بصحة (Bseha) هي أداة تقنية وبرمجية لحفظ السجلات الصحية وتوثيق قياسات النمو وجداول التطعيمات وإدارة طوابير العيادات، وليست بديلاً بأي شكل من الأشكال عن الاستشارة الطبية أو الفحص السريري أو التشخيص من قِبل طبيب مرخص.</strong>
             </p>
             <ul className="space-y-1.5 list-disc list-inside pt-1">
               <li>أي مؤشرات أو تنبيهات أو رسوم بيانية تظهر في التطبيق مخصصة فقط لأغراض المتابعة والاسترشاد الشخصي.</li>
@@ -113,7 +113,7 @@ export default function TermsPage() {
           </h2>
           <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-2">
             <p>
-              <strong>المنصة:</strong> تشمل موقع الويب وتطبيقات الويب التابعة لـ BSeha على النطاق الرسمي <code>bseha.cc</code> وكافة الأنظمة الفرعية التابعة لها.
+              <strong>المنصة:</strong> تشمل موقع الويب وتطبيقات الويب التابعة لـ بصحة (Bseha) على النطاق الرسمي <code>bseha.cc</code> وكافة الأنظمة الفرعية التابعة لها.
             </p>
             <p>
               <strong>فضاء العائلة (Family Space):</strong> فضاء مخصص للمستخدمين وأولياء الأمور لتسجيل وحفظ مؤشرات الصحة لأفراد أسرتهم ومتابعة تطعيماتهم ومنحنيات النمو.

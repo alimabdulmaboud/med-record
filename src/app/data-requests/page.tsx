@@ -166,7 +166,7 @@ export default function DataRequestsPage() {
             <span>هل تملك حساباً نشطاً بالفعل؟ يمكنك تنفيذ طلبك فوراً دون انتظار!</span>
           </div>
           <p className="text-xs text-teal-900/80 dark:text-teal-200/80 leading-relaxed">
-            توفر منصة MySeha أدوات ذاتية داخل إعدادات الحساب تتيح لك تحميل كافة بياناتك الصحية كملف JSON/CSV أو حذف حسابك وسجلاتك نهائياً بضغطة زر واحدة:
+            توفر منصة بصحة (Bseha) أدوات ذاتية داخل إعدادات الحساب تتيح لك تحميل كافة بياناتك الصحية كملف JSON/CSV أو حذف حسابك وسجلاتك نهائياً بضغطة زر واحدة:
           </p>
           <div className="pt-1 flex flex-wrap gap-2.5">
             <Link

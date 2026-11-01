@@ -122,7 +122,7 @@ export function DoctorReportView({
                   الملخص الطبي للمريض • Patient Clinical Summary
                 </h1>
                 <p className="text-[11px] text-slate-500">
-                  سجلي الطبي (Med Record) • معايير HL7 FHIR IPS الدولية
+                  منصة بصحة (Bseha) • معايير HL7 FHIR IPS الدولية
                 </p>
               </div>
             </div>
@@ -450,7 +450,7 @@ export function DoctorReportView({
 
         {/* Footer */}
         <div className="border-t border-slate-200 pt-4 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 gap-2">
-          <span>سجلي الطبي (Med Record) — وثيقة سرية ومحمية قانونياً للاستخدام الطبي المباشر فقط.</span>
+          <span>منصة بصحة (Bseha) — وثيقة سرية ومحمية قانونياً للاستخدام الطبي المباشر فقط.</span>
           <span className="font-mono" dir="ltr">Page 1 of 1</span>
         </div>
       </div>

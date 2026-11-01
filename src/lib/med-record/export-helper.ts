@@ -61,7 +61,7 @@ export async function exportUserDataAsJson(
   const reports = repo['reports'].filter((r: any) => memberIds.includes(r.memberId));
 
   const exportObj: UserHealthExportData = {
-    system: 'Med Record (سجلي الطبي)',
+    system: 'بصحة — Bseha',
     version: '1.0.0',
     exportedAt: new Date().toISOString(),
     userId,

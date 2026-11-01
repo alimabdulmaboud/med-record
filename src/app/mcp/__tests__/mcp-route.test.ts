@@ -8,7 +8,7 @@ describe("MCP Endpoint (/mcp)", () => {
     const res = await GET();
     const data = await res.json();
     expect(res.status).toBe(200);
-    expect(data.name).toBe("myseha");
+    expect(data.name).toBe("bseha");
     expect(data.status).toBe("ready");
     expect(data.endpoints.mcp).toBe(`${SITE_URL}/mcp`);
   });
@@ -35,7 +35,7 @@ describe("MCP Endpoint (/mcp)", () => {
     expect(res.status).toBe(200);
     expect(data.jsonrpc).toBe("2.0");
     expect(data.id).toBe(1);
-    expect(data.result.serverInfo.name).toBe("myseha");
+    expect(data.result.serverInfo.name).toBe("bseha");
     expect(data.result.protocolVersion).toBe("2024-11-05");
     expect(data.result.capabilities.tools).toBeDefined();
   });

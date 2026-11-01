@@ -88,10 +88,10 @@ export default function SharedReportPage() {
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center font-black text-sm">
-              MR
+              B
             </div>
             <div>
-              <span className="text-sm font-black text-slate-900 block leading-tight">سجلي الطبي • Med Record</span>
+              <span className="text-sm font-black text-slate-900 block leading-tight">بصحة • Bseha</span>
               <span className="text-[10px] text-slate-500">مشاركة تقرير سريري مؤمن للطبيب</span>
             </div>
           </div>

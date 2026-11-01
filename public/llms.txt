@@ -1,6 +1,6 @@
-# BSeha (سجلي الطبي) — AI Context & Specifications
+# بصحة — Bseha — AI Context & Specifications
 
-> BSeha is a bilingual (Arabic-first, RTL) unified family health record system and clinical practice management SaaS platform in Cairo, Egypt.
+> Bseha (منصة بصحة) is a bilingual (Arabic-first, RTL) unified family health record system and clinical practice management SaaS platform in Cairo, Egypt.
 
 ## Machine Discovery, Authentication & Specifications
 - **OIDC Discovery (RFC 8414 / OpenID Connect)**: https://bseha.cc/.well-known/openid-configuration

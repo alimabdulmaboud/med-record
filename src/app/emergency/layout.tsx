@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "بطاقة الطوارئ الطبية — MySeha",
+  title: "بطاقة الطوارئ الطبية — بصحة",
   robots: {
     index: false,
     follow: false,

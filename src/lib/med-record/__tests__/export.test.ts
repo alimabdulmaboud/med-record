@@ -22,7 +22,7 @@ describe('Data Sovereignty & Export Engine', () => {
 
     const parsed = JSON.parse(jsonStr);
     expect(parsed.exportedAt).toBeDefined();
-    expect(parsed.system).toBe('Med Record (سجلي الطبي)');
+    expect(parsed.system).toBe('بصحة — Bseha');
     expect(Array.isArray(parsed.members)).toBe(true);
     expect(parsed.members.length).toBeGreaterThan(0);
     expect(Array.isArray(parsed.measurements)).toBe(true);

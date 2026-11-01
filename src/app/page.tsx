@@ -32,15 +32,15 @@ export default function EntryScreen() {
       <header className="px-6 py-4 flex items-center justify-between border-b border-slate-200/60 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-teal-600 flex items-center justify-center text-white shadow-md shadow-teal-600/20 font-black text-xl">
-            M
+            B
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="font-extrabold text-lg md:text-xl tracking-tight text-teal-950 dark:text-teal-100">
-                {isAr ? "سجلي الطبي — MySeha" : "MySeha"}
+                {isAr ? "بصحة — Bseha" : "Bseha"}
               </span>
               <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300">
-                MySeha
+                Bseha
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -81,7 +81,7 @@ export default function EntryScreen() {
         <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
           <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-100/80 dark:bg-teal-950/80 text-teal-800 dark:text-teal-200 text-xs font-bold mb-3 border border-teal-200 dark:border-teal-800">
             <Sparkles className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-            <span>{isAr ? "مرحباً بك في منصة MySeha" : "Welcome to MySeha"}</span>
+            <span>{isAr ? "مرحباً بك في منصة بصحة (Bseha)" : "Welcome to Bseha"}</span>
           </div>
           <h1 className="text-2xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">
             {isAr
@@ -193,13 +193,13 @@ export default function EntryScreen() {
         <section className="mb-8 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
           <h2 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-2">
             {isAr
-              ? "عن منصة MySeha (سجلي الطبي)"
-              : "About MySeha (Family Health Records)"}
+              ? "عن منصة بصحة — Bseha"
+              : "About Bseha (Family Health Records)"}
           </h2>
           <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             {isAr
-              ? "منصة MySeha (سجلي الطبي) صُممت لمساعدة الأسر في توحيد وحفظ تاريخهم الصحي، وتتبع نمو الأطفال وتطعيماتهم، مع توفير أدوات مساندة للعيادات لتسهيل المتابعة الطبية."
-              : "MySeha is designed to help families unify and preserve their health history, track pediatric growth and vaccinations, while providing specialized clinical tools for healthcare practices."}
+              ? "منصة بصحة (Bseha) صُممت لمساعدة الأسر في توحيد وحفظ تاريخهم الصحي، وتتبع نمو الأطفال وتطعيماتهم، مع توفير أدوات مساندة للعيادات لتسهيل المتابعة الطبية."
+              : "Bseha is designed to help families unify and preserve their health history, track pediatric growth and vaccinations, while providing specialized clinical tools for healthcare practices."}
           </p>
         </section>
 
@@ -207,8 +207,8 @@ export default function EntryScreen() {
         <section className="mb-8 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
           <h2 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-2">
             {isAr
-              ? "كيف تحمي منصة MySeha خصوصية وسرية السجلات الطبية؟"
-              : "How does MySeha protect health data privacy?"}
+              ? "كيف تحمي منصة بصحة (Bseha) خصوصية وسرية السجلات الطبية؟"
+              : "How does Bseha protect health data privacy?"}
           </h2>
           <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             {isAr
@@ -221,8 +221,8 @@ export default function EntryScreen() {
         <section className="mb-8 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
           <h2 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white mb-2">
             {isAr
-              ? "ما هي خطط التسعير في منصة MySeha؟"
-              : "What are MySeha pricing plans?"}
+              ? "ما هي خطط التسعير في منصة بصحة (Bseha)؟"
+              : "What are Bseha pricing plans?"}
           </h2>
           <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
             {isAr
@@ -235,8 +235,8 @@ export default function EntryScreen() {
         <div className="mt-8 text-center max-w-xl mx-auto p-4 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-sm">
           <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
             {isAr
-              ? "تنبيه: تطبيق MySeha أداة لحفظ ومتابعة السجلات الصحية الشخصية، وليس بديلاً عن الاستشارة أو التشخيص الطبي المتخصص."
-              : "Important: MySeha is a personal health tracking and record-keeping tool, not a diagnostic instrument or substitute for professional medical care."}
+              ? "تنبيه: تطبيق بصحة (Bseha) أداة لحفظ ومتابعة السجلات الصحية الشخصية، وليس بديلاً عن الاستشارة أو التشخيص الطبي المتخصص."
+              : "Important: Bseha is a personal health tracking and record-keeping tool, not a diagnostic instrument or substitute for professional medical care."}
           </p>
         </div>
       </main>

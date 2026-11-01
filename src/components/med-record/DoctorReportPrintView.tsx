@@ -78,7 +78,7 @@ export function DoctorReportPrintView({
                   الملخص الطبي للمريض • Patient Clinical Summary
                 </h1>
                 <p className="text-[11px] text-slate-500">
-                  سجلي الطبي (Med Record) • معايير HL7 FHIR IPS الدولية
+                  منصة بصحة (Bseha) • معايير HL7 FHIR IPS الدولية
                 </p>
               </div>
             </div>
@@ -331,7 +331,7 @@ export function DoctorReportPrintView({
             تنويه قانوني وطبي: هذا التقرير هو وثيقة شخصية مستخرجة من مدخلات المريض، وتُقدم للطبيب المعالج لأغراض الاسترشاد فقط ولا تُعد تشخيصاً طبياً بديلاً.
           </p>
           <p dir="ltr">
-            Med Record Personal Health System • Open Standards FHIR IPS Compliant • Verified Patient Data
+            Bseha Personal Health System • Open Standards FHIR IPS Compliant • Verified Patient Data
           </p>
         </div>
       </div>
