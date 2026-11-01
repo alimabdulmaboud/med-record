@@ -13,6 +13,7 @@ import {
   ArrowRight,
   Plus,
   X,
+  ChevronDown,
 } from "lucide-react";
 import type { CreatePersonInput, UpdatePersonInput, Person, BloodType, Sex } from "@/types/family";
 
@@ -25,7 +26,7 @@ interface PersonFormProps {
 const COMMON_ALLERGIES = ["بنسلين", "فول سوداني", "ألبان", "أسبرين", "بيض", "سمسم", "سلفا"];
 const COMMON_CONDITIONS = ["ارتفاع ضغط الدم", "السكري", "حساسية الصدر (ربو)", "الغدة الدرقية", "أنيميا"];
 const BLOOD_TYPES: BloodType[] = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-", "unknown"];
-const COMMON_RELATIONSHIPS = [
+const RELATIONSHIP_OPTIONS = [
   "صاحب الحساب (رب الأسرة)",
   "الزوج / الزوجة",
   "الابن",
@@ -34,6 +35,9 @@ const COMMON_RELATIONSHIPS = [
   "الأم",
   "الأخ / الأخت",
   "الجد / الجدة",
+  "الحفيد / الحفيدة",
+  "العم / العمة",
+  "الخال / الخالة",
 ];
 
 export function PersonForm({ initialData, onSubmit, isEditing = false }: PersonFormProps) {
@@ -43,6 +47,9 @@ export function PersonForm({ initialData, onSubmit, isEditing = false }: PersonF
   const [sex, setSex] = useState<Sex>(initialData?.sex || "male");
   const [bloodType, setBloodType] = useState<BloodType>(initialData?.blood_type || "unknown");
   const [relationship, setRelationship] = useState(initialData?.relationship || "");
+  const [isCustomRelationship, setIsCustomRelationship] = useState(
+    Boolean(initialData?.relationship && !RELATIONSHIP_OPTIONS.includes(initialData.relationship))
+  );
   const [allergies, setAllergies] = useState<string[]>(initialData?.allergies || []);
   const [newAllergy, setNewAllergy] = useState("");
   const [chronicConditions, setChronicConditions] = useState<string[]>(initialData?.chronic_conditions || []);
@@ -184,35 +191,55 @@ export function PersonForm({ initialData, onSubmit, isEditing = false }: PersonF
           />
         </div>
 
-        {/* Relationship to Account Owner */}
+        {/* Relationship to Account Owner (Dropdown Menu) */}
         <div>
           <label htmlFor="person-relationship" className="block text-xs font-semibold mb-1 text-slate-700 dark:text-slate-300">
             صلة القرابة بصاحب حساب العائلة
           </label>
-          <div className="flex flex-wrap gap-1.5 mb-2">
-            {COMMON_RELATIONSHIPS.map((rel) => (
-              <button
-                key={rel}
-                type="button"
-                onClick={() => setRelationship(rel)}
-                className={`px-2.5 py-1 text-xs font-bold rounded-xl border transition-all ${
-                  relationship === rel
-                    ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
-                    : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
-                }`}
-              >
-                {rel}
-              </button>
-            ))}
+          <div className="relative">
+            <select
+              id="person-relationship"
+              value={isCustomRelationship ? "__other__" : relationship}
+              onChange={(e) => {
+                const val = e.target.value;
+                if (val === "__other__") {
+                  setIsCustomRelationship(true);
+                  if (RELATIONSHIP_OPTIONS.includes(relationship)) {
+                    setRelationship("");
+                  }
+                } else {
+                  setIsCustomRelationship(false);
+                  setRelationship(val);
+                }
+              }}
+              className="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer appearance-none pl-10"
+            >
+              <option value="">-- اختر صلة القرابة من القائمة --</option>
+              {RELATIONSHIP_OPTIONS.map((rel) => (
+                <option key={rel} value={rel}>
+                  {rel}
+                </option>
+              ))}
+              <option value="__other__">صلة قرابة أخرى (تحديد يدوياً)...</option>
+            </select>
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center px-3 text-slate-500">
+              <ChevronDown className="w-4 h-4" />
+            </div>
           </div>
-          <input
-            id="person-relationship"
-            type="text"
-            value={relationship}
-            onChange={(e) => setRelationship(e.target.value)}
-            placeholder="أو اكتب صلة القرابة (مثال: الابن، الزوجة، الخال، العمة...)"
-            className="w-full px-4 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"
-          />
+
+          {/* Optional manual input if other is chosen */}
+          {isCustomRelationship && (
+            <div className="mt-2">
+              <input
+                type="text"
+                value={relationship}
+                onChange={(e) => setRelationship(e.target.value)}
+                placeholder="اكتب صلة القرابة هنا (مثال: ابن الأخ، الوصي، إلخ)..."
+                autoFocus
+                className="w-full px-4 py-2 text-xs rounded-xl border border-teal-300 dark:border-teal-700 bg-teal-50/30 dark:bg-teal-950/20 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
