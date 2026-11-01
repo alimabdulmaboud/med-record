@@ -1,9 +1,9 @@
 {
-  "issuer": "https://myseha.cc",
-  "authorization_endpoint": "https://myseha.cc/login",
-  "token_endpoint": "https://myseha.cc/api/auth/token",
-  "userinfo_endpoint": "https://myseha.cc/api/auth/userinfo",
-  "jwks_uri": "https://myseha.cc/.well-known/jwks.json",
+  "issuer": "https://bseha.cc",
+  "authorization_endpoint": "https://bseha.cc/login",
+  "token_endpoint": "https://bseha.cc/api/auth/token",
+  "userinfo_endpoint": "https://bseha.cc/api/auth/userinfo",
+  "jwks_uri": "https://bseha.cc/.well-known/jwks.json",
   "scopes_supported": [
     "openid",
     "profile",
@@ -34,5 +34,5 @@
   "id_token_signing_alg_values_supported": [
     "RS256"
   ],
-  "service_documentation": "https://myseha.cc/services"
+  "service_documentation": "https://bseha.cc/services"
 }

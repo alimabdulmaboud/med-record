@@ -1,14 +1,14 @@
 openapi: 3.1.0
 info:
-  title: MySeha Platform API
-  description: Unified Family Health Records & Specialty Clinic Practice Management API for MySeha.
+  title: BSeha Platform API
+  description: Unified Family Health Records & Specialty Clinic Practice Management API for BSeha.
   version: 1.0.0
   contact:
-    name: MySeha Engineering
-    url: https://myseha.cc
-    email: support@myseha.cc
+    name: BSeha Engineering
+    url: https://bseha.cc
+    email: support@bseha.cc
 servers:
-  - url: https://myseha.cc
+  - url: https://bseha.cc
     description: Production Server
 paths:
   /api/drugs/search:

@@ -1,20 +1,20 @@
 {
   "linkset": [
     {
-      "anchor": "https://myseha.cc/api",
+      "anchor": "https://bseha.cc/api",
       "service-desc": [
         {
-          "href": "https://myseha.cc/openapi.yaml",
+          "href": "https://bseha.cc/openapi.yaml",
           "type": "application/yaml"
         },
         {
-          "href": "https://myseha.cc/openapi.json",
+          "href": "https://bseha.cc/openapi.json",
           "type": "application/vnd.oai.openapi+json"
         }
       ],
       "service-doc": [
         {
-          "href": "https://myseha.cc/services",
+          "href": "https://bseha.cc/services",
           "type": "text/html"
         }
       ]

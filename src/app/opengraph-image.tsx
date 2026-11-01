@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "سجلي الطبي — MySeha";
+export const alt = "سجلي الطبي — BSeha";
 export const size = {
   width: 1200,
   height: 630,
@@ -42,7 +42,7 @@ export default async function Image() {
             boxShadow: "0 10px 25px rgba(13, 148, 136, 0.4)",
           }}
         >
-          M
+          B
         </div>
         <div
           style={{
@@ -52,7 +52,7 @@ export default async function Image() {
             letterSpacing: "-1px",
           }}
         >
-          سجلي الطبي — MySeha
+          سجلي الطبي — BSeha
         </div>
         <div
           style={{
@@ -74,7 +74,7 @@ export default async function Image() {
             gap: "8px",
           }}
         >
-          myseha.cc
+          bseha.cc
         </div>
       </div>
     ),

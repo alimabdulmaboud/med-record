@@ -1,8 +1,8 @@
 {
-  "issuer": "https://myseha.cc",
-  "authorization_endpoint": "https://myseha.cc/login",
-  "token_endpoint": "https://myseha.cc/api/auth/token",
-  "jwks_uri": "https://myseha.cc/.well-known/jwks.json",
+  "issuer": "https://bseha.cc",
+  "authorization_endpoint": "https://bseha.cc/login",
+  "token_endpoint": "https://bseha.cc/api/auth/token",
+  "jwks_uri": "https://bseha.cc/.well-known/jwks.json",
   "scopes_supported": [
     "openid",
     "profile",
@@ -27,5 +27,5 @@
   "code_challenge_methods_supported": [
     "S256"
   ],
-  "service_documentation": "https://myseha.cc/services"
+  "service_documentation": "https://bseha.cc/services"
 }

@@ -1,4 +1,4 @@
-# robots.txt for https://myseha.cc
+# robots.txt for https://bseha.cc
 
 User-agent: *
 Allow: /
@@ -66,4 +66,4 @@ Disallow: /login
 Disallow: /signup
 Disallow: /reset-password
 
-Sitemap: https://myseha.cc/sitemap.xml
+Sitemap: https://bseha.cc/sitemap.xml

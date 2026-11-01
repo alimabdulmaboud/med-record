@@ -1,17 +1,17 @@
-# MySeha (سجلي الطبي) — AI Context & Specifications
+# BSeha (سجلي الطبي) — AI Context & Specifications
 
-> MySeha is a bilingual (Arabic-first, RTL) unified family health record system and clinical practice management SaaS platform in Cairo, Egypt.
+> BSeha is a bilingual (Arabic-first, RTL) unified family health record system and clinical practice management SaaS platform in Cairo, Egypt.
 
 ## Machine Discovery, Authentication & Specifications
-- **OIDC Discovery (RFC 8414 / OpenID Connect)**: https://myseha.cc/.well-known/openid-configuration
-- **OAuth 2.0 Authorization Server Metadata**: https://myseha.cc/.well-known/oauth-authorization-server
-- **JWKS Keys Endpoint**: https://myseha.cc/.well-known/jwks.json
-- **API Catalog (RFC 9727 Linkset)**: https://myseha.cc/.well-known/api-catalog
-- **OpenAPI 3.1 YAML Specification**: https://myseha.cc/openapi.yaml
-- **OpenAPI 3.1 JSON Specification**: https://myseha.cc/openapi.json
-- **MCP Server Card**: https://myseha.cc/.well-known/mcp.json
-- **MCP Streamable HTTP Endpoint**: https://myseha.cc/mcp
-- **Sitemap XML**: https://myseha.cc/sitemap.xml
+- **OIDC Discovery (RFC 8414 / OpenID Connect)**: https://bseha.cc/.well-known/openid-configuration
+- **OAuth 2.0 Authorization Server Metadata**: https://bseha.cc/.well-known/oauth-authorization-server
+- **JWKS Keys Endpoint**: https://bseha.cc/.well-known/jwks.json
+- **API Catalog (RFC 9727 Linkset)**: https://bseha.cc/.well-known/api-catalog
+- **OpenAPI 3.1 YAML Specification**: https://bseha.cc/openapi.yaml
+- **OpenAPI 3.1 JSON Specification**: https://bseha.cc/openapi.json
+- **MCP Server Card**: https://bseha.cc/.well-known/mcp.json
+- **MCP Streamable HTTP Endpoint**: https://bseha.cc/mcp
+- **Sitemap XML**: https://bseha.cc/sitemap.xml
 
 ## Services & Core Offerings
 1. **Family Health Space**: Personal health record for parents & children.
@@ -21,8 +21,8 @@
 5. **Secure Digital Prescription Vault**: QR-verified prescriptions and letterheads.
 
 ## Key URLs
-- Official Homepage: https://myseha.cc/
-- Official Services Catalog: https://myseha.cc/services
-- FAQ Page: https://myseha.cc/faq
-- Free Family Registration: https://myseha.cc/signup
-- Clinic Gateway: https://myseha.cc/clinic
+- Official Homepage: https://bseha.cc/
+- Official Services Catalog: https://bseha.cc/services
+- FAQ Page: https://bseha.cc/faq
+- Free Family Registration: https://bseha.cc/signup
+- Clinic Gateway: https://bseha.cc/clinic

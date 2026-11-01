@@ -36,7 +36,7 @@ export default function PrivacyPage() {
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <Link href="/" className="inline-flex items-center gap-2">
             <span className="w-8 h-8 rounded-xl bg-teal-600 text-white font-bold text-base flex items-center justify-center shadow-sm">
-              M
+              B
             </span>
             <span className="font-bold text-slate-900 dark:text-white text-base">
               {BRAND_NAME_AR}
@@ -105,10 +105,10 @@ export default function PrivacyPage() {
             <span>الجهة المتحكمة بالبيانات (Data Controller)</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            الجهة المتحكمة في معالجة بياناتك هي إدارة <strong>منصة MySeha (سجلي الطبي)</strong>، الكائن مقرها التشغيلي في القاهرة، جمهورية مصر العربية.
+            الجهة المتحكمة في معالجة بياناتك هي إدارة <strong>منصة BSeha (سجلي الطبي)</strong>، الكائن مقرها التشغيلي في القاهرة، جمهورية مصر العربية.
           </p>
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 text-xs space-y-1.5">
-            <p><strong>البريد الإلكتروني لمسؤول حماية البيانات (DPO):</strong> privacy@myseha.cc</p>
+            <p><strong>البريد الإلكتروني لمسؤول حماية البيانات (DPO):</strong> privacy@bseha.cc</p>
             <p><strong>بوابة استقبال طلبات أصحاب البيانات:</strong> <Link href="/data-requests" className="text-teal-600 font-semibold hover:underline">صفحة تقديم طلبات حقوق البيانات</Link></p>
           </div>
         </section>
@@ -319,8 +319,8 @@ export default function PrivacyPage() {
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
             فريق الامتثال وحماية البيانات لدينا جاهز للرد على استفساراتك عبر البريد:{" "}
-            <a href="mailto:privacy@myseha.cc" className="text-teal-600 font-bold hover:underline">
-              privacy@myseha.cc
+            <a href="mailto:privacy@bseha.cc" className="text-teal-600 font-bold hover:underline">
+              privacy@bseha.cc
             </a>
           </p>
         </div>

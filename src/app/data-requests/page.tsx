@@ -100,7 +100,7 @@ export default function DataRequestsPage() {
         submittedAt: new Date().toLocaleString("ar-EG"),
       });
     } catch {
-      setError("حدث خطأ أثناء تقديم الطلب. يرجى المحاولة مرة أخرى أو مراسلتنا مباشرة عبر privacy@myseha.cc");
+      setError("حدث خطأ أثناء تقديم الطلب. يرجى المحاولة مرة أخرى أو مراسلتنا مباشرة عبر privacy@bseha.cc");
     } finally {
       setIsSubmitting(false);
     }
@@ -113,7 +113,7 @@ export default function DataRequestsPage() {
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <Link href="/" className="inline-flex items-center gap-2">
             <span className="w-8 h-8 rounded-xl bg-teal-600 text-white font-bold text-base flex items-center justify-center shadow-sm">
-              M
+              B
             </span>
             <span className="font-bold text-slate-900 dark:text-white text-base">
               {BRAND_NAME_AR}

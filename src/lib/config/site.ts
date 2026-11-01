@@ -3,16 +3,16 @@
  * Single source of truth for domain, canonical URLs, and branding.
  */
 
-const rawSiteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://myseha.cc";
+const rawSiteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://bseha.cc";
 
 export const SITE_URL = rawSiteUrl
   .replace(/^\uFEFF/, "")
   .trim()
   .replace(/\/$/, "");
 
-export const BRAND_NAME_AR = "سجلي الطبي — MySeha";
-export const BRAND_NAME_EN = "MySeha";
-export const BRAND_SHORT = "MySeha";
+export const BRAND_NAME_AR = "سجلي الطبي — BSeha";
+export const BRAND_NAME_EN = "BSeha";
+export const BRAND_SHORT = "BSeha";
 export const BRAND_SLOGAN_AR = "السجل الطبي الموحد للأسرة وإدارة العيادات";
 
 /**
@@ -34,9 +34,10 @@ export function canonicalUrl(path: string = "/"): string {
 
 /**
  * Evaluates whether an incoming host requires a permanent 301 redirect
- * to the canonical apex origin (https://myseha.cc).
- * - Redirects *.vercel.app to https://myseha.cc
- * - Redirects www.myseha.cc to https://myseha.cc
+ * to the canonical apex origin (https://bseha.cc).
+ * - Redirects *.vercel.app to https://bseha.cc
+ * - Redirects www.bseha.cc to https://bseha.cc
+ * - Redirects myseha.cc and www.myseha.cc to https://bseha.cc
  * - Leaves localhost/127.0.0.1 alone for local development
  */
 export function getCanonicalRedirect(
@@ -49,9 +50,14 @@ export function getCanonicalRedirect(
   const isLocal = cleanHost === "localhost" || cleanHost === "127.0.0.1";
   if (isLocal) return null;
 
-  if (cleanHost.endsWith(".vercel.app") || cleanHost === "www.myseha.cc") {
+  if (
+    cleanHost.endsWith(".vercel.app") ||
+    cleanHost === "www.bseha.cc" ||
+    cleanHost === "myseha.cc" ||
+    cleanHost === "www.myseha.cc"
+  ) {
     const cleanPath = pathname.startsWith("/") ? pathname : `/${pathname}`;
-    return `https://myseha.cc${cleanPath}${search}`;
+    return `https://bseha.cc${cleanPath}${search}`;
   }
 
   return null;

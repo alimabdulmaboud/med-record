@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: `${BRAND_NAME_AR} | ${BRAND_SLOGAN_AR}`,
   description:
-    "منصة MySeha لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
+    "منصة BSeha لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
   manifest: "/manifest.json",
   alternates: {
     canonical: SITE_URL,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${BRAND_NAME_AR} | ${BRAND_SLOGAN_AR}`,
     description:
-      "منصة MySeha لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
+      "منصة BSeha لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
     url: SITE_URL,
     siteName: BRAND_NAME_AR,
     locale: "ar_EG",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${BRAND_NAME_AR} | منصة السجلات والعيادات`,
     description:
-      "منصة MySeha لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
+      "منصة BSeha لحفظ ومتابعة السجلات الصحية ونمو الأطفال للأسرة، ونظام متكامل لإدارة العيادات التخصصية في مصر.",
   },
   robots: {
     index: true,
@@ -79,9 +79,9 @@ const jsonLd = {
       "name": BRAND_NAME_EN,
       "alternateName": [
         "سجلي الطبي",
-        "MySeha",
-        "MySeha Health",
-        "منصة MySeha",
+        "BSeha",
+        "BSeha Health",
+        "منصة BSeha",
       ],
       "url": SITE_URL,
       "logo": {
@@ -95,7 +95,7 @@ const jsonLd = {
         {
           "@type": "ContactPoint",
           "contactType": "customer service",
-          "email": "support@myseha.cc",
+          "email": "support@bseha.cc",
           "availableLanguage": ["Arabic", "English"],
         },
       ],

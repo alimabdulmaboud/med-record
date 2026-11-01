@@ -6,7 +6,7 @@ import { getCanonicalRedirect } from "@/lib/config/site";
 export function middleware(request: NextRequest) {
   const securityHeaders = getSecurityHeaders();
 
-  // 1. Permanent 301 Canonical Redirect (legacy vercel domains & www -> https://myseha.cc)
+  // 1. Permanent 301 Canonical Redirect (legacy vercel domains, myseha.cc & www -> https://bseha.cc)
   const host =
     request.headers.get("x-forwarded-host") ||
     request.headers.get("host") ||

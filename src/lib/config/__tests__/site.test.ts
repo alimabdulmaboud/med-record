@@ -10,15 +10,16 @@ import {
 } from "../site";
 
 describe("Site Configuration", () => {
-  it("defaults to https://myseha.cc if NEXT_PUBLIC_APP_URL is not set", () => {
+  it("defaults to https://bseha.cc if NEXT_PUBLIC_APP_URL is not set", () => {
     expect(SITE_URL).toMatch(/^https?:\/\//);
     expect(SITE_URL).not.toContain("med-record-delta.vercel.app");
+    expect(SITE_URL).toBe("https://bseha.cc");
   });
 
   it("exports valid branding constants", () => {
-    expect(BRAND_NAME_AR).toContain("MySeha");
-    expect(BRAND_NAME_EN).toBe("MySeha");
-    expect(BRAND_SHORT).toBe("MySeha");
+    expect(BRAND_NAME_AR).toContain("BSeha");
+    expect(BRAND_NAME_EN).toBe("BSeha");
+    expect(BRAND_SHORT).toBe("BSeha");
   });
 
   it("generates correct absolute and canonical URLs", () => {
@@ -29,18 +30,27 @@ describe("Site Configuration", () => {
   });
 
   describe("getCanonicalRedirect", () => {
-    it("redirects *.vercel.app hosts to https://myseha.cc", () => {
+    it("redirects *.vercel.app hosts to https://bseha.cc", () => {
       expect(getCanonicalRedirect("med-record-delta.vercel.app", "/services")).toBe(
-        "https://myseha.cc/services"
+        "https://bseha.cc/services"
       );
       expect(
         getCanonicalRedirect("med-record.vercel.app", "/faq", "?q=privacy")
-      ).toBe("https://myseha.cc/faq?q=privacy");
+      ).toBe("https://bseha.cc/faq?q=privacy");
     });
 
-    it("redirects www.myseha.cc to https://myseha.cc", () => {
-      expect(getCanonicalRedirect("www.myseha.cc", "/clinic")).toBe(
-        "https://myseha.cc/clinic"
+    it("redirects www.bseha.cc to https://bseha.cc", () => {
+      expect(getCanonicalRedirect("www.bseha.cc", "/clinic")).toBe(
+        "https://bseha.cc/clinic"
+      );
+    });
+
+    it("redirects myseha.cc and www.myseha.cc to https://bseha.cc", () => {
+      expect(getCanonicalRedirect("myseha.cc", "/family")).toBe(
+        "https://bseha.cc/family"
+      );
+      expect(getCanonicalRedirect("www.myseha.cc", "/family")).toBe(
+        "https://bseha.cc/family"
       );
     });
 
@@ -50,7 +60,7 @@ describe("Site Configuration", () => {
     });
 
     it("does not redirect the canonical apex host", () => {
-      expect(getCanonicalRedirect("myseha.cc", "/")).toBeNull();
+      expect(getCanonicalRedirect("bseha.cc", "/")).toBeNull();
     });
   });
 });
