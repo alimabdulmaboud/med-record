@@ -39,6 +39,7 @@ import {
   Flame,
   Radio,
   FileCheck2,
+  Tv,
 } from "lucide-react";
 import { RemindersWorkspace } from "@/components/reminders/RemindersWorkspace";
 
@@ -596,6 +597,17 @@ export default function ReceptionDashboardPage() {
               <Radio className={`w-3.5 h-3.5 ${isConnected ? "text-emerald-600 animate-pulse" : "text-amber-600"}`} />
               <span>{isConnected ? t("reception.connectionLive") : t("reception.connectionOffline")}</span>
             </div>
+
+            {/* Waiting Room TV Button */}
+            <Link
+              href="/queue/tv"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-100 font-medium py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition-all text-sm min-h-[44px]"
+            >
+              <Tv className="w-4 h-4 text-amber-400" />
+              <span>شاشة العرض (TV)</span>
+            </Link>
 
             {/* Quick Book Button */}
             <button

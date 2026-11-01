@@ -3,7 +3,8 @@
 import React from "react";
 import { PrescriptionItem } from "@/lib/clinical/types";
 import { DoctorLetterhead } from "@/lib/settings/schema";
-import { Stethoscope, Phone, MapPin, Calendar, User, Clock, FileText } from "lucide-react";
+import { Stethoscope, Phone, MapPin, Calendar, User, Clock, FileText, ShieldCheck } from "lucide-react";
+import { PrescriptionQrCode } from "./PrescriptionQrCode";
 
 export interface PrescriptionPrintProps {
   paperSize: "A4" | "A5";
@@ -28,6 +29,8 @@ export interface PrescriptionPrintProps {
   advice?: string;
   followUpDate?: string;
   isReprint?: boolean;
+  verificationToken?: string;
+  verificationUrl?: string;
 }
 
 export function PrintablePrescription({
@@ -40,6 +43,8 @@ export function PrintablePrescription({
   advice,
   followUpDate,
   isReprint = false,
+  verificationToken,
+  verificationUrl,
 }: PrescriptionPrintProps) {
   const isA5 = paperSize === "A5";
 
@@ -230,7 +235,7 @@ export function PrintablePrescription({
 
       {/* 5. FOLLOW-UP DATE & STAMP SECTION */}
       <footer className="mt-auto pt-3 border-t-2 border-slate-800">
-        <div className="flex items-end justify-between gap-4">
+        <div className="flex items-end justify-between gap-3">
           {/* Next Visit Date */}
           <div className="p-2 rounded-lg bg-blue-50/60 border border-blue-200 text-right">
             <span className="text-[10px] text-blue-800 block font-bold">موعد الاستشارة والمتابعة القادمة:</span>
@@ -245,6 +250,29 @@ export function PrintablePrescription({
                 : "بعد أسبوع من تاريخه"}
             </span>
           </div>
+
+          {/* QR Verification Seal (Anti-Counterfeiting) */}
+          {verificationToken && (
+            <div className="flex items-center gap-2 px-2 py-1 bg-slate-50 border border-slate-200 rounded-md print:bg-transparent print:border-none">
+              <PrescriptionQrCode
+                value={verificationUrl || `https://med.clinic/share/rx/${verificationToken}`}
+                size={isA5 ? 56 : 68}
+                caption="مسح الكود للتحقق"
+              />
+              <div className="text-right text-[9px] text-slate-500 leading-tight">
+                <span className="font-bold text-slate-800 flex items-center gap-0.5">
+                  <ShieldCheck className="w-3 h-3 text-emerald-600 inline" />
+                  روشتة موثقة إلكترونياً
+                </span>
+                <span className="font-mono text-[8px] text-slate-400 block tracking-wider mt-0.5">
+                  #{verificationToken.slice(0, 8).toUpperCase()}
+                </span>
+                <span className="text-[7.5px] text-emerald-700 font-semibold block mt-0.5">
+                  معتمدة ضد التزييف
+                </span>
+              </div>
+            </div>
+          )}
 
           {/* Signature & Stamp Placeholder */}
           <div className="text-center w-36">

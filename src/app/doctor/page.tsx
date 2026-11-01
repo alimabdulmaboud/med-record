@@ -25,6 +25,10 @@ import {
   Visit,
 } from "@/lib/clinical/types";
 import { PrintablePrescription } from "@/components/prescription/PrintablePrescription";
+import {
+  registerPrescriptionVerification,
+  getPrescriptionVerificationUrl,
+} from "@/lib/prescription/qr-service";
 import { DrugCombobox } from "@/components/drugs/DrugCombobox";
 import { isModuleEnabled } from "@/modules/registry";
 import { getFullPediatricRecord } from "@/modules/pediatrics/service";
@@ -223,6 +227,8 @@ export default function DoctorDashboardPage() {
     advice?: string;
     followUpDate?: string;
     isReprint?: boolean;
+    verificationToken?: string;
+    verificationUrl?: string;
   } | null>(null);
 
   const clinicLetterhead = useMemo(
@@ -239,44 +245,81 @@ export default function DoctorDashboardPage() {
   );
 
   const handleOpenCurrentPrint = () => {
-    setPrescriptionToPrint({
-      patient: {
-        name: patientSummary?.patientName || "المريض",
-        age: "4 سنوات",
-        gender: patientSummary?.gender || "طفل",
-        patientId: selectedPatientId,
-      },
-      visitDate: new Date().toISOString(),
+    const items = prescriptionItems.filter((i) => i.medicationName.trim() !== "");
+    const patient = {
+      name: patientSummary?.patientName || "المريض",
+      age: "4 سنوات",
+      gender: patientSummary?.gender || "طفل",
+      patientId: selectedPatientId,
+    };
+    const visitDate = new Date().toISOString();
+
+    const verificationRecord = registerPrescriptionVerification({
+      clinicId: "clinic-1",
+      letterhead: clinicLetterhead,
+      patient,
+      visitDate,
       diagnosis,
-      items: prescriptionItems.filter((i) => i.medicationName.trim() !== ""),
+      items,
+      advice: visitNotes,
+      followUpDate,
+    });
+    const origin = typeof window !== "undefined" ? window.location.origin : "https://med.clinic";
+    const verificationUrl = getPrescriptionVerificationUrl(verificationRecord.token, origin);
+
+    setPrescriptionToPrint({
+      patient,
+      visitDate,
+      diagnosis,
+      items,
       advice: visitNotes,
       followUpDate,
       isReprint: false,
+      verificationToken: verificationRecord.token,
+      verificationUrl,
     });
     setPrintModalOpen(true);
   };
 
   const handleReprintVisit = (vis: Visit) => {
-    setPrescriptionToPrint({
-      patient: {
-        name: patientSummary?.patientName || "المريض",
-        age: "4 سنوات",
-        gender: patientSummary?.gender || "طفل",
-        patientId: selectedPatientId,
-      },
+    const patient = {
+      name: patientSummary?.patientName || "المريض",
+      age: "4 سنوات",
+      gender: patientSummary?.gender || "طفل",
+      patientId: selectedPatientId,
+    };
+    const items =
+      vis.prescription?.items.map((i) => ({
+        medicationName: i.medicationName,
+        dose: i.dose,
+        frequency: i.frequency,
+        duration: i.duration,
+        instructions: i.instructions,
+      })) || [];
+
+    const verificationRecord = registerPrescriptionVerification({
+      clinicId: "clinic-1",
+      letterhead: clinicLetterhead,
+      patient,
       visitDate: vis.visitDate,
       diagnosis: vis.diagnosis || undefined,
-      items:
-        vis.prescription?.items.map((i) => ({
-          medicationName: i.medicationName,
-          dose: i.dose,
-          frequency: i.frequency,
-          duration: i.duration,
-          instructions: i.instructions,
-        })) || [],
+      items,
+      advice: vis.notes || undefined,
+      followUpDate: vis.followUpDate || undefined,
+    });
+    const origin = typeof window !== "undefined" ? window.location.origin : "https://med.clinic";
+    const verificationUrl = getPrescriptionVerificationUrl(verificationRecord.token, origin);
+
+    setPrescriptionToPrint({
+      patient,
+      visitDate: vis.visitDate,
+      diagnosis: vis.diagnosis || undefined,
+      items,
       advice: vis.notes || undefined,
       followUpDate: vis.followUpDate || undefined,
       isReprint: true,
+      verificationToken: verificationRecord.token,
+      verificationUrl,
     });
     setPrintModalOpen(true);
   };
@@ -1540,6 +1583,8 @@ export default function DoctorDashboardPage() {
                 advice={prescriptionToPrint.advice}
                 followUpDate={prescriptionToPrint.followUpDate}
                 isReprint={prescriptionToPrint.isReprint}
+                verificationToken={prescriptionToPrint.verificationToken}
+                verificationUrl={prescriptionToPrint.verificationUrl}
               />
             </div>
           </div>
@@ -1559,6 +1604,8 @@ export default function DoctorDashboardPage() {
             advice={prescriptionToPrint.advice}
             followUpDate={prescriptionToPrint.followUpDate}
             isReprint={prescriptionToPrint.isReprint}
+            verificationToken={prescriptionToPrint.verificationToken}
+            verificationUrl={prescriptionToPrint.verificationUrl}
           />
         )}
       </div>
