@@ -16,19 +16,118 @@ import {
   LogOut,
 } from "lucide-react";
 
+export interface SuperAdminVisibilityParams {
+  pathname: string;
+  email: string | null;
+  role: string | null;
+  hasSession: boolean;
+}
+
+const PUBLIC_EXCLUDED_ROUTES = [
+  "/",
+  "/clinic",
+  "/login",
+  "/signup",
+  "/consent",
+  "/privacy",
+  "/terms",
+  "/about",
+  "/services",
+  "/contact",
+];
+
+/**
+ * Pure helper determining whether the Super Admin floating toolbar should be visible.
+ * Non-negotiable security:
+ * 1. Never on public landing pages or public legal/marketing pages.
+ * 2. Never for unauthenticated/incognito visitors without an active session.
+ * 3. Never for normal patients or standard staff.
+ * 4. Only for authenticated platform admins / super admins reviewing internal portals.
+ */
+export function shouldShowSuperAdminBar({
+  pathname,
+  email,
+  role,
+  hasSession,
+}: SuperAdminVisibilityParams): boolean {
+  // 1. Never show on public routes or landing page
+  if (!pathname || PUBLIC_EXCLUDED_ROUTES.includes(pathname)) {
+    return false;
+  }
+
+  // 2. Must have an active authenticated session
+  if (!hasSession) {
+    return false;
+  }
+
+  // 3. Must be super admin or platform admin
+  const normalizedEmail = (email || "").trim().toLowerCase();
+  const normalizedRole = (role || "").trim().toLowerCase();
+
+  const isSuperAdmin =
+    normalizedEmail === "doctor.admin@med.local" ||
+    normalizedEmail === "admin@med.local" ||
+    normalizedRole === "platform_admin";
+
+  if (!isSuperAdmin) {
+    return false;
+  }
+
+  // 4. Must be on internal management or clinical portal routes
+  const allowedPortals = [
+    "/doctor",
+    "/admin",
+    "/owner",
+    "/reception",
+    "/queue",
+  ];
+
+  return allowedPortals.some(
+    (portal) => pathname === portal || pathname.startsWith(portal + "/")
+  );
+}
+
 export function SuperAdminBar() {
   const pathname = usePathname();
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [userEmail, setUserEmail] = useState<string>("doctor.admin@med.local");
+  const [mounted, setMounted] = useState(false);
+  const [userEmail, setUserEmail] = useState<string>("");
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const email = localStorage.getItem("med_user_email");
-      if (email) {
-        setUserEmail(email);
-      }
+    setMounted(true);
+    if (typeof window === "undefined") return;
+
+    const email = localStorage.getItem("med_user_email");
+    const role = localStorage.getItem("med_user_role");
+    const hasSession = document.cookie.includes("med_auth_session=active");
+
+    const visible = shouldShowSuperAdminBar({
+      pathname: pathname || "/",
+      email,
+      role,
+      hasSession,
+    });
+
+    setIsVisible(visible);
+    if (visible && email) {
+      setUserEmail(email);
     }
-  }, []);
+  }, [pathname]);
+
+  const handleLogout = () => {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("med_user_email");
+      localStorage.removeItem("med_user_role");
+      document.cookie =
+        "med_auth_session=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+      window.location.href = "/clinic";
+    }
+  };
+
+  if (!mounted || !isVisible) {
+    return null;
+  }
 
   const navItems = [
     {
@@ -77,9 +176,11 @@ export function SuperAdminBar() {
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>وضع المشرف العام (Super Admin Review)</span>
             </div>
-            <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono hidden sm:inline">
-              {userEmail}
-            </span>
+            {userEmail && (
+              <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono hidden sm:inline">
+                {userEmail}
+              </span>
+            )}
           </div>
 
           <div className="flex items-center gap-2">
@@ -127,14 +228,15 @@ export function SuperAdminBar() {
               );
             })}
 
-            <Link
-              href="/clinic"
+            <button
+              type="button"
+              onClick={handleLogout}
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs text-rose-400 hover:bg-rose-950/40 hover:text-rose-300 transition-all mr-auto"
-              title="العودة لبوابة تسجيل الدخول"
+              title="تسجيل الخروج والعودة لبوابة الدخول"
             >
               <LogOut className="w-3 h-3" />
               <span>تسجيل خروج</span>
-            </Link>
+            </button>
           </div>
         )}
       </div>
