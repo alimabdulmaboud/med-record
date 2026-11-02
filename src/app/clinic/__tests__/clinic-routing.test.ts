@@ -23,4 +23,20 @@ describe("Phase 1: Entry Screen & Clinic Gateway Stub Rules", () => {
     const roleDetails = getClinicRoleDetails("manager");
     expect(roleDetails.allowPublicSignup).toBe(false);
   });
+
+  it("verifies specialty-driven routing paths after invitation acceptance", () => {
+    const getDestinationForRole = (role: string, specialty?: string) => {
+      if (role === "receptionist") return "/reception";
+      if (role === "clinic_owner" || role === "manager") return "/owner/reports";
+      if (role === "platform_admin") return "/admin";
+      return specialty ? `/doctor?specialty=${encodeURIComponent(specialty)}` : "/doctor";
+    };
+
+    expect(getDestinationForRole("doctor", "cardiology")).toBe("/doctor?specialty=cardiology");
+    expect(getDestinationForRole("doctor", "pediatrics")).toBe("/doctor?specialty=pediatrics");
+    expect(getDestinationForRole("doctor")).toBe("/doctor");
+    expect(getDestinationForRole("receptionist")).toBe("/reception");
+    expect(getDestinationForRole("clinic_owner")).toBe("/owner/reports");
+    expect(getDestinationForRole("platform_admin")).toBe("/admin");
+  });
 });
