@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { t } from "@/lib/i18n";
 import {
   Building2,
@@ -22,9 +23,10 @@ import {
   Sparkles,
   Stethoscope,
   Shield,
+  ShieldAlert,
 } from "lucide-react";
 import { CLINICAL_SPECIALTIES } from "@/lib/invitations/types";
-import { getSuperAdminEmail } from "@/lib/config/auth";
+import { getSuperAdminEmail, isSuperAdminEmail } from "@/lib/config/auth";
 
 interface Clinic {
   id: string;
@@ -67,6 +69,22 @@ interface AuditItem {
 }
 
 export default function AdminPage() {
+  const router = useRouter();
+  const [isAuthorized, setIsAuthorized] = useState(false);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const email = localStorage.getItem("med_user_email");
+      const hasSession = document.cookie.includes("med_auth_session=active");
+
+      if (!hasSession || !isSuperAdminEmail(email)) {
+        router.replace("/clinic?error=admin_required");
+      } else {
+        setIsAuthorized(true);
+      }
+    }
+  }, [router]);
+
   const [activeTab, setActiveTab] = useState<"clinics" | "users" | "invitations" | "audit">("clinics");
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
 
@@ -411,6 +429,18 @@ export default function AdminPage() {
   const filteredAuditLogs = auditFilterAction
     ? auditLogs.filter((l) => l.action === auditFilterAction)
     : auditLogs;
+
+  if (!isAuthorized) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center" dir="rtl">
+        <div className="text-center p-8 bg-white border border-slate-200 rounded-2xl shadow-sm space-y-3">
+          <ShieldAlert className="w-10 h-10 text-rose-500 mx-auto" />
+          <h2 className="text-base font-bold text-slate-900">منطقة محظورة - المشرف العام فقط</h2>
+          <p className="text-xs text-slate-500">جاري التحقق من الهوية والصلاحيات المعتمدة...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { t } from "@/lib/i18n";
 import { UserRole } from "@/lib/invitations/types";
 import {
@@ -39,6 +40,16 @@ import { computeOwnerReport, exportReportToCsv } from "@/lib/reports/engine";
 import { ReportInputRecord } from "@/lib/reports/types";
 
 export default function OwnerReportsPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const hasSession = document.cookie.includes("med_auth_session=active");
+      if (!hasSession) {
+        router.replace("/clinic?error=session_required");
+      }
+    }
+  }, [router]);
   // Current logged in actor simulation (Clinic Owner)
   const currentActor = {
     id: "owner-peds-1",

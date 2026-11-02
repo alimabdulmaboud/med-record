@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { t } from "@/lib/i18n";
 import {
   QueueClinicSettings,
@@ -57,6 +58,17 @@ interface SeedAppointment {
 }
 
 export default function ReceptionDashboardPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const hasSession = document.cookie.includes("med_auth_session=active");
+      if (!hasSession) {
+        router.replace("/clinic?error=session_required");
+      }
+    }
+  }, [router]);
+
   // Clinic Settings (Parameterized, Rule #9)
   const [settings] = useState<QueueClinicSettings>({
     arrive_before_minutes: 15,

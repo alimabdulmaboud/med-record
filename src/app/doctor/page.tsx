@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { t } from "@/lib/i18n";
 import {
   QueueClinicSettings,
@@ -220,8 +221,19 @@ const SPECIALTY_DOCTOR_PROFILES: SpecialtyDoctorProfile[] = [
 ];
 
 export default function DoctorDashboardPage() {
+  const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [activeSpecialtyId, setActiveSpecialtyId] = useState<string>("all");
+
+  useEffect(() => {
+    setMounted(true);
+    if (typeof window !== "undefined") {
+      const hasSession = document.cookie.includes("med_auth_session=active");
+      if (!hasSession) {
+        router.replace("/clinic?error=session_required");
+      }
+    }
+  }, [router]);
 
   const activeProfile = useMemo(
     () =>
