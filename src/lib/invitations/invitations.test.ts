@@ -10,7 +10,7 @@ import { InvitationRecord, AuditLogEntry, UserRole } from "./types";
 // In-memory mock repositories for testing
 class MockInvitationRepository implements IInvitationRepository {
   public invitations: Map<string, InvitationRecord> = new Map();
-  public users: Map<string, { id: string; email: string; fullName: string; roles: UserRole[] }> = new Map();
+  public users: Map<string, { id: string; email: string; fullName: string; roles: UserRole[]; specialty?: string }> = new Map();
   public auditLogs: AuditLogEntry[] = [];
 
   async createInvitation(
@@ -56,6 +56,7 @@ class MockInvitationRepository implements IInvitationRepository {
     password: string;
     clinicId: string;
     roles: UserRole[];
+    specialty?: string;
   }): Promise<{ id: string; email: string }> {
     const id = `user-${Date.now()}`;
     this.users.set(id, {
@@ -63,6 +64,7 @@ class MockInvitationRepository implements IInvitationRepository {
       email: params.email,
       fullName: params.fullName,
       roles: params.roles,
+      specialty: params.specialty,
     });
     return { id, email: params.email };
   }
@@ -350,6 +352,61 @@ describe("Phase 3: Invitations and Authentication Engine", () => {
       expect(restored.archived_at).toBeNull();
       expect(userService.canUserSignIn(restored).allowed).toBe(true);
       expect(userRepo.auditLogs[0].action).toBe("RESTORE_USER");
+    });
+  });
+
+  describe("Multi-Role and Specialty Assignment", () => {
+    it("creates an invitation for a doctor with Cardiology specialty", async () => {
+      const result = await invService.createInvitation({
+        email: "dr.cardiologist@example.com",
+        clinicId: CLINIC_A,
+        roles: ["doctor"],
+        specialty: "cardiology",
+        actor: OWNER_A,
+      });
+
+      expect(result.invitation.roles).toEqual(["doctor"]);
+      expect(result.invitation.specialty).toBe("cardiology");
+
+      // Verify audit log includes specialty
+      const inviteLog = invRepo.auditLogs.find((l) => l.action === "INVITE_USER");
+      expect(inviteLog?.after_state?.specialty).toBe("cardiology");
+    });
+
+    it("accepts a doctor invitation and persists assigned specialty", async () => {
+      const created = await invService.createInvitation({
+        email: "dr.pediatrician@example.com",
+        clinicId: CLINIC_A,
+        roles: ["doctor"],
+        specialty: "pediatrics",
+        actor: OWNER_A,
+      });
+
+      const accepted = await invService.acceptInvitation({
+        token: created.invitation.token,
+        fullName: "د. أحمد استشاري الأطفال",
+        password: "SecurePassword123!",
+      });
+
+      expect(accepted.roles).toEqual(["doctor"]);
+      expect(accepted.specialty).toBe("pediatrics");
+
+      const createdUser = invRepo.users.get(accepted.userId);
+      expect(createdUser).toBeDefined();
+      expect(createdUser?.specialty).toBe("pediatrics");
+      expect(createdUser?.roles).toEqual(["doctor"]);
+    });
+
+    it("creates an invitation for a receptionist without specialty", async () => {
+      const result = await invService.createInvitation({
+        email: "receptionist@example.com",
+        clinicId: CLINIC_A,
+        roles: ["receptionist"],
+        actor: OWNER_A,
+      });
+
+      expect(result.invitation.roles).toEqual(["receptionist"]);
+      expect(result.invitation.specialty).toBeUndefined();
     });
   });
 });

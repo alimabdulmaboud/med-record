@@ -36,6 +36,7 @@ export interface IInvitationRepository {
     phone?: string;
     clinicId: string;
     roles: UserRole[];
+    specialty?: string;
   }): Promise<{ id: string; email: string }>;
   appendAuditLog(entry: AuditLogEntry): Promise<void>;
 }
@@ -94,6 +95,7 @@ export class InvitationService {
       email: input.email.trim().toLowerCase(),
       clinic_id: input.clinicId,
       roles: input.roles,
+      specialty: input.specialty,
       token,
       invited_by: input.actor.id,
       status: "pending",
@@ -110,10 +112,12 @@ export class InvitationService {
       after_state: {
         email: invitation.email,
         roles: invitation.roles,
+        specialty: invitation.specialty,
         expires_at: invitation.expires_at,
       },
       metadata: {
         invited_email: invitation.email,
+        specialty: invitation.specialty,
       },
     });
 
@@ -152,12 +156,19 @@ export class InvitationService {
   /**
    * Accepts an invitation, creates profile & roles, updates status, and logs to audit.
    */
-  async acceptInvitation(input: AcceptInvitationInput): Promise<{ userId: string }> {
+  async acceptInvitation(input: AcceptInvitationInput): Promise<{
+    userId: string;
+    roles: UserRole[];
+    specialty?: string;
+    clinicId: string;
+  }> {
     const invitation = await this.validateToken(input.token);
 
     if (!input.fullName || !input.password || input.password.length < 8) {
       throw new InvitationServiceError("INVALID_INPUT", "Full name and password (min 8 chars) are required.");
     }
+
+    const assignedSpecialty = input.specialty || invitation.specialty;
 
     // Create user and roles
     const user = await this.repo.createUserWithRoles({
@@ -167,6 +178,7 @@ export class InvitationService {
       phone: input.phone,
       clinicId: invitation.clinic_id,
       roles: invitation.roles,
+      specialty: assignedSpecialty,
     });
 
     // Mark invitation accepted
@@ -183,14 +195,21 @@ export class InvitationService {
       after_state: {
         invitation_status: "accepted",
         roles: invitation.roles,
+        specialty: assignedSpecialty,
         full_name: input.fullName,
       },
       metadata: {
         email: invitation.email,
+        specialty: assignedSpecialty,
       },
     });
 
-    return { userId: user.id };
+    return {
+      userId: user.id,
+      roles: invitation.roles,
+      specialty: assignedSpecialty,
+      clinicId: invitation.clinic_id,
+    };
   }
 
   /**
