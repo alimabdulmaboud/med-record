@@ -41,10 +41,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const hmacSecret =
-      process.env.PAYMOB_HMAC_SECRET ||
-      process.env.NEXT_PUBLIC_PAYMOB_HMAC_SECRET ||
-      'med_paymob_secret_key_2026';
+    const hmacSecret = process.env.PAYMOB_HMAC_SECRET || (process.env.NODE_ENV === 'production' ? '' : 'med_paymob_secret_key_2026');
+
+    if (!hmacSecret) {
+      console.error('[Paymob Webhook] Missing PAYMOB_HMAC_SECRET in environment');
+      return NextResponse.json(
+        { error: 'Server configuration error: PAYMOB_HMAC_SECRET not set' },
+        { status: 500 }
+      );
+    }
 
     const isValid = verifyPaymobHMAC(body, hmacSecret, receivedHmac);
     if (!isValid) {
@@ -94,10 +99,11 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Missing HMAC signature' }, { status: 401 });
   }
 
-  const hmacSecret =
-    process.env.PAYMOB_HMAC_SECRET ||
-    process.env.NEXT_PUBLIC_PAYMOB_HMAC_SECRET ||
-    'med_paymob_secret_key_2026';
+  const hmacSecret = process.env.PAYMOB_HMAC_SECRET || (process.env.NODE_ENV === 'production' ? '' : 'med_paymob_secret_key_2026');
+
+  if (!hmacSecret) {
+    return NextResponse.json({ error: 'Server configuration error' }, { status: 500 });
+  }
 
   // Build simulated payload from query parameters for verification
   const queryObj: Record<string, any> = {};
