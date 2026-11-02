@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { CLINIC_ROUTING_ROLES, getClinicRoleDetails } from "./roles";
 import { Footer } from "@/components/layout/Footer";
+import { getSuperAdminEmail, isSuperAdminEmail } from "@/lib/config/auth";
 
 export default function ClinicGatewayPage() {
   const router = useRouter();
@@ -48,7 +49,7 @@ export default function ClinicGatewayPage() {
 
     // Determine target route
     let target = "/doctor";
-    if (cleanEmail === "admin@med.local" || (cleanEmail.includes("admin") && !cleanEmail.includes("doctor"))) {
+    if (isSuperAdminEmail(cleanEmail) || cleanEmail === "admin@med.local" || (cleanEmail.includes("admin") && !cleanEmail.includes("doctor"))) {
       target = "/admin";
     } else if (cleanEmail.includes("owner") || selectedRole === "manager") {
       target = "/owner/reports";
@@ -70,7 +71,7 @@ export default function ClinicGatewayPage() {
     let role = "doctor";
 
     if (roleTarget === "admin") {
-      targetEmail = "admin@med.local";
+      targetEmail = getSuperAdminEmail();
       targetPath = "/admin";
       role = "platform_admin";
     } else if (roleTarget === "owner") {

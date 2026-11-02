@@ -15,6 +15,7 @@ import {
   Sparkles,
   LogOut,
 } from "lucide-react";
+import { isSuperAdminEmail } from "@/lib/config/auth";
 
 export interface SuperAdminVisibilityParams {
   pathname: string;
@@ -60,14 +61,9 @@ export function shouldShowSuperAdminBar({
     return false;
   }
 
-  // 3. Must be super admin or platform admin
+  // 3. Must be super admin (strictly matching designated super admin account)
   const normalizedEmail = (email || "").trim().toLowerCase();
-  const normalizedRole = (role || "").trim().toLowerCase();
-
-  const isSuperAdmin =
-    normalizedEmail === "doctor.admin@med.local" ||
-    normalizedEmail === "admin@med.local" ||
-    normalizedRole === "platform_admin";
+  const isSuperAdmin = isSuperAdminEmail(normalizedEmail);
 
   if (!isSuperAdmin) {
     return false;
