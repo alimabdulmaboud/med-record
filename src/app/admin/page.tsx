@@ -407,10 +407,6 @@ export default function AdminPage() {
     setCopiedToken(inv.token);
     setTimeout(() => setCopiedToken(null), 2000);
   };
-    navigator.clipboard.writeText(link);
-    setCopiedToken(token);
-    setTimeout(() => setCopiedToken(null), 2000);
-  };
 
   const filteredAuditLogs = auditFilterAction
     ? auditLogs.filter((l) => l.action === auditFilterAction)
@@ -792,10 +788,18 @@ export default function AdminPage() {
                   className="text-xs font-mono bg-white border border-emerald-300 rounded-lg p-2.5 flex-1 select-all text-slate-800"
                 />
                 <button
-                  onClick={() => handleCopyInviteLink(justCreatedInvite.link.split("token=")[1])}
+                  onClick={() => {
+                    navigator.clipboard.writeText(justCreatedInvite.link);
+                    setCopiedToken("just-created");
+                    setTimeout(() => setCopiedToken(null), 2000);
+                  }}
                   className="inline-flex items-center justify-center gap-1.5 text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-lg shadow-xs transition-colors shrink-0"
                 >
-                  <Copy className="w-3.5 h-3.5" />
+                  {copiedToken === "just-created" ? (
+                    <Check className="w-3.5 h-3.5 text-white" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
                   <span>نسخ الرابط</span>
                 </button>
                 <a
