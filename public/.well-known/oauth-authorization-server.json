@@ -27,5 +27,19 @@
   "code_challenge_methods_supported": [
     "S256"
   ],
-  "service_documentation": "https://bseha.cc/services"
+  "service_documentation": "https://bseha.cc/services",
+  "agent_auth": {
+    "auth_md": "https://bseha.cc/auth.md",
+    "register_uri": "https://bseha.cc/invite/accept",
+    "supported_identity_types": [
+      "bearer_jwt",
+      "client_credentials",
+      "api_key"
+    ],
+    "supported_credential_types": [
+      "token",
+      "api_key"
+    ],
+    "revocation_endpoint": "https://bseha.cc/api/auth/token"
+  }
 }

@@ -33,23 +33,17 @@ export default function FamilyLoginPage() {
         return;
       }
 
-      // Mock user login and consent check
+      // Mock family user login and consent check
       const consented = document.cookie.includes("med_consent_accepted=true");
       
-      // Store session state in cookie/localStorage
-      localStorage.setItem("med_user_email", email);
+      // Store family session state
+      localStorage.setItem("med_user_email", email.trim().toLowerCase());
+      localStorage.setItem("med_user_role", "family");
+      document.cookie = `med_user_email=${encodeURIComponent(email.trim().toLowerCase())}; path=/; max-age=86400; SameSite=Lax`;
+      document.cookie = "med_user_role=family; path=/; max-age=86400; SameSite=Lax";
       document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
 
-      const cleanEmail = email.trim().toLowerCase();
-      if (cleanEmail === "admin@med.local" || (cleanEmail.includes("admin") && !cleanEmail.includes("doctor"))) {
-        router.push("/admin");
-      } else if (cleanEmail.includes("doctor")) {
-        router.push("/doctor");
-      } else if (cleanEmail.includes("owner")) {
-        router.push("/owner/reports");
-      } else if (cleanEmail.includes("reception")) {
-        router.push("/reception");
-      } else if (consented) {
+      if (consented) {
         router.push("/family");
       } else {
         router.push("/consent");
@@ -64,6 +58,9 @@ export default function FamilyLoginPage() {
   const handleGoogleLogin = () => {
     // Open signup/login with Google
     localStorage.setItem("med_user_email", "google.user@example.com");
+    localStorage.setItem("med_user_role", "family");
+    document.cookie = "med_user_email=google.user@example.com; path=/; max-age=86400; SameSite=Lax";
+    document.cookie = "med_user_role=family; path=/; max-age=86400; SameSite=Lax";
     document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
     const consented = document.cookie.includes("med_consent_accepted=true");
     if (consented) {

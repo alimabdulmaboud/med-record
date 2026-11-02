@@ -1,0 +1,22 @@
+{
+  "resource": "https://bseha.cc/api",
+  "authorization_servers": [
+    "https://bseha.cc"
+  ],
+  "scopes_supported": [
+    "openid",
+    "profile",
+    "email",
+    "clinic:public:read",
+    "health_records:read"
+  ],
+  "bearer_methods_supported": [
+    "header"
+  ],
+  "resource_signing_alg_values_supported": [
+    "RS256",
+    "ES256"
+  ],
+  "resource_documentation": "https://bseha.cc/services",
+  "service_documentation": "https://bseha.cc/services"
+}

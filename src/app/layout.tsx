@@ -9,6 +9,7 @@ import {
   BRAND_SLOGAN_AR,
 } from "@/lib/config/site";
 import { SuperAdminBar } from "@/components/layout/SuperAdminBar";
+import { WebMcpProvider } from "@/components/agent/WebMcpProvider";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -123,6 +124,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen font-sans antialiased bg-slate-50 text-slate-900">
+        <WebMcpProvider />
         {children}
         <SuperAdminBar />
         {gaId && (

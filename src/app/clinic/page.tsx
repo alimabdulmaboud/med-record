@@ -43,6 +43,8 @@ function ClinicGatewayContent() {
       setErrorMessage("عذراً، مسار الإدارة محصور بالمشرف العام فقط. يرجى تسجيل الدخول بحساب المشرف المصرح له.");
     } else if (errorParam === "session_required" || errorParam === "unauthenticated") {
       setErrorMessage("يرجى تسجيل الدخول أولاً للوصول إلى مساحة العمل الخاصة بك.");
+    } else if (errorParam === "unauthorized_role") {
+      setErrorMessage("عذراً، حساب العائلة غير مصرح له بالدخول إلى بوابات الكوادر الطبية والعيادات.");
     }
   }, [searchParams]);
 

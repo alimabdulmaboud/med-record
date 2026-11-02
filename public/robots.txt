@@ -1,4 +1,6 @@
 # robots.txt for https://bseha.cc
+# Declare AI content usage preferences with Content Signals (draft-romm-aipref-contentsignals)
+Content-Signal: ai-train=no, search=yes, ai-input=no
 
 User-agent: *
 Allow: /

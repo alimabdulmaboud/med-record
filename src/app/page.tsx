@@ -239,6 +239,30 @@ export default function EntryScreen() {
               : "Important: Bseha is a personal health tracking and record-keeping tool, not a diagnostic instrument or substitute for professional medical care."}
           </p>
         </div>
+
+        {/* Declarative WebMCP Tool Form for Browser Agents */}
+        <form
+          action="/services"
+          method="GET"
+          className="sr-only"
+          aria-hidden="true"
+          {...{
+            toolname: "search_medical_services",
+            tooldescription:
+              "Search clinical specialties, services, and doctor profiles on Bseha",
+          }}
+        >
+          <input
+            type="text"
+            name="q"
+            defaultValue=""
+            {...{
+              toolparamdescription:
+                "Search keyword or clinical specialty (e.g. pediatrics, cardiology, nutrition)",
+            }}
+          />
+          <button type="submit">Search</button>
+        </form>
       </main>
 
       {/* Footer */}

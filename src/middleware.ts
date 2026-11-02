@@ -120,9 +120,22 @@ export function middleware(request: NextRequest) {
 
   if (isProtectedClinicRoute) {
     const sessionCookie = request.cookies.get("med_auth_session")?.value;
+    const roleCookie = request.cookies.get("med_user_role")?.value;
+
     if (sessionCookie !== "active") {
       const clinicUrl = new URL("/clinic", request.url);
       clinicUrl.searchParams.set("error", "session_required");
+      const redirectResponse = NextResponse.redirect(clinicUrl);
+      for (const [key, value] of Object.entries(securityHeaders)) {
+        redirectResponse.headers.set(key, value);
+      }
+      return redirectResponse;
+    }
+
+    // Role boundary: family accounts cannot access staff and clinical portals
+    if (roleCookie === "family") {
+      const clinicUrl = new URL("/clinic", request.url);
+      clinicUrl.searchParams.set("error", "unauthorized_role");
       const redirectResponse = NextResponse.redirect(clinicUrl);
       for (const [key, value] of Object.entries(securityHeaders)) {
         redirectResponse.headers.set(key, value);

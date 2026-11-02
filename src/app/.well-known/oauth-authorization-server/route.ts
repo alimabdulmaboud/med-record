@@ -16,6 +16,13 @@ export async function GET() {
     token_endpoint_auth_methods_supported: ["client_secret_post", "client_secret_basic", "none"],
     code_challenge_methods_supported: ["S256"],
     service_documentation: `${SITE_URL}/services`,
+    agent_auth: {
+      auth_md: `${SITE_URL}/auth.md`,
+      register_uri: `${SITE_URL}/invite/accept`,
+      supported_identity_types: ["bearer_jwt", "client_credentials", "api_key"],
+      supported_credential_types: ["token", "api_key"],
+      revocation_endpoint: `${SITE_URL}/api/auth/token`,
+    },
   };
 
   return NextResponse.json(oauthConfig, {

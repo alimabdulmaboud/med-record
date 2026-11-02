@@ -1,5 +1,11 @@
 {
   "$schema": "https://modelcontextprotocol.io/schema/server-card.json",
+  "serverInfo": {
+    "name": "bseha",
+    "version": "1.0.0",
+    "title": "Bseha MCP Server",
+    "description": "Model Context Protocol server for Bseha: search clinical documentation, access public health tracking features, and retrieve clinic services."
+  },
   "name": "bseha",
   "title": "Bseha MCP Server",
   "description": "Model Context Protocol server for Bseha: search clinical documentation, access public health tracking features, and retrieve clinic services.",

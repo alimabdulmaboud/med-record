@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agentskills.io/schema/v0.2.0/index.json",
+  "name": "Bseha Agent Skills",
+  "version": "1.0.0",
+  "description": "Clinical workflow, specialty scoring, and queue discovery skills for Bseha.",
+  "skills": [
+    {
+      "name": "clinic-services-discovery",
+      "type": "skill",
+      "description": "Discover available clinic specialties, doctors, consultation pricing, and queue policies on Bseha.",
+      "url": "https://bseha.cc/.well-known/agent-skills/clinic-services-discovery/SKILL.md",
+      "digest": "sha256:d824d5ba7960fc5a3e1c6e1beaa3a35b1d9d9bb73a87fb255ca8d35e165445ea",
+      "tags": [
+        "clinic",
+        "directory",
+        "specialties",
+        "bseha"
+      ]
+    },
+    {
+      "name": "clinical-growth-and-vaccines",
+      "type": "skill",
+      "description": "WHO pediatric growth LMS percentile calculations and Egyptian MOH mandatory childhood vaccination tracker.",
+      "url": "https://bseha.cc/.well-known/agent-skills/clinical-growth-and-vaccines/SKILL.md",
+      "digest": "sha256:0d96d2999cf3ba85b0d0e6aa4d758c0678d8a74ec46e9198656191b4fcb51cb9",
+      "tags": [
+        "pediatrics",
+        "growth",
+        "vaccines",
+        "who",
+        "egyptian-moh"
+      ]
+    },
+    {
+      "name": "digital-prescription-verification",
+      "type": "skill",
+      "description": "Verify authenticity of electronic prescriptions via QR code tokens and cryptographic checksums.",
+      "url": "https://bseha.cc/.well-known/agent-skills/digital-prescription-verification/SKILL.md",
+      "digest": "sha256:45ee83cb3031dd7cf1c5d95e0c8121f2fbc56e75aa54d7ddfb5f9a65fdbad6cf",
+      "tags": [
+        "prescription",
+        "qr",
+        "verification",
+        "pharmacy"
+      ]
+    }
+  ]
+}

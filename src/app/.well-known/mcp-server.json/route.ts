@@ -1,33 +1,10 @@
 import { NextResponse } from "next/server";
-import { SITE_URL } from "@/lib/config/site";
+import { getMcpServerCard } from "@/lib/agent/mcp-card";
 
 export const runtime = "edge";
 
 export async function GET() {
-  const card = {
-    $schema: "https://modelcontextprotocol.io/schema/server-card.json",
-    name: "bseha",
-    title: "Bseha MCP Server",
-    description: "Model Context Protocol server for Bseha: search clinical documentation, access public health tracking features, and retrieve clinic services.",
-    version: "1.0.0",
-    homepage: SITE_URL,
-    transport: {
-      type: "http",
-      url: `${SITE_URL}/mcp`,
-    },
-    capabilities: {
-      tools: {
-        listChanged: false,
-      },
-      resources: {
-        subscribe: false,
-        listChanged: false,
-      },
-      prompts: {
-        listChanged: false,
-      },
-    },
-  };
+  const card = getMcpServerCard();
 
   return NextResponse.json(card, {
     headers: {
