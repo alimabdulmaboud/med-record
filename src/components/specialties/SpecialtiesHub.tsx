@@ -14,6 +14,10 @@ import {
   Calculator,
   ShieldAlert,
   FileText,
+  Ear,
+  Stethoscope,
+  Layers,
+  Send,
 } from "lucide-react";
 import {
   calculateCHA2DS2VASc,
@@ -46,6 +50,36 @@ import {
   calculateIolPower,
   evaluateIOP,
 } from "@/modules/optical/service";
+import {
+  calculateODI,
+  calculateQuickDASH,
+  evaluateRangeOfMotion,
+  evaluateTUG,
+  AAOS_ROM_NORMS,
+} from "@/modules/physiotherapy/service";
+import { JointMovementId } from "@/modules/physiotherapy/types";
+import {
+  calculateEarPTA,
+  evaluateAudiometry,
+  evaluateHintsProtocol,
+  evaluateTonsilGrade,
+} from "@/modules/otolaryngology/service";
+import {
+  HeadImpulseResult,
+  NystagmusPattern,
+  TestOfSkewResult,
+  TonsilGrade,
+} from "@/modules/otolaryngology/types";
+import {
+  calculateAdaDiabetesRisk,
+  classifyCkdStage,
+  classifyBloodPressure,
+} from "@/modules/general/service";
+import {
+  generateInterDepartmentalReferral,
+  synthesizeMultidisciplinaryPlan,
+} from "@/modules/polyclinic/service";
+import { ReferralUrgency } from "@/modules/polyclinic/types";
 import { ModuleId } from "@/modules/registry";
 
 interface SpecialtiesHubProps {
@@ -276,6 +310,150 @@ export function SpecialtiesHub({ controlledSpecialty }: SpecialtiesHubProps = {}
     centralCornealThicknessMicrons: cctMicrons,
   });
 
+  // ============================================================================
+  // PHYSIOTHERAPY & REHABILITATION STATE
+  // ============================================================================
+  const [odiPain, setOdiPain] = useState(2);
+  const [odiCare, setOdiCare] = useState(1);
+  const [odiLift, setOdiLift] = useState(2);
+  const [odiWalk, setOdiWalk] = useState(2);
+  const [odiSit, setOdiSit] = useState(3);
+  const [odiStand, setOdiStand] = useState(2);
+  const [odiSleep, setOdiSleep] = useState(1);
+  const [odiSocial, setOdiSocial] = useState(2);
+  const [odiTravel, setOdiTravel] = useState(1);
+
+  const odiResult = calculateODI({
+    painIntensity: odiPain,
+    personalCare: odiCare,
+    lifting: odiLift,
+    walking: odiWalk,
+    sitting: odiSit,
+    standing: odiStand,
+    sleeping: odiSleep,
+    socialLife: odiSocial,
+    traveling: odiTravel,
+  });
+
+  const [romMovement, setRomMovement] = useState<JointMovementId>("shoulder_abduction");
+  const [romDegrees, setRomDegrees] = useState(110);
+  const romResult = evaluateRangeOfMotion({
+    movementId: romMovement,
+    measuredDegrees: romDegrees,
+  });
+
+  const [tugSec, setTugSec] = useState(12.5);
+  const tugResult = evaluateTUG(tugSec);
+
+  // ============================================================================
+  // OTOLARYNGOLOGY (ENT) STATE
+  // ============================================================================
+  const [right500, setRight500] = useState(15);
+  const [right1000, setRight1000] = useState(20);
+  const [right2000, setRight2000] = useState(15);
+  const [right4000, setRight4000] = useState(25);
+
+  const [left500, setLeft500] = useState(40);
+  const [left1000, setLeft1000] = useState(45);
+  const [left2000, setLeft2000] = useState(50);
+  const [left4000, setLeft4000] = useState(55);
+
+  const audioResult = evaluateAudiometry({
+    rightEar: { hz500: right500, hz1000: right1000, hz2000: right2000, hz4000: right4000 },
+    leftEar: { hz500: left500, hz1000: left1000, hz2000: left2000, hz4000: left4000 },
+  });
+
+  const [hintsHeadImpulse, setHintsHeadImpulse] = useState<HeadImpulseResult>("abnormal_corrective_saccade");
+  const [hintsNystagmus, setHintsNystagmus] = useState<NystagmusPattern>("unidirectional_horizontal");
+  const [hintsSkew, setHintsSkew] = useState<TestOfSkewResult>("no_skew");
+
+  const hintsResult = evaluateHintsProtocol({
+    headImpulse: hintsHeadImpulse,
+    nystagmus: hintsNystagmus,
+    testOfSkew: hintsSkew,
+  });
+
+  const [tonsilGrade, setTonsilGrade] = useState<TonsilGrade>(2);
+  const tonsilResult = evaluateTonsilGrade(tonsilGrade);
+
+  // ============================================================================
+  // GENERAL MEDICINE & FAMILY PRACTICE STATE
+  // ============================================================================
+  const [adaAge, setAdaAge] = useState(52);
+  const [adaSex, setAdaSex] = useState<"male" | "female">("male");
+  const [adaFamily, setAdaFamily] = useState(true);
+  const [adaHtn, setAdaHtn] = useState(true);
+  const [adaActive, setAdaActive] = useState(false);
+  const [adaWeight, setAdaWeight] = useState(88);
+  const [adaHeight, setAdaHeight] = useState(172);
+
+  const adaResult = calculateAdaDiabetesRisk({
+    ageYears: adaAge,
+    sex: adaSex,
+    familyHistoryDiabetes: adaFamily,
+    hypertensionDiagnosed: adaHtn,
+    physicallyActive: adaActive,
+    weightKg: adaWeight,
+    heightCm: adaHeight,
+  });
+
+  const [ckdEgfr, setCkdEgfr] = useState(48);
+  const [ckdUacr, setCkdUacr] = useState(120);
+  const ckdResult = classifyCkdStage({
+    egfrMlMin: ckdEgfr,
+    uacrMgG: ckdUacr,
+  });
+
+  const [bpSbp, setBpSbp] = useState(138);
+  const [bpDbp, setBpDbp] = useState(86);
+  const bpResult = classifyBloodPressure(bpSbp, bpDbp);
+
+  // ============================================================================
+  // POLYCLINIC HUB & CROSS-SPECIALTY REFERRAL STATE
+  // ============================================================================
+  const [refSource, setRefSource] = useState<ModuleId>("general");
+  const [refDest, setRefDest] = useState<ModuleId>("cardiology");
+  const [refUrgency, setRefUrgency] = useState<ReferralUrgency>("priority");
+  const [refIndication, setRefIndication] = useState("استشارة قلبية لضبط علاج ارتفاع ضغط الدم والقصور القلبي المحتمل");
+
+  const referralResult = generateInterDepartmentalReferral({
+    sourceModule: refSource,
+    destinationModule: refDest,
+    patientId: "pat-101",
+    referringDoctorId: "doc-1",
+    referringDoctorName: "د. علي عبد المعبود",
+    urgency: refUrgency,
+    clinicalIndication: refIndication,
+    targetClinicalQuestion: "تقييم سريري وعمل إيكو قلب",
+  });
+
+  const mdtPlan = synthesizeMultidisciplinaryPlan({
+    patientId: "pat-101",
+    findings: [
+      {
+        moduleId: "cardiology",
+        specialtyNameAr: "أمراض القلب",
+        diagnoses: ["Hypertension Stage 2", "Diastolic dysfunction"],
+        riskTier: "high",
+        keyNotes: "يلزم ضبط الضغط مع مراقبة وظائف الكلى",
+      },
+      {
+        moduleId: "general",
+        specialtyNameAr: "الطب العام والباطنة",
+        diagnoses: ["Type 2 Diabetes", "CKD Stage G3a/A2"],
+        riskTier: "high",
+        keyNotes: "خطة حماية كلوية (SGLT2i)",
+      },
+      {
+        moduleId: "optical",
+        specialtyNameAr: "العيون والبصريات",
+        diagnoses: ["Mild Diabetic Retinopathy"],
+        riskTier: "medium",
+        keyNotes: "فحص قاع عين كل 6 أشهر",
+      },
+    ],
+  });
+
   return (
     <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 shadow-sm mb-6" dir="rtl">
       {/* Header */}
@@ -376,6 +554,58 @@ export function SpecialtiesHub({ controlledSpecialty }: SpecialtiesHubProps = {}
           >
             <Eye className="w-3.5 h-3.5" />
             البصريات والعيون
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSpecialty("physiotherapy")}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+              activeSpecialty === "physiotherapy"
+                ? "bg-emerald-600 text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-100"
+            }`}
+          >
+            <Activity className="w-3.5 h-3.5" />
+            العلاج الطبيعي والتأهيل
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSpecialty("otolaryngology")}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+              activeSpecialty === "otolaryngology"
+                ? "bg-cyan-600 text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-100"
+            }`}
+          >
+            <Ear className="w-3.5 h-3.5" />
+            الأنف والأذن
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSpecialty("general")}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+              activeSpecialty === "general"
+                ? "bg-blue-600 text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-100"
+            }`}
+          >
+            <Stethoscope className="w-3.5 h-3.5" />
+            الطب العام والباطنة
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSpecialty("polyclinic")}
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+              activeSpecialty === "polyclinic"
+                ? "bg-violet-600 text-white shadow-sm"
+                : "text-slate-600 hover:bg-slate-100"
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5" />
+            مجمع العيادات والتنسيق
           </button>
         </div>
       </div>
@@ -1302,6 +1532,928 @@ export function SpecialtiesHub({ controlledSpecialty }: SpecialtiesHubProps = {}
                 <div className="flex justify-between items-center text-slate-500">
                   <span>قوة عدسة الكتاركت المقدرة (SRK/T IOL):</span>
                   <span className="font-mono font-bold text-slate-800">{srktResult.recommendedIolPowerDiopters} D</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ====================================================================== */}
+      {/* 7. PHYSIOTHERAPY & REHABILITATION PANEL */}
+      {/* ====================================================================== */}
+      {activeSpecialty === "physiotherapy" && (
+        <div className="mt-6 space-y-6">
+          <div className="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-emerald-600 text-white rounded-xl shadow-xs">
+                <Activity className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 text-sm">
+                  وحدة العلاج الطبيعي والتأهيل الحركي (Physiotherapy & Rehabilitation)
+                </h3>
+                <p className="text-xs text-slate-500">
+                  مؤشر عجز الظهر (ODI v2.1a)، قياس المدى الحركي للمفاصل (AAOS ROM)، ومقياس التوازن وخطر السقوط (TUG)
+                </p>
+              </div>
+            </div>
+            <span className="text-xs bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-full">
+              Fairbank & AAOS Norms
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Oswestry Low Back Disability Index (ODI) */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-emerald-600" />
+                  مؤشر أوسويستري لعجز آلام الظهر (ODI v2.1a)
+                </h3>
+                <span className="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono font-bold">
+                  Fairbank 2000
+                </span>
+              </div>
+
+              <div className="space-y-3 mt-4 text-xs">
+                <div>
+                  <div className="flex justify-between text-slate-600 mb-1">
+                    <span>شدة الألم:</span>
+                    <span className="font-bold text-emerald-700">{odiPain} / 5</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="5"
+                    value={odiPain}
+                    onChange={(e) => setOdiPain(Number(e.target.value))}
+                    className="w-full accent-emerald-600"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-slate-600 mb-1">
+                    <span>العناية الشخصية:</span>
+                    <span className="font-bold text-emerald-700">{odiCare} / 5</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="5"
+                    value={odiCare}
+                    onChange={(e) => setOdiCare(Number(e.target.value))}
+                    className="w-full accent-emerald-600"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-slate-600 mb-1">
+                    <span>رفع الأوزان والأشياء:</span>
+                    <span className="font-bold text-emerald-700">{odiLift} / 5</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="5"
+                    value={odiLift}
+                    onChange={(e) => setOdiLift(Number(e.target.value))}
+                    className="w-full accent-emerald-600"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-slate-600 mb-1">
+                    <span>المشي والقدرة على التنقل:</span>
+                    <span className="font-bold text-emerald-700">{odiWalk} / 5</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="5"
+                    value={odiWalk}
+                    onChange={(e) => setOdiWalk(Number(e.target.value))}
+                    className="w-full accent-emerald-600"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-slate-600 mb-1">
+                    <span>الجلوس لفترات:</span>
+                    <span className="font-bold text-emerald-700">{odiSit} / 5</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="5"
+                    value={odiSit}
+                    onChange={(e) => setOdiSit(Number(e.target.value))}
+                    className="w-full accent-emerald-600"
+                  />
+                </div>
+              </div>
+
+              {/* ODI Result Box */}
+              <div className="mt-4 p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2 text-xs">
+                <div className="flex justify-between items-center">
+                  <span className="font-bold text-slate-800">نسبة العجز الوظيفي (ODI Score):</span>
+                  <span className="font-mono font-black text-base text-emerald-700">
+                    %{odiResult.percentageScore}
+                  </span>
+                </div>
+                <div className="text-emerald-900 font-bold">{odiResult.severityLabel.ar}</div>
+                <div className="text-[11px] text-slate-600 leading-relaxed border-t border-emerald-200/60 pt-2">
+                  {odiResult.clinicalRecommendation.ar}
+                </div>
+              </div>
+            </div>
+
+            {/* Goniometry Range of Motion (AAOS) & TUG Test */}
+            <div className="space-y-6">
+              {/* Goniometry ROM */}
+              <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                  <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-emerald-600" />
+                    تقييم المدى الحركي للمفاصل (AAOS ROM)
+                  </h3>
+                  <span className="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono font-bold">
+                    AAOS Standard
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 mt-4 text-xs">
+                  <div>
+                    <label className="text-slate-500 block mb-1">المفصل والحركة المفحوصة:</label>
+                    <select
+                      value={romMovement}
+                      onChange={(e) => setRomMovement(e.target.value as JointMovementId)}
+                      className="w-full p-2 border border-slate-200 rounded-lg text-xs bg-slate-50"
+                    >
+                      {Object.entries(AAOS_ROM_NORMS).map(([id, info]) => (
+                        <option key={id} value={id}>
+                          {info.nameAr} (المعيار: {info.normalDegrees}°)
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-slate-500 block mb-1">
+                      الدرجة المقاسة بالجونيوميتر (بالدرجات °):
+                    </label>
+                    <input
+                      type="number"
+                      value={romDegrees}
+                      onChange={(e) => setRomDegrees(Number(e.target.value))}
+                      className="w-full p-2 border border-slate-200 rounded-lg text-xs"
+                      min="0"
+                      max="180"
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-4 p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs">
+                  <div className="flex justify-between items-center">
+                    <span className="font-bold text-slate-700">المعيار الطبيعي المرجعي:</span>
+                    <span className="font-mono font-bold text-slate-900">{romResult.normativeDegrees}°</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="font-bold text-slate-700">العجز الحركي المتبقي:</span>
+                    <span className="font-mono font-bold text-rose-600">{romResult.deficitDegrees}° (%{romResult.percentageDeficit})</span>
+                  </div>
+                  <div className="mt-1 text-emerald-800 font-bold bg-emerald-100/60 p-2 rounded-lg text-center">
+                    {romResult.gradeLabel.ar}
+                  </div>
+                </div>
+              </div>
+
+              {/* TUG Test */}
+              <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                  <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4 text-amber-500" />
+                    اختبار التوازن وخطر السقوط (TUG Test)
+                  </h3>
+                  <span className="text-[10px] bg-amber-50 text-amber-700 px-2 py-0.5 rounded font-mono font-bold">
+                    Podsiadlo 1991
+                  </span>
+                </div>
+
+                <div className="mt-4 text-xs">
+                  <label className="text-slate-500 block mb-1">
+                    الوقت المستغرق للوقوف والمشي 3 أمتار والعودة (ثوانٍ):
+                  </label>
+                  <input
+                    type="number"
+                    step="0.5"
+                    value={tugSec}
+                    onChange={(e) => setTugSec(Math.max(1, Number(e.target.value)))}
+                    className="w-full p-2 border border-slate-200 rounded-lg text-xs font-mono font-bold"
+                  />
+                </div>
+
+                <div className="mt-3 p-3 bg-amber-50/70 border border-amber-200 rounded-xl space-y-1.5 text-xs">
+                  <div className="flex justify-between items-center">
+                    <span className="font-bold text-slate-800">تقييم خطر السقوط:</span>
+                    <span className="font-bold text-amber-900">{tugResult.fallRiskAssessment.ar}</span>
+                  </div>
+                  <div className="text-[11px] text-slate-600 leading-relaxed">
+                    {tugResult.clinicalRecommendation.ar}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ====================================================================== */}
+      {/* 8. OTOLARYNGOLOGY (ENT) PANEL */}
+      {/* ====================================================================== */}
+      {activeSpecialty === "otolaryngology" && (
+        <div className="mt-6 space-y-6">
+          <div className="bg-cyan-50/60 border border-cyan-200 rounded-2xl p-4 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-cyan-600 text-white rounded-xl shadow-xs">
+                <Ear className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 text-sm">
+                  وحدة الأنف والأذن والحنجرة وجراحة الرأس والعنق (Otolaryngology - ENT)
+                </h3>
+                <p className="text-xs text-slate-500">
+                  مخطط قياس السمع النغمي (WHO PTA4)، فحص الدوار الحاد والجلطة الدماغية (HINTS)، وتصنيف تضخم اللوزتين
+                </p>
+              </div>
+            </div>
+            <span className="text-xs bg-cyan-100 text-cyan-800 font-bold px-3 py-1 rounded-full">
+              WHO 2021 & Kattah 2009
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Pure Tone Audiometry (PTA) */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+                  <Ear className="w-4 h-4 text-cyan-600" />
+                  مخطط قياس السمع النغمي (Pure Tone Audiometry)
+                </h3>
+                <span className="text-[10px] bg-cyan-50 text-cyan-700 px-2 py-0.5 rounded font-mono font-bold">
+                  WHO 2021
+                </span>
+              </div>
+
+              <div className="space-y-4 mt-4 text-xs">
+                {/* Right Ear */}
+                <div className="p-3 bg-red-50/50 border border-red-200/60 rounded-xl space-y-2">
+                  <div className="flex justify-between items-center text-red-900 font-bold">
+                    <span>الأذن اليمنى (Right Ear - الأحمر):</span>
+                    <span className="font-mono">{audioResult.right.pta4Average} dB HL</span>
+                  </div>
+                  <div className="grid grid-cols-4 gap-2">
+                    <div>
+                      <label className="text-[10px] text-slate-500 block">500Hz</label>
+                      <input
+                        type="number"
+                        value={right500}
+                        onChange={(e) => setRight500(Number(e.target.value))}
+                        className="w-full p-1 border rounded text-center text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10px] text-slate-500 block">1kHz</label>
+                      <input
+                        type="number"
+                        value={right1000}
+                        onChange={(e) => setRight1000(Number(e.target.value))}
+                        className="w-full p-1 border rounded text-center text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10px] text-slate-500 block">2kHz</label>
+                      <input
+                        type="number"
+                        value={right2000}
+                        onChange={(e) => setRight2000(Number(e.target.value))}
+                        className="w-full p-1 border rounded text-center text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10px] text-slate-500 block">4kHz</label>
+                      <input
+                        type="number"
+                        value={right4000}
+                        onChange={(e) => setRight4000(Number(e.target.value))}
+                        className="w-full p-1 border rounded text-center text-xs"
+                      />
+                    </div>
+                  </div>
+                  <div className="text-[11px] text-red-800 font-medium">
+                    التصنيف: {audioResult.right.gradeLabel.ar}
+                  </div>
+                </div>
+
+                {/* Left Ear */}
+                <div className="p-3 bg-blue-50/50 border border-blue-200/60 rounded-xl space-y-2">
+                  <div className="flex justify-between items-center text-blue-900 font-bold">
+                    <span>الأذن اليسرى (Left Ear - الأزرق):</span>
+                    <span className="font-mono">{audioResult.left.pta4Average} dB HL</span>
+                  </div>
+                  <div className="grid grid-cols-4 gap-2">
+                    <div>
+                      <label className="text-[10px] text-slate-500 block">500Hz</label>
+                      <input
+                        type="number"
+                        value={left500}
+                        onChange={(e) => setLeft500(Number(e.target.value))}
+                        className="w-full p-1 border rounded text-center text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10px] text-slate-500 block">1kHz</label>
+                      <input
+                        type="number"
+                        value={left1000}
+                        onChange={(e) => setLeft1000(Number(e.target.value))}
+                        className="w-full p-1 border rounded text-center text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10px] text-slate-500 block">2kHz</label>
+                      <input
+                        type="number"
+                        value={left2000}
+                        onChange={(e) => setLeft2000(Number(e.target.value))}
+                        className="w-full p-1 border rounded text-center text-xs"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[10px] text-slate-500 block">4kHz</label>
+                      <input
+                        type="number"
+                        value={left4000}
+                        onChange={(e) => setLeft4000(Number(e.target.value))}
+                        className="w-full p-1 border rounded text-center text-xs"
+                      />
+                    </div>
+                  </div>
+                  <div className="text-[11px] text-blue-800 font-medium">
+                    التصنيف: {audioResult.left.gradeLabel.ar}
+                  </div>
+                </div>
+
+                {/* Asymmetry Detection Alert */}
+                <div className={`p-3 rounded-xl border text-xs leading-relaxed ${
+                  audioResult.isAsymmetric
+                    ? "bg-rose-50 border-rose-300 text-rose-900 font-medium"
+                    : "bg-slate-50 border-slate-200 text-slate-700"
+                }`}>
+                  <div className="font-bold mb-1 flex items-center gap-1.5">
+                    {audioResult.isAsymmetric ? (
+                      <AlertTriangle className="w-4 h-4 text-rose-600" />
+                    ) : (
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    )}
+                    الفارق السمعي بين الأذنين: {audioResult.asymmetryDifferenceDb} dB
+                  </div>
+                  <div>{audioResult.clinicalNote.ar}</div>
+                </div>
+              </div>
+            </div>
+
+            {/* HINTS Protocol & Tonsil Grading */}
+            <div className="space-y-6">
+              {/* HINTS Protocol */}
+              <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                  <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+                    <ShieldAlert className="w-4 h-4 text-amber-600" />
+                    بروتوكول HINTS للدوار الحاد (Stroke vs Neuritis)
+                  </h3>
+                  <span className="text-[10px] bg-amber-50 text-amber-700 px-2 py-0.5 rounded font-mono font-bold">
+                    Kattah 2009
+                  </span>
+                </div>
+
+                <div className="space-y-3 mt-4 text-xs">
+                  <div>
+                    <label className="text-slate-600 block mb-1 font-medium">
+                      1. اختبار دفعة الرأس (Head Impulse Test - HIT):
+                    </label>
+                    <select
+                      value={hintsHeadImpulse}
+                      onChange={(e) => setHintsHeadImpulse(e.target.value as HeadImpulseResult)}
+                      className="w-full p-2 border border-slate-200 rounded-lg text-xs bg-slate-50"
+                    >
+                      <option value="abnormal_corrective_saccade">
+                        غير طبيعي / وجود حركة تصحيحية (Abnormal / Peripheral saccade)
+                      </option>
+                      <option value="normal">
+                        طبيعي / بدون حركة تصحيحية (Normal - علامة اشتباه جلطة مركزية!)
+                      </option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-slate-600 block mb-1 font-medium">
+                      2. نوع الرأرأة (Nystagmus Type):
+                    </label>
+                    <select
+                      value={hintsNystagmus}
+                      onChange={(e) => setHintsNystagmus(e.target.value as NystagmusPattern)}
+                      className="w-full p-2 border border-slate-200 rounded-lg text-xs bg-slate-50"
+                    >
+                      <option value="unidirectional_horizontal">
+                        أفقية أحادية الاتجاه (Unidirectional Horizontal - محيطية)
+                      </option>
+                      <option value="direction_changing_gaze_evoked">
+                        متغيرة الاتجاه مع النظر الجانبي (Direction-changing - علامة جلطة!)
+                      </option>
+                      <option value="vertical_or_pure_torsional">
+                        رأسية أو دورانية خالصة (Vertical/Torsional - علامة جلطة!)
+                      </option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-slate-600 block mb-1 font-medium">
+                      3. اختبار انحراف العين (Test of Skew):
+                    </label>
+                    <select
+                      value={hintsSkew}
+                      onChange={(e) => setHintsSkew(e.target.value as TestOfSkewResult)}
+                      className="w-full p-2 border border-slate-200 rounded-lg text-xs bg-slate-50"
+                    >
+                      <option value="no_skew">
+                        لا يوجد انحراف رأسي عند التغطية (No Skew)
+                      </option>
+                      <option value="skew_deviation_present">
+                        انحراف رأسي وحركة تصحيحية (Skew Deviation - علامة جلطة!)
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* HINTS Result Banner */}
+                <div className={`mt-4 p-4 rounded-xl border text-xs space-y-2 ${
+                  hintsResult.isStrokeAlert
+                    ? "bg-rose-50 border-rose-300 text-rose-950 font-medium"
+                    : "bg-emerald-50 border-emerald-300 text-emerald-950"
+                }`}>
+                  <div className="font-bold text-sm flex items-center gap-1.5">
+                    {hintsResult.isStrokeAlert ? (
+                      <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
+                    ) : (
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    )}
+                    {hintsResult.summary.ar}
+                  </div>
+                  <div className="text-[11px] leading-relaxed opacity-90">
+                    {hintsResult.urgentAction.ar}
+                  </div>
+                </div>
+              </div>
+
+              {/* Tonsil Grading */}
+              <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                  <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-cyan-600" />
+                    تصنيف تضخم اللوزتين ومجرى الهواء (Friedman Scale)
+                  </h3>
+                  <span className="text-[10px] bg-cyan-50 text-cyan-700 px-2 py-0.5 rounded font-mono font-bold">
+                    Friedman Grades
+                  </span>
+                </div>
+
+                <div className="mt-4 text-xs">
+                  <label className="text-slate-500 block mb-1">درجة اللوزتين (0 إلى 4):</label>
+                  <select
+                    value={tonsilGrade}
+                    onChange={(e) => setTonsilGrade(Number(e.target.value) as TonsilGrade)}
+                    className="w-full p-2 border border-slate-200 rounded-lg text-xs bg-slate-50"
+                  >
+                    <option value={0}>الدرجة 0: مستأصلة جراحياً أو ضامرة</option>
+                    <option value={1}>الدرجة 1: داخل الحفرة اللوزية (خفيفة)</option>
+                    <option value={2}>الدرجة 2: تمتد إلى أقل من 50% من المسافة للهاة</option>
+                    <option value={3}>الدرجة 3: تضخم بارز يشغل 50-75% من البلعوم</option>
+                    <option value={4}>الدرجة 4: متلامستان في المنتصف (Kissing Tonsils)</option>
+                  </select>
+
+                  <div className="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
+                    <div className="font-bold text-slate-800">{tonsilResult.description.ar}</div>
+                    <div className="text-slate-500">
+                      مستوى خطورة مجرى التنفس:{" "}
+                      <span className={`font-bold ${
+                        tonsilResult.airwayRisk === "high" ? "text-rose-600" : tonsilResult.airwayRisk === "moderate" ? "text-amber-600" : "text-emerald-600"
+                      }`}>
+                        {tonsilResult.airwayRisk === "high" ? "خطورة عالية على مجرى الهواء" : tonsilResult.airwayRisk === "moderate" ? "خطورة متوسطة" : "خطورة منخفضة"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ====================================================================== */}
+      {/* 9. GENERAL MEDICINE & FAMILY PRACTICE PANEL */}
+      {/* ====================================================================== */}
+      {activeSpecialty === "general" && (
+        <div className="mt-6 space-y-6">
+          <div className="bg-blue-50/60 border border-blue-200 rounded-2xl p-4 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-blue-600 text-white rounded-xl shadow-xs">
+                <Stethoscope className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 text-sm">
+                  وحدة الطب العام والأمراض الباطنية وطب الأسرة (General & Family Medicine)
+                </h3>
+                <p className="text-xs text-slate-500">
+                  مؤشر مخاطر السكري (ADA Risk 2024)، مصفوفة تصنيف قصور الكلى (KDIGO Heat Map)، وتصنيف ضغط الدم (ACC/AHA)
+                </p>
+              </div>
+            </div>
+            <span className="text-xs bg-blue-100 text-blue-800 font-bold px-3 py-1 rounded-full">
+              ADA 2024 & KDIGO 2023
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* ADA Diabetes Risk Score */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+                  <Calculator className="w-4 h-4 text-blue-600" />
+                  حاسبة مخاطر السكري من النوع الثاني (ADA 2024 Risk Score)
+                </h3>
+                <span className="text-[10px] bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-mono font-bold">
+                  ADA Standards
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 mt-4 text-xs">
+                <div>
+                  <label className="text-slate-500 block mb-1">العمر: {adaAge} سنة</label>
+                  <input
+                    type="range"
+                    min="18"
+                    max="85"
+                    value={adaAge}
+                    onChange={(e) => setAdaAge(Number(e.target.value))}
+                    className="w-full accent-blue-600"
+                  />
+                </div>
+                <div>
+                  <label className="text-slate-500 block mb-1">الجنس:</label>
+                  <select
+                    value={adaSex}
+                    onChange={(e) => setAdaSex(e.target.value as "male" | "female")}
+                    className="w-full p-1.5 border rounded-lg bg-slate-50"
+                  >
+                    <option value="male">ذكر (نقطة واحدة)</option>
+                    <option value="female">أنثى (0 نقطة)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-slate-500 block mb-1">الوزن (كجم):</label>
+                  <input
+                    type="number"
+                    value={adaWeight}
+                    onChange={(e) => setAdaWeight(Number(e.target.value))}
+                    className="w-full p-1.5 border rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="text-slate-500 block mb-1">الطول (سم):</label>
+                  <input
+                    type="number"
+                    value={adaHeight}
+                    onChange={(e) => setAdaHeight(Number(e.target.value))}
+                    className="w-full p-1.5 border rounded-lg"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2 mt-4 text-xs">
+                <label className="flex items-center gap-2 text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={adaFamily}
+                    onChange={(e) => setAdaFamily(e.target.checked)}
+                    className="rounded text-blue-600"
+                  />
+                  <span>تاريخ عائلي للسكري (أب أو أم أو إخوة)</span>
+                </label>
+                <label className="flex items-center gap-2 text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={adaHtn}
+                    onChange={(e) => setAdaHtn(e.target.checked)}
+                    className="rounded text-blue-600"
+                  />
+                  <span>تشخيص سابق بارتفاع ضغط الدم</span>
+                </label>
+                <label className="flex items-center gap-2 text-slate-700 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={!adaActive}
+                    onChange={(e) => setAdaActive(!e.target.checked)}
+                    className="rounded text-blue-600"
+                  />
+                  <span>قلة النشاط البدني / خمول حركي</span>
+                </label>
+              </div>
+
+              <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-xl space-y-2 text-xs">
+                <div className="flex justify-between items-center">
+                  <span className="font-bold text-slate-800">مجموع نقاط الخطر (Score):</span>
+                  <span className="font-mono font-black text-base text-blue-700">{adaResult.score} / 11</span>
+                </div>
+                <div className="flex justify-between items-center text-slate-600">
+                  <span>مؤشر كتلة الجسم المحسوب (BMI):</span>
+                  <span className="font-mono font-bold text-slate-800">{adaResult.calculatedBmi} kg/m²</span>
+                </div>
+                <div className="font-bold text-blue-900 border-t border-blue-200/60 pt-2">
+                  {adaResult.riskLabel.ar}
+                </div>
+                <div className="text-[11px] text-slate-600 leading-relaxed">
+                  {adaResult.recommendation.ar}
+                </div>
+              </div>
+            </div>
+
+            {/* KDIGO CKD Staging & Blood Pressure */}
+            <div className="space-y-6">
+              {/* KDIGO Heat Map */}
+              <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                  <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-blue-600" />
+                    مصفوفة اعتلال الكلى المزمن (KDIGO 2023 Heat Map)
+                  </h3>
+                  <span className="text-[10px] bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-mono font-bold">
+                    KDIGO Grid
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 mt-4 text-xs">
+                  <div>
+                    <label className="text-slate-500 block mb-1">معدل الترشيح الكبيبي eGFR:</label>
+                    <input
+                      type="number"
+                      value={ckdEgfr}
+                      onChange={(e) => setCkdEgfr(Number(e.target.value))}
+                      className="w-full p-2 border border-slate-200 rounded-lg text-xs font-mono font-bold"
+                    />
+                    <span className="text-[10px] text-slate-400">مل/دقيقة/1.73م²</span>
+                  </div>
+                  <div>
+                    <label className="text-slate-500 block mb-1">نسبة الزلال للكرياتينين UACR:</label>
+                    <input
+                      type="number"
+                      value={ckdUacr}
+                      onChange={(e) => setCkdUacr(Number(e.target.value))}
+                      className="w-full p-2 border border-slate-200 rounded-lg text-xs font-mono font-bold"
+                    />
+                    <span className="text-[10px] text-slate-400">مجم/جم</span>
+                  </div>
+                </div>
+
+                <div className="mt-4 p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs">
+                  <div className="flex justify-between items-center">
+                    <span className="font-bold text-slate-800">مرحلة القصور الكلوي:</span>
+                    <span className="font-mono font-bold text-blue-800">{ckdResult.egfrStage} / {ckdResult.uacrStage}</span>
+                  </div>
+                  <div className="font-bold text-slate-900">{ckdResult.riskLabel.ar}</div>
+                  <div className="text-slate-600 text-[11px]">
+                    <span className="font-bold">تكرار المتابعة الموصى به:</span> {ckdResult.monitoringFrequency.ar}
+                  </div>
+                  <div className="text-[11px] text-slate-600 leading-relaxed border-t border-slate-200 pt-2">
+                    {ckdResult.clinicalAdvice.ar}
+                  </div>
+                </div>
+              </div>
+
+              {/* ACC/AHA Blood Pressure Classification */}
+              <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                  <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+                    <Heart className="w-4 h-4 text-blue-600" />
+                    تصنيف ضغط الدم (ACC/AHA 2017 Guidelines)
+                  </h3>
+                  <span className="text-[10px] bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-mono font-bold">
+                    AHA Guidelines
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 mt-4 text-xs">
+                  <div>
+                    <label className="text-slate-500 block mb-1">الانقباضي (SBP):</label>
+                    <input
+                      type="number"
+                      value={bpSbp}
+                      onChange={(e) => setBpSbp(Number(e.target.value))}
+                      className="w-full p-2 border border-slate-200 rounded-lg text-xs font-mono font-bold"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-slate-500 block mb-1">الانبساطي (DBP):</label>
+                    <input
+                      type="number"
+                      value={bpDbp}
+                      onChange={(e) => setBpDbp(Number(e.target.value))}
+                      className="w-full p-2 border border-slate-200 rounded-lg text-xs font-mono font-bold"
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-3 p-3 bg-blue-50/60 border border-blue-200 rounded-xl space-y-1 text-xs">
+                  <div className="font-bold text-blue-900">{bpResult.categoryLabel.ar}</div>
+                  <div className="text-[11px] text-slate-600 leading-relaxed">{bpResult.actionAdvice.ar}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ====================================================================== */}
+      {/* 10. POLYCLINIC HUB & CROSS-SPECIALTY COORDINATION PANEL */}
+      {/* ====================================================================== */}
+      {activeSpecialty === "polyclinic" && (
+        <div className="mt-6 space-y-6">
+          <div className="bg-violet-50/60 border border-violet-200 rounded-2xl p-4 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-violet-600 text-white rounded-xl shadow-xs">
+                <Layers className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-900 text-sm">
+                  وحدة مجمع العيادات والتنسيق بين التخصصات الطبية (Polyclinic Hub & MDT)
+                </h3>
+                <p className="text-xs text-slate-500">
+                  إدارة الإحالات الطبية المتبادلة بين الأقسام، خطط الفريق الطبي متعدد التخصصات (MDT)، وبروتوكولات التسليم
+                </p>
+              </div>
+            </div>
+            <span className="text-xs bg-violet-100 text-violet-800 font-bold px-3 py-1 rounded-full">
+              JCI Handover & WHO MDT
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Inter-departmental Referral Generator */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+                  <Send className="w-4 h-4 text-violet-600" />
+                  أمر الإحالة الطبية الداخلي بين الأقسام (Clinical Referral)
+                </h3>
+                <span className="text-[10px] bg-violet-50 text-violet-700 px-2 py-0.5 rounded font-mono font-bold">
+                  JCI Standard
+                </span>
+              </div>
+
+              <div className="space-y-3 mt-4 text-xs">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-slate-500 block mb-1">القسم المحيل (Source):</label>
+                    <select
+                      value={refSource}
+                      onChange={(e) => setRefSource(e.target.value as ModuleId)}
+                      className="w-full p-2 border border-slate-200 rounded-lg text-xs bg-slate-50"
+                    >
+                      <option value="general">الطب العام والباطنة</option>
+                      <option value="pediatrics">طب الأطفال</option>
+                      <option value="cardiology">أمراض القلب</option>
+                      <option value="obstetrics_gynecology">النساء والتوليد</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="text-slate-500 block mb-1">القسم المحال إليه (Destination):</label>
+                    <select
+                      value={refDest}
+                      onChange={(e) => setRefDest(e.target.value as ModuleId)}
+                      className="w-full p-2 border border-slate-200 rounded-lg text-xs bg-slate-50"
+                    >
+                      <option value="cardiology">أمراض القلب والأوعية</option>
+                      <option value="optical">العيون والبصريات</option>
+                      <option value="physiotherapy">العلاج الطبيعي والتأهيل</option>
+                      <option value="otolaryngology">الأنف والأذن والحنجرة</option>
+                      <option value="psychiatry">الطب النفسي</option>
+                      <option value="nutrition">التغذية العلاجية</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-slate-500 block mb-1">درجة الأولوية السريرية (Urgency):</label>
+                  <div className="grid grid-cols-3 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setRefUrgency("routine")}
+                      className={`p-2 rounded-lg text-center font-bold border transition-all ${
+                        refUrgency === "routine"
+                          ? "bg-slate-800 text-white border-slate-800 shadow-xs"
+                          : "bg-slate-50 text-slate-700 border-slate-200"
+                      }`}
+                    >
+                      عادي (7 أيام)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRefUrgency("priority")}
+                      className={`p-2 rounded-lg text-center font-bold border transition-all ${
+                        refUrgency === "priority"
+                          ? "bg-amber-600 text-white border-amber-600 shadow-xs"
+                          : "bg-amber-50 text-amber-800 border-amber-200"
+                      }`}
+                    >
+                      أولوية (48 ساعة)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRefUrgency("urgent")}
+                      className={`p-2 rounded-lg text-center font-bold border transition-all ${
+                        refUrgency === "urgent"
+                          ? "bg-rose-600 text-white border-rose-600 shadow-xs"
+                          : "bg-rose-50 text-rose-800 border-rose-200"
+                      }`}
+                    >
+                      عاجل (ساعتان)
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="text-slate-500 block mb-1">البيان السريري وسبب الإحالة:</label>
+                  <textarea
+                    rows={2}
+                    value={refIndication}
+                    onChange={(e) => setRefIndication(e.target.value)}
+                    className="w-full p-2 border border-slate-200 rounded-lg text-xs"
+                  />
+                </div>
+              </div>
+
+              {/* Referral Output Card */}
+              <div className="mt-4 p-4 bg-violet-50 border border-violet-200 rounded-xl space-y-2 text-xs">
+                <div className="flex justify-between items-center">
+                  <span className="font-bold text-slate-800">رقم أمر الإحالة المعتمد:</span>
+                  <span className="font-mono font-bold text-violet-700">{referralResult.referralId}</span>
+                </div>
+                <div className="text-violet-900 font-bold">{referralResult.urgencyLabel.ar}</div>
+                <div className="text-[11px] text-slate-600 leading-relaxed border-t border-violet-200/60 pt-2">
+                  <span className="font-bold text-slate-800">بروتوكول التسليم:</span> {referralResult.handoverProtocolAdvice.ar}
+                </div>
+              </div>
+            </div>
+
+            {/* Multidisciplinary Team Plan */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 className="font-bold text-slate-800 text-sm flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-violet-600" />
+                  خطة الفريق الطبي متعدد التخصصات (MDT Care Plan)
+                </h3>
+                <span className="text-[10px] bg-violet-50 text-violet-700 px-2 py-0.5 rounded font-mono font-bold">
+                  WHO Integrated Care
+                </span>
+              </div>
+
+              <div className="mt-4 space-y-3 text-xs">
+                <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="font-bold text-slate-800">الأقسام الطبية المشتركة في الرعاية:</span>
+                    <span className="font-bold text-violet-700">{mdtPlan.activeSpecialtiesCount} تخصصات</span>
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    القلب والأوعية الدموية · الباطنة العامة وأمراض الكلى · طب وجراحة العيون
+                  </div>
+                </div>
+
+                <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-xl space-y-1">
+                  <div className="font-bold text-amber-900 flex items-center gap-1.5">
+                    <AlertTriangle className="w-4 h-4 text-amber-600" />
+                    حالة التنسيق السريري الموحد:
+                  </div>
+                  <div className="text-[11px] text-slate-700 leading-relaxed">{mdtPlan.coordinationStatus.ar}</div>
+                </div>
+
+                <div className="space-y-2 mt-2">
+                  <div className="font-bold text-slate-700">إجراءات المتابعة المجدولة عبر الأقسام:</div>
+                  {mdtPlan.unifiedActionItems.map((item, idx) => (
+                    <div key={idx} className="p-2.5 bg-white border border-slate-200 rounded-lg flex items-start gap-2">
+                      <span className="w-2 h-2 rounded-full bg-violet-600 mt-1.5 shrink-0" />
+                      <div className="text-[11px] text-slate-700 leading-relaxed">{item.actionAr}</div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

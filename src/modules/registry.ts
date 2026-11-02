@@ -7,6 +7,10 @@ import { dermatologyModule } from "./dermatology";
 import { dentalModule } from "./dental";
 import { psychiatryModule } from "./psychiatry";
 import { opticalModule } from "./optical";
+import { physiotherapyModule } from "./physiotherapy";
+import { otolaryngologyModule } from "./otolaryngology";
+import { generalModule } from "./general";
+import { polyclinicModule } from "./polyclinic";
 
 export type ModuleId =
   | "core"
@@ -17,7 +21,11 @@ export type ModuleId =
   | "dermatology"
   | "dental"
   | "psychiatry"
-  | "optical";
+  | "optical"
+  | "physiotherapy"
+  | "otolaryngology"
+  | "general"
+  | "polyclinic";
 
 export interface SpecialtyModule {
   id: ModuleId;
@@ -47,6 +55,10 @@ export const MODULE_REGISTRY: Record<ModuleId, SpecialtyModule> = {
   dental: dentalModule,
   psychiatry: psychiatryModule,
   optical: opticalModule,
+  physiotherapy: physiotherapyModule,
+  otolaryngology: otolaryngologyModule,
+  general: generalModule,
+  polyclinic: polyclinicModule,
 };
 
 /**
