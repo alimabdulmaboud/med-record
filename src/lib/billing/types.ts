@@ -131,3 +131,55 @@ export interface PaymentSplitValidation {
   remaining: number;
   error?: string;
 }
+
+export interface PaymobTransactionPayload {
+  id: number | string;
+  amount_cents: number | string;
+  success: boolean | string;
+  is_auth: boolean | string;
+  is_capture: boolean | string;
+  is_standalone_payment: boolean | string;
+  is_voided: boolean | string;
+  is_refunded: boolean | string;
+  is_3d_secure: boolean | string;
+  integration_id: number | string;
+  profile_id?: number | string;
+  has_parent_transaction: boolean | string;
+  order: {
+    id: number | string;
+    created_at?: string;
+    delivery_needed?: boolean | string;
+    merchant_order_id?: string | null;
+    special_description?: string | null;
+    items?: Array<{ description?: string; [key: string]: any }>;
+    [key: string]: any;
+  };
+  created_at: string;
+  currency: string;
+  source_data: {
+    pan?: string;
+    sub_type?: string;
+    type?: string;
+    [key: string]: any;
+  };
+  pending: boolean | string;
+  error_occured: boolean | string;
+  owner: number | string;
+  [key: string]: any;
+}
+
+export interface ProcessedPaymentCallback {
+  transactionId: string;
+  invoiceId: string;
+  clinicId?: string;
+  amount: number;
+  currency: string;
+  status: 'completed' | 'failed' | 'pending';
+  method: PaymentMethod;
+  rawMethod?: string;
+  createdAt: string;
+  gatewayReference: string;
+  pan?: string;
+  rawPayload?: any;
+}
+

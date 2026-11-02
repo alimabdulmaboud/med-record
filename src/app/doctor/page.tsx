@@ -36,6 +36,7 @@ import { PediatricsWorkspace } from "@/components/pediatrics/PediatricsWorkspace
 import { getFullNutritionRecord } from "@/modules/nutrition/service";
 import { NutritionWorkspace } from "@/components/nutrition/NutritionWorkspace";
 import { SpecialtiesHub } from "@/components/specialties/SpecialtiesHub";
+import { PaymentModal } from "@/components/billing/PaymentModal";
 import {
   Stethoscope,
   Users,
@@ -60,6 +61,8 @@ import {
   Thermometer,
   Radio,
   FileCheck,
+  CreditCard,
+  DollarSign,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -376,6 +379,7 @@ export default function DoctorDashboardPage() {
   const [bannerAlert, setBannerAlert] = useState<{ type: "success" | "error"; message: string } | null>(null);
   const [completedModalOpen, setCompletedModalOpen] = useState(false);
   const [lastCompletedPatientName, setLastCompletedPatientName] = useState("");
+  const [paymentModalOpen, setPaymentModalOpen] = useState(false);
 
   const showAlert = (type: "success" | "error", message: string) => {
     setBannerAlert({ type, message });
@@ -1588,15 +1592,27 @@ export default function DoctorDashboardPage() {
                   </div>
                 </div>
 
-                {/* Complete Visit Button (إنهاء الكشف وحفظ الزيارة) */}
-                <button
-                  type="button"
-                  onClick={handleCompleteVisit}
-                  className="py-3 px-6 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 transition-all flex items-center gap-2 shadow-md hover:shadow-lg"
-                >
-                  <CheckCircle2 className="w-5 h-5" />
-                  {t("doctor.visitForm.completeVisit")}
-                </button>
+                <div className="flex flex-wrap items-center gap-3">
+                  {/* Payment Modal Button (تسجيل دفع / الفاتورة) */}
+                  <button
+                    type="button"
+                    onClick={() => setPaymentModalOpen(true)}
+                    className="py-3 px-5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-sm transition-all flex items-center gap-2 shadow-sm min-h-[44px]"
+                  >
+                    <CreditCard className="w-4 h-4 text-emerald-600" />
+                    <span>تسجيل دفع / الفاتورة</span>
+                  </button>
+
+                  {/* Complete Visit Button (إنهاء الكشف وحفظ الزيارة) */}
+                  <button
+                    type="button"
+                    onClick={handleCompleteVisit}
+                    className="py-3 px-6 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 transition-all flex items-center gap-2 shadow-md hover:shadow-lg min-h-[44px]"
+                  >
+                    <CheckCircle2 className="w-5 h-5" />
+                    {t("doctor.visitForm.completeVisit")}
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -1824,6 +1840,17 @@ export default function DoctorDashboardPage() {
           />
         )}
       </div>
+      {/* Payment & Checkout Modal */}
+      <PaymentModal
+        isOpen={paymentModalOpen}
+        onClose={() => setPaymentModalOpen(false)}
+        patientName={patientSummary?.patientName || "المريض"}
+        defaultAmount={price ? Number(price) : 500}
+        onPaymentSuccess={() => {
+          setIsPaid(true);
+          showAlert("success", "تم تسجيل سداد رسوم الكشف بنجاح.");
+        }}
+      />
     </div>
   );
 }

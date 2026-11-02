@@ -42,6 +42,8 @@ import {
   Tv,
 } from "lucide-react";
 import { RemindersWorkspace } from "@/components/reminders/RemindersWorkspace";
+import { PaymentModal } from "@/components/billing/PaymentModal";
+import { Invoice, PaymentTransaction } from "@/lib/billing/types";
 
 interface SeedAppointment {
   id: string;
@@ -259,6 +261,50 @@ export default function ReceptionDashboardPage() {
   const [bookingDoctorId, setBookingDoctorId] = useState("doc-1");
   const [bookingTime, setBookingTime] = useState("13:30");
   const [bookingNotes, setBookingNotes] = useState("");
+
+  // Payment Modal State
+  const [paymentModalOpen, setPaymentModalOpen] = useState(false);
+  const [paymentModalInvoice, setPaymentModalInvoice] = useState<Invoice | null>(null);
+  const [paymentModalPatientName, setPaymentModalPatientName] = useState<string>("");
+  const [paymentModalQueueEntryId, setPaymentModalQueueEntryId] = useState<string | null>(null);
+
+  const handleOpenPaymentModal = (entry: QueueEntry) => {
+    setPaymentModalPatientName(entry.patientName);
+    setPaymentModalQueueEntryId(entry.id);
+    const isAlreadyPaid = Boolean(paidStatus[entry.id]);
+    const total = 500;
+    const paidAmount = isAlreadyPaid ? 500 : 0;
+    const inv: Invoice = {
+      id: `inv-${entry.id}`,
+      clinic_id: entry.clinicId,
+      patient_id: entry.patientId,
+      invoice_number: `INV-${entry.id.replace('q-', '2026-')}`,
+      subtotal: total,
+      discount: 0,
+      tax: 0,
+      total,
+      paid_amount: paidAmount,
+      status: isAlreadyPaid ? 'paid' : 'unpaid',
+      currency: 'EGP',
+      created_at: entry.createdAt,
+      updated_at: new Date().toISOString(),
+    };
+    setPaymentModalInvoice(inv);
+    setPaymentModalOpen(true);
+  };
+
+  const handlePaymentModalSuccess = (transaction: PaymentTransaction, updatedInvoice: Invoice) => {
+    if (paymentModalQueueEntryId) {
+      setPaidStatus((prev) => ({
+        ...prev,
+        [paymentModalQueueEntryId]: updatedInvoice.status === 'paid',
+      }));
+      showAlert(
+        "success",
+        `تم تسجيل سداد ${transaction.amount} ج.م بنجاح وحفظ المعاملة.`
+      );
+    }
+  };
 
   const [bannerAlert, setBannerAlert] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
@@ -858,12 +904,22 @@ export default function ReceptionDashboardPage() {
                           <span className="text-xs text-slate-500 font-mono" dir="ltr">
                             {guardianPhones[entry.id] || "-"}
                           </span>
-                          <button
-                            onClick={() => handleComplete(entry)}
-                            className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all min-h-[36px]"
-                          >
-                            إتمام الكشف
-                          </button>
+                          <div className="flex items-center gap-2">
+                            <button
+                              onClick={() => handleOpenPaymentModal(entry)}
+                              className="inline-flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-medium text-xs px-2.5 py-1.5 rounded-lg border border-emerald-200 transition-colors min-h-[36px]"
+                              title="تسجيل دفع / الفاتورة"
+                            >
+                              <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
+                              <span>تسجيل دفع / الفاتورة</span>
+                            </button>
+                            <button
+                              onClick={() => handleComplete(entry)}
+                              className="bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs px-3.5 py-2 rounded-lg shadow-sm transition-all min-h-[36px]"
+                            >
+                              إتمام الكشف
+                            </button>
+                          </div>
                         </div>
                       </div>
                     );
@@ -971,6 +1027,16 @@ export default function ReceptionDashboardPage() {
 
                         {/* Right: One-Tap Reception Actions (Tablet & touch-friendly min-h-[44px]) */}
                         <div className="flex flex-wrap items-center gap-2 self-end lg:self-center">
+                          {/* Payment Modal Action */}
+                          <button
+                            onClick={() => handleOpenPaymentModal(entry)}
+                            className="inline-flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-medium text-xs px-3 py-2 rounded-xl border border-emerald-200 transition-colors min-h-[40px]"
+                            title="تسجيل دفع / الفاتورة"
+                          >
+                            <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
+                            <span>تسجيل دفع / الفاتورة</span>
+                          </button>
+
                           {/* Call Next Button */}
                           <button
                             onClick={() => handleCallNext(entry)}
@@ -1400,6 +1466,14 @@ export default function ReceptionDashboardPage() {
           </div>
         </div>
       )}
+      {/* Payment & Checkout Modal */}
+      <PaymentModal
+        isOpen={paymentModalOpen}
+        onClose={() => setPaymentModalOpen(false)}
+        invoice={paymentModalInvoice}
+        patientName={paymentModalPatientName}
+        onPaymentSuccess={handlePaymentModalSuccess}
+      />
     </div>
   );
 }
