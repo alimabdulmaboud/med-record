@@ -19,7 +19,12 @@ import {
   CheckCircle2,
   ExternalLink,
   Info,
+  Sparkles,
+  Stethoscope,
+  Shield,
 } from "lucide-react";
+import { CLINICAL_SPECIALTIES } from "@/lib/invitations/types";
+import { getSuperAdminEmail } from "@/lib/config/auth";
 
 interface Clinic {
   id: string;
@@ -45,6 +50,7 @@ interface InviteItem {
   clinicName: string;
   clinicId: string;
   role: string;
+  specialty?: string;
   token: string;
   status: "pending" | "accepted" | "expired" | "revoked";
   expiresAt: string;
@@ -161,6 +167,8 @@ export default function AdminPage() {
 
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteClinicId, setInviteClinicId] = useState(clinics[0]?.id || "");
+  const [inviteRole, setInviteRole] = useState<string>("doctor");
+  const [inviteSpecialty, setInviteSpecialty] = useState<string>("cardiology");
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [justCreatedInvite, setJustCreatedInvite] = useState<{ email: string; link: string } | null>(null);
 
@@ -313,12 +321,23 @@ export default function AdminPage() {
 
     const clinic = clinics.find((c) => c.id === inviteClinicId);
     const token = `token-${Date.now()}`;
+    const selectedSpecialtyObj = CLINICAL_SPECIALTIES.find((s) => s.id === inviteSpecialty);
+    const isMedicalRole = inviteRole === "doctor" || inviteRole === "clinic_owner";
+    const assignedSpecialty = isMedicalRole ? (selectedSpecialtyObj?.labelAr || inviteSpecialty) : undefined;
+    const specialtyCode = isMedicalRole ? inviteSpecialty : undefined;
+
+    let roleLabel = t("roles.doctor");
+    if (inviteRole === "clinic_owner") roleLabel = t("roles.clinic_owner");
+    else if (inviteRole === "receptionist") roleLabel = t("roles.receptionist");
+    else if (inviteRole === "platform_admin") roleLabel = "مشرف عام (Platform Admin)";
+
     const newInvite: InviteItem = {
       id: `inv-${Date.now()}`,
       email: inviteEmail.trim(),
       clinicId: inviteClinicId,
       clinicName: clinic?.name || "",
-      role: t("roles.clinic_owner"),
+      role: roleLabel,
+      specialty: assignedSpecialty,
       token,
       status: "pending",
       expiresAt: new Date(Date.now() + 7 * 86400000).toISOString().split("T")[0],
@@ -328,19 +347,30 @@ export default function AdminPage() {
     setAuditLogs([
       {
         id: `log-${Date.now()}`,
-        actor: "admin@med.local",
+        actor: getSuperAdminEmail(),
         action: "INVITE_USER",
         entity: newInvite.email,
         clinicName: newInvite.clinicName,
         timestamp: new Date().toISOString().replace("T", " ").substring(0, 16),
-        details: `إصدار رابط دعوة لمالك العيادة (${newInvite.email})`,
+        details: `إصدار رابط دعوة: ${roleLabel}${assignedSpecialty ? ` - تخصص: ${assignedSpecialty}` : ""} (${newInvite.email})`,
       },
       ...auditLogs,
     ]);
 
     setInviteEmail("");
     setShowInviteModal(false);
-    const link = typeof window !== "undefined" ? `${window.location.origin}/invite/accept?token=${token}` : `/invite/accept?token=${token}`;
+
+    const linkParams = new URLSearchParams({
+      token,
+      email: newInvite.email,
+      clinic: newInvite.clinicName,
+      role: inviteRole,
+      ...(specialtyCode ? { specialty: specialtyCode } : {}),
+    });
+    const link =
+      typeof window !== "undefined"
+        ? `${window.location.origin}/invite/accept?${linkParams.toString()}`
+        : `/invite/accept?${linkParams.toString()}`;
     setJustCreatedInvite({ email: newInvite.email, link });
   };
 
@@ -352,7 +382,7 @@ export default function AdminPage() {
     setAuditLogs([
       {
         id: `log-${Date.now()}`,
-        actor: "admin@med.local",
+        actor: getSuperAdminEmail(),
         action: "REVOKE_INVITATION",
         entity: id,
         clinicName: invitations.find((i) => i.id === id)?.clinicName || "",
@@ -363,8 +393,20 @@ export default function AdminPage() {
     ]);
   };
 
-  const handleCopyInviteLink = (token: string) => {
-    const link = `${window.location.origin}/invite/accept?token=${token}`;
+  const handleCopyInviteLink = (inv: InviteItem) => {
+    const origin = typeof window !== "undefined" ? window.location.origin : "";
+    const params = new URLSearchParams({
+      token: inv.token,
+      email: inv.email,
+      clinic: inv.clinicName,
+      role: inv.role.includes("طبيب") ? "doctor" : inv.role.includes("استقبال") ? "receptionist" : "clinic_owner",
+      ...(inv.specialty ? { specialty: inv.specialty } : {}),
+    });
+    const link = `${origin}/invite/accept?${params.toString()}`;
+    navigator.clipboard.writeText(link);
+    setCopiedToken(inv.token);
+    setTimeout(() => setCopiedToken(null), 2000);
+  };
     navigator.clipboard.writeText(link);
     setCopiedToken(token);
     setTimeout(() => setCopiedToken(null), 2000);
@@ -775,10 +817,25 @@ export default function AdminPage() {
               onSubmit={handleSendInvite}
               className="p-5 bg-purple-50/50 border border-purple-200 rounded-xl space-y-4"
             >
-              <h3 className="text-sm font-bold text-purple-900">
-                {t("admin.invitations.inviteOwner")}
+              <h3 className="text-sm font-bold text-purple-900 flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-purple-600" />
+                <span>إصدار دعوة جديدة وتحديد الدور والتخصص</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-700 block">
+                    {t("admin.invitations.recipientEmail")}
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="doctor@example.com"
+                    value={inviteEmail}
+                    onChange={(e) => setInviteEmail(e.target.value)}
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 font-mono"
+                  />
+                </div>
+
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-slate-700 block">
                     {t("admin.invitations.selectClinic")}
@@ -800,25 +857,50 @@ export default function AdminPage() {
 
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-slate-700 block">
-                    {t("admin.invitations.recipientEmail")}
+                    الدور الوظيفي (Role)
                   </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="doctor@example.com"
-                    value={inviteEmail}
-                    onChange={(e) => setInviteEmail(e.target.value)}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-purple-500"
-                  />
+                  <select
+                    value={inviteRole}
+                    onChange={(e) => setInviteRole(e.target.value)}
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 font-medium"
+                  >
+                    <option value="doctor">🩺 طبيب (Doctor)</option>
+                    <option value="clinic_owner">🏥 مالك عيادة (Clinic Owner)</option>
+                    <option value="receptionist">📋 موظف استقبال وطابور (Receptionist)</option>
+                    <option value="platform_admin">🛡️ مشرف منصة (Platform Admin)</option>
+                  </select>
                 </div>
+
+                {(inviteRole === "doctor" || inviteRole === "clinic_owner") && (
+                  <div className="space-y-1 animate-in fade-in">
+                    <label className="text-xs font-semibold text-slate-700 block flex items-center justify-between">
+                      <span>التخصص الطبي (Medical Specialty)</span>
+                      <span className="text-[10px] text-purple-700 bg-purple-100 font-semibold px-2 py-0.5 rounded-full">
+                        مطلوب للطبيب
+                      </span>
+                    </label>
+                    <select
+                      value={inviteSpecialty}
+                      onChange={(e) => setInviteSpecialty(e.target.value)}
+                      className="w-full px-3 py-2 border border-purple-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 font-medium text-slate-900"
+                    >
+                      {CLINICAL_SPECIALTIES.map((spec) => (
+                        <option key={spec.id} value={spec.id}>
+                          {spec.badge} {spec.labelAr} ({spec.labelEn})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
               </div>
 
               <div className="flex items-center gap-2 pt-2">
                 <button
                   type="submit"
-                  className="bg-purple-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors shadow-sm"
+                  className="bg-purple-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors shadow-sm flex items-center gap-1.5"
                 >
-                  {t("admin.invitations.inviteOwner")}
+                  <Plus className="w-4 h-4" />
+                  <span>توليد رابط الدعوة الفوري</span>
                 </button>
                 <button
                   type="button"
@@ -840,6 +922,7 @@ export default function AdminPage() {
                     <th className="py-3 px-4">{t("admin.invitations.recipientEmail")}</th>
                     <th className="py-3 px-4">{t("admin.users.clinic")}</th>
                     <th className="py-3 px-4">{t("admin.users.roles")}</th>
+                    <th className="py-3 px-4">التخصص الطبي</th>
                     <th className="py-3 px-4">{t("admin.invitations.status")}</th>
                     <th className="py-3 px-4">{t("admin.invitations.expiry")}</th>
                     <th className="py-3 px-4 text-center">{t("common.actions")}</th>
@@ -858,6 +941,15 @@ export default function AdminPage() {
                         <span className="text-xs bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded font-medium">
                           {inv.role}
                         </span>
+                      </td>
+                      <td className="py-3.5 px-4">
+                        {inv.specialty ? (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">
+                            {inv.specialty}
+                          </span>
+                        ) : (
+                          <span className="text-slate-400 text-xs">-</span>
+                        )}
                       </td>
                       <td className="py-3.5 px-4">
                         {inv.status === "pending" && (
@@ -882,7 +974,7 @@ export default function AdminPage() {
                       <td className="py-3.5 px-4 text-center">
                         <div className="flex items-center justify-center gap-2">
                           <button
-                            onClick={() => handleCopyInviteLink(inv.token)}
+                            onClick={() => handleCopyInviteLink(inv)}
                             className="inline-flex items-center gap-1 text-xs bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-1 rounded transition-colors"
                           >
                             {copiedToken === inv.token ? (
