@@ -3,12 +3,15 @@
  * Single source of truth for domain, canonical URLs, and branding.
  */
 
-const rawSiteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://bseha.cc";
-
-export const SITE_URL = rawSiteUrl
+const rawEnvUrl = (process.env.NEXT_PUBLIC_APP_URL || "")
   .replace(/^\uFEFF/, "")
   .trim()
   .replace(/\/$/, "");
+
+export const SITE_URL =
+  rawEnvUrl && !rawEnvUrl.includes("myseha.cc")
+    ? rawEnvUrl
+    : "https://bseha.cc";
 
 export const BRAND_NAME_AR = "بصحة — Bseha";
 export const BRAND_NAME_EN = "Bseha";
