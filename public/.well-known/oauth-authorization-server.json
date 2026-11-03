@@ -29,17 +29,47 @@
   ],
   "service_documentation": "https://bseha.cc/services",
   "agent_auth": {
+    "skill": "https://bseha.cc/auth.md",
     "auth_md": "https://bseha.cc/auth.md",
     "register_uri": "https://bseha.cc/invite/accept",
+    "claim_uri": "https://bseha.cc/invite/accept",
+    "claim_endpoint": "https://bseha.cc/invite/accept",
+    "identity_endpoint": "https://bseha.cc/api/auth/token",
+    "revocation_uri": "https://bseha.cc/api/auth/token",
+    "revocation_endpoint": "https://bseha.cc/api/auth/token",
+    "identity_types_supported": [
+      "identity_assertion",
+      "anonymous"
+    ],
     "supported_identity_types": [
+      "identity_assertion",
+      "anonymous",
       "bearer_jwt",
       "client_credentials",
+      "api_key"
+    ],
+    "identity_assertion": {
+      "assertion_types_supported": [
+        "urn:ietf:params:oauth:token-type:id-jag",
+        "verified_email"
+      ]
+    },
+    "anonymous": {
+      "credential_types_supported": [
+        "token",
+        "api_key"
+      ]
+    },
+    "credential_types_supported": [
+      "token",
       "api_key"
     ],
     "supported_credential_types": [
       "token",
       "api_key"
     ],
-    "revocation_endpoint": "https://bseha.cc/api/auth/token"
+    "events_supported": [
+      "https://schemas.openid.net/secevent/oauth/event-type/token-revocation"
+    ]
   }
 }

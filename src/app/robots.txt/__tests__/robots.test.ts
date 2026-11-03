@@ -20,5 +20,6 @@ describe("robots.txt Content Signals & Directives", () => {
     expect(text).toContain("Disallow: /clinic/");
     expect(text).toContain("Disallow: /doctor/");
     expect(text).toContain("Sitemap: https://bseha.cc/sitemap.xml");
+    expect(text).toContain("Agentmap: https://bseha.cc/.well-known/ai-catalog.json");
   });
 });

@@ -75,6 +75,7 @@ export async function GET() {
     "Disallow: /reset-password",
     "",
     `Sitemap: ${SITE_URL}/sitemap.xml`,
+    `Agentmap: ${SITE_URL}/.well-known/ai-catalog.json`,
   ].join("\n");
 
   return new Response(content, {

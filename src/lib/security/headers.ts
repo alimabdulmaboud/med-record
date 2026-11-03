@@ -3,11 +3,12 @@ export function getSecurityHeaders(): Record<string, string> {
 
   const cspDirectives = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://news.google.com https://www.googletagmanager.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data: https:",
     "connect-src 'self' https: wss:",
+    "frame-src 'self' https://news.google.com",
     "frame-ancestors 'none'",
     "form-action 'self'",
     "base-uri 'self'",

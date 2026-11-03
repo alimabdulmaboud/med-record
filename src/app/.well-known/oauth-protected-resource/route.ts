@@ -5,7 +5,7 @@ export const runtime = "edge";
 
 export async function GET() {
   const metadata = {
-    resource: `${SITE_URL}/api`,
+    resource: SITE_URL,
     authorization_servers: [SITE_URL],
     scopes_supported: [
       "openid",

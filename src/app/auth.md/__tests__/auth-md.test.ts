@@ -10,7 +10,7 @@ describe("Auth.md & Agent Auth Metadata Verification", () => {
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
 
     const text = await res.text();
-    expect(text).toContain("Agent Authentication & Onboarding Specification (Auth.md)");
+    expect(text).toContain("# auth.md");
     expect(text).toContain("https://bseha.cc/.well-known/oauth-authorization-server");
     expect(text).toContain("https://bseha.cc/.well-known/oauth-protected-resource");
     expect(text).toContain("https://bseha.cc/invite/accept");
@@ -23,8 +23,13 @@ describe("Auth.md & Agent Auth Metadata Verification", () => {
 
     const json = await res.json();
     expect(json.agent_auth).toBeDefined();
+    expect(json.agent_auth.skill).toBe("https://bseha.cc/auth.md");
     expect(json.agent_auth.auth_md).toBe("https://bseha.cc/auth.md");
     expect(json.agent_auth.register_uri).toBe("https://bseha.cc/invite/accept");
+    expect(json.agent_auth.claim_uri).toBe("https://bseha.cc/invite/accept");
+    expect(json.agent_auth.identity_types_supported).toContain("identity_assertion");
+    expect(json.agent_auth.identity_types_supported).toContain("anonymous");
+    expect(json.agent_auth.identity_assertion.assertion_types_supported).toContain("urn:ietf:params:oauth:token-type:id-jag");
     expect(json.agent_auth.supported_identity_types).toContain("bearer_jwt");
     expect(json.agent_auth.supported_credential_types).toContain("token");
   });

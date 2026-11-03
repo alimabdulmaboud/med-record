@@ -1,14 +1,17 @@
 import { SITE_URL, BRAND_NAME_AR, BRAND_NAME_EN } from "@/lib/config/site";
 
 export interface ArdHost {
-  name: string;
+  displayName: string;
+  identifier: string;
+  name?: string;
   url: string;
   description: string;
   contact?: string;
 }
 
 export interface ArdEntry {
-  id: string; // urn:air:<domain>:<namespace>:<name>
+  identifier: string; // urn:air:<domain>:<namespace>:<name>
+  id?: string; // backwards compatibility
   displayName: string;
   type: string; // IANA media type
   description: string;
@@ -26,6 +29,8 @@ export function getArdManifest(): ArdManifest {
   return {
     specVersion: "1.0",
     host: {
+      displayName: `${BRAND_NAME_AR} (${BRAND_NAME_EN})`,
+      identifier: "did:web:bseha.cc",
       name: `${BRAND_NAME_AR} (${BRAND_NAME_EN})`,
       url: SITE_URL,
       description:
@@ -34,6 +39,7 @@ export function getArdManifest(): ArdManifest {
     },
     entries: [
       {
+        identifier: "urn:air:bseha.cc:mcp:server-card",
         id: "urn:air:bseha.cc:mcp:server-card",
         displayName: "Bseha Model Context Protocol (MCP) Server",
         type: "application/json",
@@ -47,6 +53,7 @@ export function getArdManifest(): ArdManifest {
         ],
       },
       {
+        identifier: "urn:air:bseha.cc:api:openapi-spec",
         id: "urn:air:bseha.cc:api:openapi-spec",
         displayName: "Bseha OpenAPI 3.0 Specification",
         type: "application/vnd.oai.openapi+json",
@@ -60,6 +67,7 @@ export function getArdManifest(): ArdManifest {
         ],
       },
       {
+        identifier: "urn:air:bseha.cc:skills:agent-skills-index",
         id: "urn:air:bseha.cc:skills:agent-skills-index",
         displayName: "Bseha Agent Skills Directory",
         type: "application/json",
@@ -73,6 +81,7 @@ export function getArdManifest(): ArdManifest {
         ],
       },
       {
+        identifier: "urn:air:bseha.cc:auth:oauth-protected-resource",
         id: "urn:air:bseha.cc:auth:oauth-protected-resource",
         displayName: "Bseha OAuth 2.0 Protected Resource Metadata",
         type: "application/json",
@@ -86,6 +95,7 @@ export function getArdManifest(): ArdManifest {
         ],
       },
       {
+        identifier: "urn:air:bseha.cc:docs:auth-md",
         id: "urn:air:bseha.cc:docs:auth-md",
         displayName: "Bseha Agent Auth.md Specification",
         type: "text/markdown",

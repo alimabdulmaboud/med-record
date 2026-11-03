@@ -62,6 +62,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    google: "0x-Gclobd12rVrtEABXgE0IN4Jpohqpk66VSAPJI4AE",
+  },
 };
 
 const jsonLd = {
@@ -118,6 +121,25 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={cairo.variable}>
       <head>
+        <meta
+          name="google-site-verification"
+          content="0x-Gclobd12rVrtEABXgE0IN4Jpohqpk66VSAPJI4AE"
+        />
+        <link
+          rel="ai-catalog"
+          type="application/json"
+          href="/.well-known/ai-catalog.json"
+        />
+        <link
+          rel="oauth-protected-resource"
+          type="application/json"
+          href="/.well-known/oauth-protected-resource"
+        />
+        <link
+          rel="author-authorization"
+          type="text/markdown"
+          href="/auth.md"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -127,6 +149,10 @@ export default function RootLayout({
         <WebMcpProvider />
         {children}
         <SuperAdminBar />
+        <Script
+          strategy="lazyOnload"
+          src="https://news.google.com/swg/js/v1/publisher.js"
+        />
         {gaId && (
           <>
             <Script

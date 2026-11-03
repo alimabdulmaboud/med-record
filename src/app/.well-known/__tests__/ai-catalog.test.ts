@@ -7,11 +7,14 @@ describe("Agentic Resource Discovery (ARD) Manifest", () => {
     const manifest = getArdManifest();
     expect(manifest.specVersion).toBe("1.0");
     expect(manifest.host.name).toContain("Bseha");
+    expect(manifest.host.displayName).toContain("Bseha");
+    expect(manifest.host.identifier).toBe("did:web:bseha.cc");
     expect(manifest.host.url).toBe("https://bseha.cc");
     expect(Array.isArray(manifest.entries)).toBe(true);
     expect(manifest.entries.length).toBeGreaterThanOrEqual(5);
 
     for (const entry of manifest.entries) {
+      expect(entry.identifier).toMatch(/^urn:air:bseha\.cc:[a-z0-9_-]+:[a-z0-9_-]+$/);
       expect(entry.id).toMatch(/^urn:air:bseha\.cc:[a-z0-9_-]+:[a-z0-9_-]+$/);
       expect(entry.displayName).toBeDefined();
       expect(entry.type).toBeDefined();

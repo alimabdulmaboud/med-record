@@ -1,6 +1,8 @@
 {
   "specVersion": "1.0",
   "host": {
+    "displayName": "بصحة — Bseha (Bseha)",
+    "identifier": "did:web:bseha.cc",
     "name": "بصحة — Bseha (Bseha)",
     "url": "https://bseha.cc",
     "description": "Multi-clinic SaaS platform for specialized clinical workflows and patient health record management.",
@@ -8,6 +10,7 @@
   },
   "entries": [
     {
+      "identifier": "urn:air:bseha.cc:mcp:server-card",
       "id": "urn:air:bseha.cc:mcp:server-card",
       "displayName": "Bseha Model Context Protocol (MCP) Server",
       "type": "application/json",
@@ -20,6 +23,7 @@
       ]
     },
     {
+      "identifier": "urn:air:bseha.cc:api:openapi-spec",
       "id": "urn:air:bseha.cc:api:openapi-spec",
       "displayName": "Bseha OpenAPI 3.0 Specification",
       "type": "application/vnd.oai.openapi+json",
@@ -32,6 +36,7 @@
       ]
     },
     {
+      "identifier": "urn:air:bseha.cc:skills:agent-skills-index",
       "id": "urn:air:bseha.cc:skills:agent-skills-index",
       "displayName": "Bseha Agent Skills Directory",
       "type": "application/json",
@@ -44,6 +49,7 @@
       ]
     },
     {
+      "identifier": "urn:air:bseha.cc:auth:oauth-protected-resource",
       "id": "urn:air:bseha.cc:auth:oauth-protected-resource",
       "displayName": "Bseha OAuth 2.0 Protected Resource Metadata",
       "type": "application/json",
@@ -56,6 +62,7 @@
       ]
     },
     {
+      "identifier": "urn:air:bseha.cc:docs:auth-md",
       "id": "urn:air:bseha.cc:docs:auth-md",
       "displayName": "Bseha Agent Auth.md Specification",
       "type": "text/markdown",

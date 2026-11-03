@@ -1,5 +1,5 @@
 {
-  "resource": "https://bseha.cc/api",
+  "resource": "https://bseha.cc",
   "authorization_servers": [
     "https://bseha.cc"
   ],

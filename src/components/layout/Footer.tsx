@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ShieldCheck, PhoneCall, Heart } from "lucide-react";
 import { BRAND_NAME_AR, BRAND_NAME_EN } from "@/lib/config/site";
+import { GooglePreferredSource } from "@/components/common/GooglePreferredSource";
 
 interface FooterProps {
   className?: string;
@@ -108,6 +109,11 @@ export function Footer({ className = "" }: FooterProps) {
               تطبيق بصحة (Bseha) أداة توثيق شخصية وليس بديلاً عن الطبيب. في الحالات الحرجة اتصل فوراً بالإسعاف على الرقم <strong className="font-bold text-amber-900 dark:text-amber-100">123</strong> أو توجه لأقرب طوارئ.
             </p>
           </div>
+        </div>
+
+        {/* Google Preferred Source Integration */}
+        <div className="pt-2">
+          <GooglePreferredSource variant="banner" domain="bseha.cc" />
         </div>
 
         {/* Bottom Bar */}

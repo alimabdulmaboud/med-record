@@ -69,3 +69,4 @@ Disallow: /signup
 Disallow: /reset-password
 
 Sitemap: https://bseha.cc/sitemap.xml
+Agentmap: https://bseha.cc/.well-known/ai-catalog.json

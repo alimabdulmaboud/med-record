@@ -22,16 +22,44 @@ export const DNS_AID_CONFIG = {
   records: [
     {
       name: "_index._agents.bseha.cc.",
+      type: "SVCB",
+      priority: 1,
+      target: "bseha.cc.",
+      params: {
+        alpn: "h2,http/1.1",
+        port: 443,
+        mandatory: "alpn,port",
+        endpoint: "/.well-known/ai-catalog.json",
+        skills: "/.well-known/agent-skills/index.json",
+      },
+      description: "Primary DNS-AID agent discovery index (SVCB ServiceMode)",
+    },
+    {
+      name: "_index._agents.bseha.cc.",
       type: "HTTPS",
       priority: 1,
       target: "bseha.cc.",
       params: {
-        alpn: "h2,h3",
+        alpn: "h2,http/1.1",
         port: 443,
+        mandatory: "alpn,port",
         endpoint: "/.well-known/ai-catalog.json",
         skills: "/.well-known/agent-skills/index.json",
       },
-      description: "Primary DNS-AID agent discovery index pointing to ARD catalog",
+      description: "Primary DNS-AID agent discovery index (HTTPS ServiceMode)",
+    },
+    {
+      name: "_a2a._agents.bseha.cc.",
+      type: "SVCB",
+      priority: 1,
+      target: "bseha.cc.",
+      params: {
+        alpn: "a2a",
+        port: 443,
+        mandatory: "alpn,port",
+        endpoint: "/mcp",
+      },
+      description: "Agent-to-Agent (A2A) interaction gateway (SVCB)",
     },
     {
       name: "_a2a._agents.bseha.cc.",
@@ -39,11 +67,51 @@ export const DNS_AID_CONFIG = {
       priority: 1,
       target: "bseha.cc.",
       params: {
-        alpn: "h2,h3",
+        alpn: "a2a",
         port: 443,
+        mandatory: "alpn,port",
         endpoint: "/mcp",
       },
-      description: "Agent-to-Agent (A2A) interaction gateway endpoint",
+      description: "Agent-to-Agent (A2A) interaction gateway (HTTPS)",
+    },
+    {
+      name: "_mcp._agents.bseha.cc.",
+      type: "SVCB",
+      priority: 1,
+      target: "bseha.cc.",
+      params: {
+        alpn: "mcp",
+        port: 443,
+        mandatory: "alpn,port",
+        endpoint: "/.well-known/mcp/server-card.json",
+      },
+      description: "Model Context Protocol (MCP) server gateway (SVCB)",
+    },
+    {
+      name: "_mcp._agents.bseha.cc.",
+      type: "HTTPS",
+      priority: 1,
+      target: "bseha.cc.",
+      params: {
+        alpn: "mcp",
+        port: 443,
+        mandatory: "alpn,port",
+        endpoint: "/.well-known/mcp/server-card.json",
+      },
+      description: "Model Context Protocol (MCP) server gateway (HTTPS)",
+    },
+    {
+      name: "_catalog._agents.bseha.cc.",
+      type: "TXT",
+      value: "url=https://bseha.cc/.well-known/ai-catalog.json",
+      description: "ARD capability manifest URL discovery record",
+    },
+    {
+      name: "_index._agents.bseha.cc.",
+      type: "TXT",
+      value:
+        "v=aid1; index=https://bseha.cc/.well-known/ai-catalog.json; skills=https://bseha.cc/.well-known/agent-skills/index.json; mcp=https://bseha.cc/.well-known/mcp/server-card.json",
+      description: "DNS-AID index fallback TXT descriptor",
     },
     {
       name: "_agents.bseha.cc.",
@@ -68,12 +136,17 @@ export function generateBindZoneRecords(): string {
   ];
 
   for (const record of DNS_AID_CONFIG.records) {
-    if (record.type === "HTTPS" && record.priority && record.target && record.params) {
+    if (
+      (record.type === "HTTPS" || record.type === "SVCB") &&
+      record.priority &&
+      record.target &&
+      record.params
+    ) {
       const paramStr = Object.entries(record.params)
         .map(([k, v]) => `${k}="${v}"`)
         .join(" ");
       lines.push(
-        `${record.name.padEnd(28)} ${DNS_AID_CONFIG.ttl} IN HTTPS ${record.priority} ${record.target} (${paramStr})`
+        `${record.name.padEnd(28)} ${DNS_AID_CONFIG.ttl} IN ${record.type.padEnd(5)} ${record.priority} ${record.target} (${paramStr})`
       );
     } else if (record.type === "TXT" && record.value) {
       lines.push(

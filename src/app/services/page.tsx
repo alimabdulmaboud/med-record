@@ -14,6 +14,7 @@ import {
 
 import { canonicalUrl, SITE_URL } from "@/lib/config/site";
 import { Footer } from "@/components/layout/Footer";
+import { GooglePreferredSource } from "@/components/common/GooglePreferredSource";
 
 export const metadata: Metadata = {
   title: "خدمات المنصة وحلول العيادات — بصحة | باقات الأسر والكوادر الطبية",
@@ -152,6 +153,9 @@ export default function ServicesPage() {
           <p className="text-xs md:text-sm text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
             نوفر منظومة متكاملة تلبي احتياجات الأسر الباحثة عن متابعة صحية دائمة، والكوادر الطبية الراغبة في أتمتة العيادات التخصصية.
           </p>
+          <div className="mt-4 flex items-center justify-center">
+            <GooglePreferredSource variant="badge" domain="bseha.cc" />
+          </div>
         </div>
 
         <div className="space-y-8">
