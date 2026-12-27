@@ -24,6 +24,8 @@ import {
   getFamilyName,
   restoreDemoData,
 } from "@/lib/family/demo-service";
+import { createClient } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export default function FamilySpaceHome() {
   const router = useRouter();
@@ -74,8 +76,18 @@ export default function FamilySpaceHome() {
     }
   };
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
+    if (isSupabaseConfigured()) {
+      try {
+        const supabase = createClient();
+        await supabase.auth.signOut();
+      } catch {
+        // Continue clearing client state
+      }
+    }
     document.cookie = "med_auth_session=; path=/; max-age=0";
+    document.cookie = "med_user_role=; path=/; max-age=0";
+    document.cookie = "med_user_email=; path=/; max-age=0";
     router.push("/");
   };
 

@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Lock, Mail, ArrowLeft, ShieldCheck, KeyRound, AlertCircle } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export default function FamilyLoginPage() {
   const router = useRouter();
@@ -33,13 +35,26 @@ export default function FamilyLoginPage() {
         return;
       }
 
-      // Mock family user login and consent check
+      const cleanEmail = email.trim().toLowerCase();
+
+      if (isSupabaseConfigured()) {
+        const supabase = createClient();
+        const { error } = await supabase.auth.signInWithPassword({
+          email: cleanEmail,
+          password,
+        });
+        if (error) {
+          setErrorMessage("البريد الإلكتروني أو كلمة المرور غير صحيحة.");
+          setLoading(false);
+          return;
+        }
+      }
+
+      // Sync family session state
       const consented = document.cookie.includes("med_consent_accepted=true");
-      
-      // Store family session state
-      localStorage.setItem("med_user_email", email.trim().toLowerCase());
+      localStorage.setItem("med_user_email", cleanEmail);
       localStorage.setItem("med_user_role", "family");
-      document.cookie = `med_user_email=${encodeURIComponent(email.trim().toLowerCase())}; path=/; max-age=86400; SameSite=Lax`;
+      document.cookie = `med_user_email=${encodeURIComponent(cleanEmail)}; path=/; max-age=86400; SameSite=Lax`;
       document.cookie = "med_user_role=family; path=/; max-age=86400; SameSite=Lax";
       document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
 
@@ -55,19 +70,22 @@ export default function FamilyLoginPage() {
     }
   };
 
-  const handleGoogleLogin = () => {
-    // Open signup/login with Google
-    localStorage.setItem("med_user_email", "google.user@example.com");
-    localStorage.setItem("med_user_role", "family");
-    document.cookie = "med_user_email=google.user@example.com; path=/; max-age=86400; SameSite=Lax";
-    document.cookie = "med_user_role=family; path=/; max-age=86400; SameSite=Lax";
-    document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
-    const consented = document.cookie.includes("med_consent_accepted=true");
-    if (consented) {
-      router.push("/family");
-    } else {
-      router.push("/consent");
+  const handleGoogleLogin = async () => {
+    if (isSupabaseConfigured()) {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback?next=/family`,
+        },
+      });
+      if (error) {
+        setErrorMessage("تعذر تسجيل الدخول عبر Google. يرجى المحاولة مرة أخرى.");
+      }
+      return;
     }
+
+    setErrorMessage("تسجيل الدخول عبر Google يتطلب تفعيل Supabase Auth.");
   };
 
   return (

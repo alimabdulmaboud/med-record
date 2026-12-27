@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Lock, Mail, User, ShieldCheck, AlertCircle, ArrowLeft } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export default function FamilySignupPage() {
   const router = useRouter();
@@ -45,11 +47,35 @@ export default function FamilySignupPage() {
         return;
       }
 
+      const nowIso = new Date().toISOString();
+      const cleanEmail = email.trim().toLowerCase();
+
+      if (isSupabaseConfigured()) {
+        const supabase = createClient();
+        const { error } = await supabase.auth.signUp({
+          email: cleanEmail,
+          password,
+          options: {
+            data: {
+              full_name: fullName.trim(),
+              terms_agreed_at: nowIso,
+              health_consent_agreed_at: nowIso,
+            },
+            emailRedirectTo: `${window.location.origin}/auth/callback?next=/consent`,
+          },
+        });
+        if (error) {
+          setErrorMessage(error.message || "تعذر إنشاء الحساب. يرجى التحقق من البيانات.");
+          setLoading(false);
+          return;
+        }
+      }
+
       // Store new account state and consent timestamps
-      localStorage.setItem("med_user_name", fullName);
-      localStorage.setItem("med_user_email", email);
-      localStorage.setItem("med_terms_agreed_at", new Date().toISOString());
-      localStorage.setItem("med_health_consent_agreed_at", new Date().toISOString());
+      localStorage.setItem("med_user_name", fullName.trim());
+      localStorage.setItem("med_user_email", cleanEmail);
+      localStorage.setItem("med_terms_agreed_at", nowIso);
+      localStorage.setItem("med_health_consent_agreed_at", nowIso);
       document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
 
       // Redirect to onboarding consent & disclaimer check
@@ -61,17 +87,27 @@ export default function FamilySignupPage() {
     }
   };
 
-  const handleGoogleSignup = () => {
+  const handleGoogleSignup = async () => {
     if (!agreedToTerms || !agreedToHealthConsent) {
       setErrorMessage("يرجى التأشير بالموافقة على الشروط والسياسة ومعالجة البيانات الصحية قبل المتابعة بحساب Google");
       return;
     }
-    localStorage.setItem("med_user_name", "مستخدم جوجل");
-    localStorage.setItem("med_user_email", "google.user@example.com");
-    localStorage.setItem("med_terms_agreed_at", new Date().toISOString());
-    localStorage.setItem("med_health_consent_agreed_at", new Date().toISOString());
-    document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
-    router.push("/consent");
+
+    if (isSupabaseConfigured()) {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback?next=/consent`,
+        },
+      });
+      if (error) {
+        setErrorMessage("تعذر التسجيل عبر Google. يرجى المحاولة مرة أخرى.");
+      }
+      return;
+    }
+
+    setErrorMessage("التسجيل عبر Google يتطلب تفعيل Supabase Auth.");
   };
 
   return (

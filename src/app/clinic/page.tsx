@@ -18,7 +18,13 @@ import {
 } from "lucide-react";
 import { CLINIC_ROUTING_ROLES, getClinicRoleDetails } from "./roles";
 import { Footer } from "@/components/layout/Footer";
-import { getSuperAdminEmail, isSuperAdminEmail } from "@/lib/config/auth";
+import { isSuperAdminEmail } from "@/lib/config/auth";
+import { createClient } from "@/lib/supabase/client";
+import {
+  getClinicPortalTarget,
+  isStaffRole,
+  isSupabaseConfigured,
+} from "@/lib/supabase/config";
 
 function ClinicGatewayContent() {
   const router = useRouter();
@@ -48,7 +54,7 @@ function ClinicGatewayContent() {
     }
   }, [searchParams]);
 
-  const handleLoginSubmit = (e: React.FormEvent) => {
+  const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
     setLoginLoading(true);
@@ -61,34 +67,77 @@ function ClinicGatewayContent() {
       return;
     }
 
-    // 1. Super Admin Login Authentication
-    if (isSuperAdminEmail(cleanEmail)) {
-      if (password !== "Password123!") {
-        setErrorMessage("كلمة المرور غير صحيحة لحساب المشرف العام.");
+    if (isSupabaseConfigured()) {
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: cleanEmail,
+          password,
+        });
+
+        if (error || !data.user) {
+          setErrorMessage("البريد الإلكتروني أو كلمة المرور غير صحيحة.");
+          setLoginLoading(false);
+          return;
+        }
+
+        let resolvedRole: string | null =
+          typeof data.user.app_metadata?.role === "string"
+            ? data.user.app_metadata.role
+            : null;
+
+        if (!resolvedRole && isSuperAdminEmail(data.user.email)) {
+          resolvedRole = "platform_admin";
+        }
+
+        if (!resolvedRole) {
+          const { data: roleRow } = await supabase
+            .from("user_roles")
+            .select("role")
+            .eq("user_id", data.user.id)
+            .is("revoked_at", null)
+            .limit(1)
+            .maybeSingle();
+          resolvedRole = roleRow?.role ?? null;
+        }
+
+        if (!isStaffRole(resolvedRole) && !isSuperAdminEmail(data.user.email)) {
+          await supabase.auth.signOut();
+          setErrorMessage("عذراً، هذا الحساب غير مصرح له بالدخول إلى بوابات الكوادر الطبية والعيادات.");
+          setLoginLoading(false);
+          return;
+        }
+
+        const effectiveRole = resolvedRole || selectedRole;
+        localStorage.setItem("med_user_email", cleanEmail);
+        localStorage.setItem("med_user_role", effectiveRole);
+        document.cookie = `med_user_email=${encodeURIComponent(cleanEmail)}; path=/; max-age=86400; SameSite=Lax`;
+        document.cookie = `med_user_role=${encodeURIComponent(effectiveRole)}; path=/; max-age=86400; SameSite=Lax`;
+        document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
+        document.cookie = "med_consent_accepted=true; path=/; max-age=86400; SameSite=Lax";
+
+        router.push(getClinicPortalTarget(effectiveRole));
+        return;
+      } catch {
+        setErrorMessage("حدث خطأ أثناء الاتصال بخدمة المصادقة. يرجى المحاولة مرة أخرى.");
         setLoginLoading(false);
         return;
       }
+    }
 
-      // Authorized Super Admin Session
-      localStorage.setItem("med_user_email", cleanEmail);
-      localStorage.setItem("med_user_role", "platform_admin");
-      document.cookie = `med_user_email=${encodeURIComponent(cleanEmail)}; path=/; max-age=86400; SameSite=Lax`;
-      document.cookie = "med_user_role=platform_admin; path=/; max-age=86400; SameSite=Lax";
-      document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
-      document.cookie = "med_consent_accepted=true; path=/; max-age=86400; SameSite=Lax";
-
-      router.push("/admin");
+    // Local/test fallback only when Supabase env is not configured (never allow hardcoded passwords)
+    if (isSuperAdminEmail(cleanEmail)) {
+      setErrorMessage("يتطلب دخول المشرف العام تفعيل مصادقة Supabase في البيئة الحالية.");
+      setLoginLoading(false);
       return;
     }
 
-    // 2. Staff & Clinic Team Login Validation
     if (password.length < 6) {
       setErrorMessage("كلمة المرور غير صحيحة.");
       setLoginLoading(false);
       return;
     }
 
-    // Set authenticated staff session
     localStorage.setItem("med_user_email", cleanEmail);
     localStorage.setItem("med_user_role", selectedRole);
     document.cookie = `med_user_email=${encodeURIComponent(cleanEmail)}; path=/; max-age=86400; SameSite=Lax`;
@@ -96,18 +145,15 @@ function ClinicGatewayContent() {
     document.cookie = "med_auth_session=active; path=/; max-age=86400; SameSite=Lax";
     document.cookie = "med_consent_accepted=true; path=/; max-age=86400; SameSite=Lax";
 
-    let target = "/doctor";
-    if (cleanEmail.includes("owner") || selectedRole === "manager") {
-      target = "/owner/reports";
-    } else if (cleanEmail.includes("reception") || selectedRole === "receptionist") {
-      target = "/reception";
-    } else {
-      target = "/doctor";
-    }
+    const target = getClinicPortalTarget(
+      cleanEmail.includes("owner")
+        ? "clinic_owner"
+        : cleanEmail.includes("reception")
+          ? "receptionist"
+          : selectedRole
+    );
 
-    setTimeout(() => {
-      router.push(target);
-    }, 250);
+    router.push(target);
   };
 
   const handleContactSubmit = (e: React.FormEvent) => {
