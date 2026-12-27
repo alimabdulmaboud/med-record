@@ -81,6 +81,34 @@ export async function addPersonMeasurement(
   input: CreateMeasurementInput,
   person: Person
 ): Promise<PersonMeasurement> {
+  // Persist to Supabase Postgres when in browser & non-demo person
+  if (
+    typeof window !== 'undefined' &&
+    typeof fetch === 'function' &&
+    person.family_id !== 'fam-demo' &&
+    !person.id.startsWith('p-ahmed') &&
+    !person.id.startsWith('p-sara') &&
+    !person.id.startsWith('p-yassin')
+  ) {
+    try {
+      const res = await fetch('/api/family/measurements', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.measurement) {
+          const all = loadAllMeasurements();
+          saveAllMeasurements([data.measurement as PersonMeasurement, ...all]);
+          return data.measurement as PersonMeasurement;
+        }
+      }
+    } catch {
+      // Fallback to local store
+    }
+  }
+
   const recordedAt = input.recorded_at || new Date().toISOString();
   const unit = input.unit || getStandardUnit(input.measurement_type);
 

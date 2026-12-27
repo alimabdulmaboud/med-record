@@ -31,11 +31,39 @@ export default function FamilySpaceHome() {
   const router = useRouter();
   const [people, setPeople] = useState<Person[]>([]);
   const [familyName, setFamilyName] = useState("فضاء العائلة");
+  const [familyId, setFamilyId] = useState<string | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isDemo, setIsDemo] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  const refreshState = () => {
+  const refreshState = async () => {
     try {
+      // 1. Try authenticated Supabase Postgres bootstrap first
+      try {
+        const res = await fetch("/api/family/bootstrap");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.authenticated) {
+            setIsAuthenticated(true);
+            setFamilyId(data.familyId);
+            localStorage.setItem("med_family_id", data.familyId);
+            if (data.familyName) {
+              setFamilyName(data.familyName);
+              localStorage.setItem("med_family_name", data.familyName);
+            }
+            if (Array.isArray(data.people) && data.people.length > 0) {
+              setPeople(data.people);
+              saveStoredPeople(data.people);
+              localStorage.setItem("med_demo_cleared", "true");
+              setIsDemo(false);
+              return;
+            }
+          }
+        }
+      } catch {
+        // Fallback to local/demo state
+      }
+
       const activePeople = getStoredPeople();
       setPeople(activePeople);
       setFamilyName(getFamilyName());
@@ -58,12 +86,20 @@ export default function FamilySpaceHome() {
     refreshState();
   };
 
-  const handleArchive = (personId: string) => {
+  const handleArchive = async (personId: string) => {
     if (!confirm("هل أنت متأكد من أرشفة هذا الفرد؟ يمكنك استعادته لاحقاً من الإعدادات.")) {
       return;
     }
 
     try {
+      if (isAuthenticated) {
+        await fetch(`/api/family/people/${personId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "archive", family_id: familyId }),
+        });
+      }
+
       const stored = localStorage.getItem("med_family_people");
       const currentPeople = stored ? JSON.parse(stored) : people;
       const updated = currentPeople.map((p: Person) =>

@@ -241,16 +241,32 @@ export default function PersonHealthDashboard({
     try {
       setLoading(true);
 
-      // 1. Find person from localStorage or demo seed
+      // 1. Try fetching person from Supabase Postgres first (for cross-device sync)
       let found: Person | undefined;
-      try {
-        const stored = localStorage.getItem("med_family_people");
-        if (stored) {
-          const list: Person[] = JSON.parse(stored);
-          found = list.find((p) => p.id === personId);
+      if (!INITIAL_DEMO_PEOPLE.some((p) => p.id === personId)) {
+        try {
+          const personRes = await fetch(`/api/family/people/${personId}`);
+          if (personRes.ok) {
+            const personData = await personRes.json();
+            if (personData?.person) {
+              found = personData.person as Person;
+            }
+          }
+        } catch {
+          // Fallback to localStorage
         }
-      } catch {
-        // ignore
+      }
+
+      if (!found) {
+        try {
+          const stored = localStorage.getItem("med_family_people");
+          if (stored) {
+            const list: Person[] = JSON.parse(stored);
+            found = list.find((p) => p.id === personId);
+          }
+        } catch {
+          // ignore
+        }
       }
 
       if (!found) {
@@ -295,7 +311,28 @@ export default function PersonHealthDashboard({
         }
       }
 
-      // 2. Load measurements, documents, medications, encounters & summary
+      // 2. Sync measurements from Supabase Postgres when authenticated (cross-device)
+      if (!isDemoMember && found.family_id !== "fam-demo") {
+        try {
+          const mRes = await fetch(`/api/family/measurements?personId=${personId}`);
+          if (mRes.ok) {
+            const mData = await mRes.json();
+            if (Array.isArray(mData.measurements)) {
+              const existingRaw = localStorage.getItem("med_person_measurements");
+              const existing: PersonMeasurement[] = existingRaw ? JSON.parse(existingRaw) : [];
+              const otherPeopleMeasurements = existing.filter((m) => m.person_id !== personId);
+              localStorage.setItem(
+                "med_person_measurements",
+                JSON.stringify([...mData.measurements, ...otherPeopleMeasurements])
+              );
+            }
+          }
+        } catch {
+          // Fallback to localStorage cache
+        }
+      }
+
+      // 3. Load measurements, documents, medications, encounters & summary
       const mList = await getPersonMeasurements(personId);
       setMeasurements(mList);
 

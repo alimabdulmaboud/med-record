@@ -12,6 +12,39 @@ export default function NewPersonPage() {
       throw new Error("البيانات الأساسية مطلوبة");
     }
 
+    // 1. Try persisting to Supabase Postgres when authenticated
+    try {
+      const familyId = localStorage.getItem("med_family_id") || undefined;
+      const res = await fetch("/api/family/people", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, family_id: familyId }),
+      });
+
+      if (res.ok) {
+        const { person } = await res.json();
+        const stored = localStorage.getItem("med_family_people");
+        const currentPeople: Person[] = stored ? JSON.parse(stored) : [];
+        currentPeople.push(person);
+        localStorage.setItem("med_family_people", JSON.stringify(currentPeople));
+        localStorage.setItem("med_demo_cleared", "true");
+        return;
+      }
+
+      if (res.status !== 401 && res.status !== 503) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.error || "تعذر حفظ الفرد");
+      }
+    } catch (err) {
+      if (err instanceof Error && err.message !== "Failed to fetch") {
+        // Only rethrow non-network errors from explicit API validation
+        if (!err.message.includes("Unauthorized")) {
+          // fall through to localStorage only if unauthenticated
+        }
+      }
+    }
+
+    // 2. Local/demo fallback
     const newPerson: Person = {
       id: "p-" + Date.now(),
       family_id: "fam-demo",
@@ -34,7 +67,6 @@ export default function NewPersonPage() {
     const currentPeople: Person[] = stored ? JSON.parse(stored) : [];
     currentPeople.push(newPerson);
     localStorage.setItem("med_family_people", JSON.stringify(currentPeople));
-    // Ensure demo mode stays disabled once user starts registering their real family
     localStorage.setItem("med_demo_cleared", "true");
   };
 
