@@ -14,8 +14,18 @@ import {
   FileSpreadsheet,
   AlertCircle,
   Shield,
+  Users,
+  UserPlus,
+  Copy,
+  XCircle,
 } from "lucide-react";
-import type { Person } from "@/types/family";
+import type { FamilyInvitation, FamilyMember, FamilyRole, Person } from "@/types/family";
+import {
+  getStoredInvitations,
+  createStoredInvitation,
+  revokeStoredInvitation,
+  getStoredFamilyMembers,
+} from "@/lib/family/invitations-service";
 import {
   exportComprehensiveFamilyCSV,
   type FamilyExportPayload,
@@ -35,6 +45,12 @@ export default function FamilySettingsPage() {
   const [exporting, setExporting] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [message, setMessage] = useState<{ text: string; type: "success" | "error" } | null>(null);
+  const [invitations, setInvitations] = useState<FamilyInvitation[]>([]);
+  const [members, setMembers] = useState<Array<FamilyMember & { email?: string; label?: string }>>([]);
+  const [inviteEmail, setInviteEmail] = useState("");
+  const [inviteLabel, setInviteLabel] = useState("");
+  const [inviteRole, setInviteRole] = useState<FamilyRole>("manager");
+  const [copiedToken, setCopiedToken] = useState<string | null>(null);
 
   const loadSettingsState = () => {
     try {
@@ -46,6 +62,8 @@ export default function FamilySettingsPage() {
       } else {
         setArchivedPeople([]);
       }
+      setInvitations(getStoredInvitations());
+      setMembers(getStoredFamilyMembers());
     } catch {
       // Ignore
     }
@@ -159,6 +177,49 @@ export default function FamilySettingsPage() {
     }
   };
 
+  const handleCreateInvitation = (e: React.FormEvent) => {
+    e.preventDefault();
+    const ownerEmail = localStorage.getItem("med_user_email") || "owner";
+    const result = createStoredInvitation({
+      invitedEmail: inviteEmail,
+      invitedLabel: inviteLabel || undefined,
+      role: inviteRole,
+      invitedByEmail: ownerEmail,
+    });
+
+    if (!result.invitation) {
+      setMessage({ text: result.error || "تعذر إنشاء الدعوة", type: "error" });
+      return;
+    }
+
+    setInviteEmail("");
+    setInviteLabel("");
+    loadSettingsState();
+    setMessage({
+      text: `تم إنشاء رابط الدعوة لـ ${result.invitation.invited_email} بنجاح. انسخ الرابط وأرسله لها للانضمام.`,
+      type: "success",
+    });
+  };
+
+  const handleCopyInviteLink = async (token: string) => {
+    const url = `${window.location.origin}/family/invite/${token}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedToken(token);
+      setTimeout(() => setCopiedToken(null), 2500);
+    } catch {
+      setMessage({ text: `رابط الدعوة: ${url}`, type: "success" });
+    }
+  };
+
+  const handleRevokeInvitation = (id: string) => {
+    const ownerEmail = localStorage.getItem("med_user_email") || "owner";
+    if (revokeStoredInvitation(id, ownerEmail)) {
+      loadSettingsState();
+      setMessage({ text: "تم إلغاء الدعوة بنجاح", type: "success" });
+    }
+  };
+
   const handleRestorePerson = (personId: string) => {
     try {
       const stored = localStorage.getItem("med_family_people");
@@ -245,6 +306,148 @@ export default function FamilySettingsPage() {
             <span>{message.text}</span>
           </div>
         )}
+
+        {/* 1. Family Sharing & Co-Managers (مشاركة الحساب للزوجة أو الشريك) */}
+        <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div className="space-y-1">
+            <h2 className="text-base font-bold flex items-center gap-2">
+              <Users className="w-5 h-5 text-teal-600" />
+              <span>مشاركة فضاء العائلة (إضافة الزوجة أو شريك)</span>
+            </h2>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              يمكنك دعوة الزوجة أو أحد الوالدين بحساب مستقل لمتابعة وتعديل قياسات وحالات الأولاد بأمان، مع إمكانية إلغاء الصلاحية في أي وقت.
+            </p>
+          </div>
+
+          <form onSubmit={handleCreateInvitation} className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div className="sm:col-span-4 space-y-1">
+              <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                البريد الإلكتروني
+              </label>
+              <input
+                type="email"
+                required
+                dir="ltr"
+                value={inviteEmail}
+                onChange={(e) => setInviteEmail(e.target.value)}
+                placeholder="wife@example.com"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
+
+            <div className="sm:col-span-3 space-y-1">
+              <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                الصفة (اختياري)
+              </label>
+              <input
+                type="text"
+                value={inviteLabel}
+                onChange={(e) => setInviteLabel(e.target.value)}
+                placeholder="مثال: الزوجة"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
+
+            <div className="sm:col-span-3 space-y-1">
+              <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400">
+                الصلاحية
+              </label>
+              <select
+                value={inviteRole}
+                onChange={(e) => setInviteRole(e.target.value as FamilyRole)}
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-teal-500"
+              >
+                <option value="manager">مدير مشارك (متابعة وتعديل)</option>
+                <option value="viewer">مشاهد فقط (قراءة)</option>
+              </select>
+            </div>
+
+            <div className="sm:col-span-2">
+              <button
+                type="submit"
+                className="w-full px-3 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <UserPlus className="w-4 h-4" />
+                <span>دعوة</span>
+              </button>
+            </div>
+          </form>
+
+          {/* Active Members */}
+          {members.length > 0 && (
+            <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <h3 className="text-xs font-bold text-slate-600 dark:text-slate-300">الأعضاء المشاركون</h3>
+              {members.map((m) => (
+                <div
+                  key={m.id}
+                  className="p-3 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 flex items-center justify-between text-xs"
+                >
+                  <div>
+                    <span className="font-bold">{m.label ? `${m.label} — ` : ""}{m.email || m.user_id}</span>
+                    <span className="mr-2 text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 font-bold">
+                      {m.role === "manager" ? "مدير مشارك (تعديل)" : "مشاهد فقط"}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Pending / Accepted Invitations */}
+          {invitations.length > 0 && (
+            <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <h3 className="text-xs font-bold text-slate-600 dark:text-slate-300">الدعوات المرسلة</h3>
+              {invitations.map((inv) => (
+                <div
+                  key={inv.id}
+                  className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                >
+                  <div className="space-y-0.5">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold" dir="ltr">{inv.invited_email}</span>
+                      {inv.invited_label && (
+                        <span className="text-[10px] text-slate-500">({inv.invited_label})</span>
+                      )}
+                      <span
+                        className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                          inv.status === "accepted"
+                            ? "bg-emerald-100 text-emerald-800"
+                            : "bg-amber-100 text-amber-800"
+                        }`}
+                      >
+                        {inv.status === "accepted" ? "تم الانضمام" : "في انتظار القبول"}
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-slate-400">
+                      الصلاحية: {inv.role === "manager" ? "مدير مشارك (متابعة وتعديل الحالات)" : "مشاهد فقط"}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    {inv.status === "pending" && (
+                      <button
+                        type="button"
+                        onClick={() => handleCopyInviteLink(inv.token)}
+                        className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-teal-50 text-slate-700 dark:text-slate-200 font-semibold flex items-center gap-1 cursor-pointer"
+                      >
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>{copiedToken === inv.token ? "تم النسخ!" : "نسخ الرابط"}</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleRevokeInvitation(inv.id)}
+                      className="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 text-rose-700 dark:text-rose-300 font-semibold flex items-center gap-1 cursor-pointer"
+                    >
+                      <XCircle className="w-3.5 h-3.5" />
+                      <span>إلغاء</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* 1. Export My Data (JSON & Excel / CSV) */}
         <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">

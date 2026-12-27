@@ -74,8 +74,31 @@ export type AuditAction =
   | 'person_restored'
   | 'grant_created'
   | 'grant_revoked'
+  | 'invitation_created'
+  | 'invitation_accepted'
+  | 'invitation_revoked'
   | 'data_exported'
   | 'account_deleted';
+
+export type InvitationStatus = 'pending' | 'accepted' | 'revoked' | 'expired';
+
+export interface FamilyInvitation {
+  id: string;
+  family_id: string;
+  invited_by: string;
+  invited_email: string;
+  invited_label?: string | null;
+  role: FamilyRole;
+  token: string;
+  status: InvitationStatus;
+  accepted_by?: string | null;
+  accepted_at?: string | null;
+  revoked_at?: string | null;
+  revoked_by?: string | null;
+  expires_at: string;
+  created_at: string;
+  updated_at: string;
+}
 
 export interface AuditLogEntry {
   id: string;
