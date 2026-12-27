@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Lock, Mail, ArrowLeft, ShieldCheck, KeyRound, AlertCircle } from "lucide-react";
@@ -15,6 +15,21 @@ export default function FamilyLoginPage() {
   const [requires2FA, setRequires2FA] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const sp = new URLSearchParams(window.location.search);
+      const err = sp.get("error");
+      const msg = sp.get("message");
+      if (err === "auth_callback_failed") {
+        setErrorMessage(
+          msg && msg !== "missing_code"
+            ? `تعذر إتمام تسجيل الدخول عبر Google: ${msg}`
+            : "تعذر إتمام تسجيل الدخول عبر Google. تأكد من إضافة https://bseha.cc/auth/callback في Redirect URLs داخل Supabase."
+        );
+      }
+    }
+  }, []);
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
