@@ -102,7 +102,11 @@ export function generateWHOGrowthCurveData(
   const indicator =
     metric === 'weight' ? 'wfa' : metric === 'height' ? 'lhfa' : 'hcfa';
 
-  const monthSteps = [0, 2, 4, 6, 8, 10, 12, 15, 18, 21, 24, 30, 36, 48, 60];
+  const baseSteps = [0, 2, 4, 6, 8, 10, 12, 15, 18, 21, 24, 30, 36, 48, 60];
+  const recordAges = patientRecords
+    .map((r) => Math.max(0, Math.min(60, Math.round(r.ageInMonths))))
+    .filter((age) => Number.isFinite(age));
+  const monthSteps = Array.from(new Set([...baseSteps, ...recordAges])).sort((a, b) => a - b);
   const curvePoints: WHOCurvePoint[] = [];
 
   for (const m of monthSteps) {
@@ -115,8 +119,16 @@ export function generateWHOGrowthCurveData(
       const p85 = Number(valueAtZScore(indicator, sex, 1.04, days, { clamp: true }).toFixed(2));
       const p97 = Number(valueAtZScore(indicator, sex, 1.88, days, { clamp: true }).toFixed(2));
 
-      // Match patient record
-      const match = patientRecords.find(r => Math.abs(r.ageInMonths - m) < 1.0);
+      // Match patient record at this month (preferring exact rounded age, or within < 0.5 month)
+      const match = patientRecords.find((r) => {
+        const val =
+          metric === 'weight'
+            ? r.weightKg
+            : metric === 'height'
+              ? r.heightCm
+              : r.headCircumferenceCm;
+        return val !== undefined && Math.round(r.ageInMonths) === m;
+      });
       let patientVal: number | undefined = undefined;
       if (match) {
         if (metric === 'weight') patientVal = match.weightKg;

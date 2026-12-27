@@ -115,9 +115,9 @@ export function GrowthChart({ sex, childName, records }: GrowthChartProps) {
                       <p className="font-bold text-slate-700 dark:text-slate-300 mb-1">
                         العمر: {data.ageMonths} شهر
                       </p>
-                      {data.childValue !== undefined && (
+                      {data.patientValue !== undefined && (
                         <p className="font-extrabold text-purple-600 text-sm mb-1">
-                          قياس {childName}: {data.childValue} {unit}
+                          قياس {childName}: {data.patientValue} {unit}
                         </p>
                       )}
                       <div className="grid grid-cols-2 gap-x-2 text-[10px] text-slate-500 pt-1 border-t border-slate-100 dark:border-slate-800">
@@ -142,7 +142,7 @@ export function GrowthChart({ sex, childName, records }: GrowthChartProps) {
             {/* Child's Recorded Values (Solid Purple Points) */}
             <Line
               type="monotone"
-              dataKey="childValue"
+              dataKey="patientValue"
               stroke="#7c3aed"
               strokeWidth={3}
               connectNulls
